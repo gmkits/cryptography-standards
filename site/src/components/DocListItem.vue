@@ -38,18 +38,19 @@ defineProps<{ doc: DocEntry }>()
   grid-template-columns: minmax(0, 2.2fr) minmax(280px, 1fr);
   gap: 16px;
   align-items: center;
-  padding: 14px 16px;
-  border: 1px solid #e7e3da;
-  border-radius: 10px;
-  background: #fff;
+  padding: 15px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
   text-decoration: none;
   color: inherit;
   transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+  box-shadow: var(--shadow-sm);
 }
 
 .doc-list-item:hover {
-  border-color: #cddbd5;
-  box-shadow: 0 6px 20px rgba(34, 58, 48, 0.08);
+  border-color: var(--border-strong);
+  box-shadow: 0 10px 24px rgba(16, 24, 40, 0.07);
   transform: translateY(-1px);
 }
 
@@ -61,15 +62,16 @@ defineProps<{ doc: DocEntry }>()
   display: inline-block;
   margin-bottom: 6px;
   font-size: 12px;
-  font-weight: 600;
-  color: #4a7c6f;
+  font-weight: 750;
+  color: var(--accent-strong);
 }
 
 .title {
   margin: 0;
   font-size: 15px;
-  line-height: 1.4;
-  color: #2c3e2d;
+  font-weight: 650;
+  line-height: 1.45;
+  color: var(--text);
 }
 
 .meta-grid {
@@ -82,32 +84,32 @@ defineProps<{ doc: DocEntry }>()
 .meta-item {
   min-width: 0;
   padding: 8px 10px;
-  border: 1px solid #ece7de;
-  border-radius: 8px;
-  background: #faf8f2;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface-soft);
 }
 
 .meta-item dt {
   margin-bottom: 5px;
   font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: #8b887f;
+  font-weight: 750;
+  letter-spacing: 0;
+  color: var(--text-subtle);
 }
 
 .meta-item dd {
   margin: 0;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.4;
-  color: #4d524a;
+  color: var(--text);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .meta-value-placeholder {
-  color: #8b887f;
+  color: var(--text-subtle);
 }
 
 @media (max-width: 768px) {

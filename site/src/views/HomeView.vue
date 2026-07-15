@@ -1,13 +1,26 @@
 <template>
   <div class="home">
     <header class="hero">
-      <h1>📜 密码标准文档库</h1>
-      <p class="subtitle">中国商用密码国家标准 · 行业标准 · 公开文档</p>
-      <SearchBar
-        v-model="query"
-        placeholder="搜索标准编号、名称或关键词…"
-        @update:model-value="onQueryChange"
-      />
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <span class="eyebrow">Standards Library</span>
+          <h1>密码标准文档库</h1>
+          <p class="subtitle">中国商用密码国家标准、行业标准与公开文档检索。</p>
+        </div>
+
+        <div class="hero-panel">
+          <SearchBar
+            v-model="query"
+            placeholder="搜索标准编号、名称或关键词…"
+            @update:model-value="onQueryChange"
+          />
+          <div class="hero-stats">
+            <span>{{ manifest.length }} 份文档</span>
+            <span>{{ totalPages }} 页</span>
+            <span v-if="latestUpdatedAt">更新于 {{ latestUpdatedAt }}</span>
+          </div>
+        </div>
+      </div>
     </header>
 
     <main class="main-content">
@@ -17,7 +30,10 @@
       />
 
       <div class="sort-bar">
-        <span class="result-count">{{ filteredDocs.length }} 份文档</span>
+        <div>
+          <span class="result-count">{{ filteredDocs.length }} 份文档</span>
+          <span v-if="query" class="query-hint">匹配 “{{ query }}”</span>
+        </div>
         <div class="toolbar-controls">
           <div class="view-toggle" role="tablist" aria-label="文档视图模式">
             <button
@@ -92,6 +108,17 @@ const viewMode = ref<'card' | 'list'>('card')
 
 // 全部文档（当前分类筛选后的）
 const allDocs = computed(() => manifest.value)
+const totalPages = computed(() =>
+  manifest.value.reduce((sum, doc) => sum + (doc.pageCount || 0), 0)
+)
+const latestUpdatedAt = computed(() => {
+  const dates = manifest.value
+    .map((doc) => doc.updatedAt)
+    .filter(Boolean)
+    .sort()
+
+  return dates.at(-1) ?? ''
+})
 
 // 搜索结果 → 分类筛选 → 排序
 const filteredDocs = computed(() => {
@@ -137,38 +164,91 @@ watch(query, (val) => {
 }
 
 .hero {
-  text-align: center;
-  padding: 40px 24px 24px;
-  background: linear-gradient(180deg, #e8f4f0 0%, #f5f4ee 100%);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.hero-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 34px 20px 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(360px, 1.1fr);
+  gap: 32px;
+  align-items: end;
+}
+
+.hero-copy {
+  min-width: 0;
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
 }
 
 .hero h1 {
-  font-size: 28px;
-  font-weight: 700;
-  color: #2c3e2d;
-  margin: 0 0 8px;
+  font-size: clamp(30px, 4vw, 46px);
+  font-weight: 760;
+  line-height: 1.1;
+  color: var(--text);
+  margin: 0 0 12px;
 }
 
 .subtitle {
-  font-size: 15px;
-  color: #777;
-  margin: 0 0 20px;
+  max-width: 520px;
+  font-size: 16px;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.hero-panel {
+  min-width: 0;
+}
+
+.hero-stats {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.hero-stats span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hero-stats span::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--accent);
+  opacity: 0.45;
 }
 
 .main-content {
   max-width: 1240px;
   margin: 0 auto;
-  padding: 20px 20px 48px;
+  padding: 22px 20px 56px;
 }
 
 .sort-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin: 18px 0 14px;
+  gap: 16px;
+  margin: 20px 0 16px;
   font-size: 14px;
-  color: #888;
+  color: var(--text-muted);
 }
 
 .toolbar-controls {
@@ -179,78 +259,88 @@ watch(query, (val) => {
 
 .view-toggle {
   display: inline-flex;
-  padding: 3px;
-  border: 2px solid #e0ddd5;
-  border-radius: 8px;
-  background: #fff;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
 }
 
 .view-toggle-btn {
   border: none;
   background: transparent;
-  color: #666;
-  padding: 6px 12px;
+  color: var(--text-muted);
+  padding: 7px 12px;
   border-radius: 6px;
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 650;
   cursor: pointer;
   transition: background-color 0.2s, color 0.2s;
 }
 
 .view-toggle-btn.active {
-  background: #4a7c6f;
-  color: #fff;
+  background: var(--accent);
+  color: white;
 }
 
 .sort-select {
-  padding: 6px 10px;
-  border: 2px solid #e0ddd5;
-  border-radius: 6px;
+  height: 36px;
+  padding: 0 34px 0 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   font-size: 13px;
-  color: #555;
-  background: #fff;
+  color: var(--text);
+  background: var(--surface);
   cursor: pointer;
+  box-shadow: var(--shadow-sm);
 }
 
 .result-count {
-  font-weight: 500;
-  color: #666;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.query-hint {
+  margin-left: 10px;
+  color: var(--text-subtle);
 }
 
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(184px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(218px, 1fr));
+  gap: 16px;
 }
 
 .list-view {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .status-msg {
   text-align: center;
   padding: 60px 20px;
   font-size: 16px;
-  color: #999;
+  color: var(--text-subtle);
 }
 
 .status-msg.error {
-  color: #c44;
+  color: var(--danger);
 }
 
 @media (max-width: 768px) {
-  .hero {
-    padding: 28px 16px 20px;
+  .hero-inner {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 26px 16px 20px;
   }
 
   .hero h1 {
-    font-size: 22px;
+    font-size: 30px;
   }
 
-  .subtitle {
-    margin-bottom: 16px;
+  .hero-stats {
+    justify-content: flex-start;
   }
 
   .main-content {
@@ -268,8 +358,8 @@ watch(query, (val) => {
   }
 
   .card-grid {
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-    gap: 10px;
+    grid-template-columns: repeat(auto-fill, minmax(164px, 1fr));
+    gap: 12px;
   }
 
   .view-toggle {

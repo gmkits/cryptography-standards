@@ -1,12 +1,14 @@
 <template>
   <div class="doc-view" v-if="doc">
     <header class="doc-header">
-      <router-link to="/" class="back-link">← 返回列表</router-link>
-      <div class="doc-meta">
-        <span v-if="doc.standardCode" class="code-badge">{{ doc.standardCode }}</span>
-        <span class="category-tag">{{ doc.categoryLabel }}</span>
-        <span v-if="doc.year" class="year-tag">{{ doc.year }} 年</span>
-        <span v-if="doc.statusLabel" class="status-tag">{{ doc.statusLabel }}</span>
+      <div class="doc-topbar">
+        <router-link to="/" class="back-link">返回列表</router-link>
+        <div class="doc-meta">
+          <span v-if="doc.standardCode" class="code-badge">{{ doc.standardCode }}</span>
+          <span class="category-tag">{{ doc.categoryLabel }}</span>
+          <span v-if="doc.year" class="year-tag">{{ doc.year }} 年</span>
+          <span v-if="doc.statusLabel" class="status-tag">{{ doc.statusLabel }}</span>
+        </div>
       </div>
       <h1 class="doc-title">{{ doc.title }}</h1>
       <div class="doc-info">
@@ -42,14 +44,6 @@
     </header>
 
     <section class="doc-body">
-      <aside class="doc-outline-placeholder" aria-label="文档导航预留区域">
-        <div class="placeholder-card">
-          <span class="placeholder-label">预留区域</span>
-          <h2>文档导航</h2>
-          <p>后续可在这里接入目录、章节锚点或文档导航能力。</p>
-        </div>
-      </aside>
-
       <div class="doc-reader">
         <PageViewer
           :pages-base-url="doc.pagesBaseUrl"
@@ -104,26 +98,52 @@ function displayMeta(value: string) {
 .doc-view {
   max-width: 1440px;
   margin: 0 auto;
-  padding: 24px 20px 80px;
+  padding: 24px 20px 72px;
 }
 
 .back-link {
-  display: inline-block;
-  color: #4a7c6f;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent-strong);
   text-decoration: none;
   font-size: 14px;
-  margin-bottom: 16px;
-  transition: color 0.2s;
+  font-weight: 700;
+  transition: color 0.2s, background-color 0.2s;
+  padding: 7px 10px;
+  border-radius: 7px;
+  background: var(--accent-soft);
+}
+
+.back-link::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-left: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
 }
 
 .back-link:hover {
-  color: #3d6a5e;
+  color: var(--accent);
+  background: #dff0ec;
 }
 
 .doc-header {
-  margin-bottom: 32px;
-  padding-bottom: 24px;
-  border-bottom: 1px solid #e0ddd5;
+  margin-bottom: 24px;
+  padding: 22px 24px 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.doc-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
 }
 
 .doc-meta {
@@ -131,53 +151,57 @@ function displayMeta(value: string) {
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
-  margin-bottom: 12px;
+  justify-content: flex-end;
 }
 
 .code-badge {
   font-size: 14px;
-  font-weight: 600;
-  color: #4a7c6f;
-  background: #e8f4f0;
-  padding: 4px 12px;
+  font-weight: 750;
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+  padding: 5px 10px;
   border-radius: 6px;
 }
 
 .category-tag {
   font-size: 13px;
-  color: #666;
-  background: #f5f4ee;
-  padding: 3px 10px;
-  border-radius: 4px;
+  font-weight: 650;
+  color: var(--text-muted);
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  padding: 4px 9px;
+  border-radius: 6px;
 }
 
 .year-tag {
   font-size: 13px;
-  color: #888;
+  color: var(--text-muted);
 }
 
 .status-tag {
   font-size: 12px;
-  font-weight: 600;
-  color: #866300;
-  background: #fff5d8;
-  padding: 4px 10px;
-  border-radius: 999px;
+  font-weight: 750;
+  color: var(--warn);
+  background: var(--warn-soft);
+  padding: 5px 9px;
+  border-radius: 6px;
 }
 
 .doc-title {
-  font-size: 24px;
-  font-weight: 600;
-  line-height: 1.4;
-  color: #2c3e2d;
-  margin: 0 0 12px;
+  max-width: 980px;
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 760;
+  line-height: 1.25;
+  color: var(--text);
+  margin: 0 0 14px;
 }
 
 .doc-info {
   display: flex;
   gap: 16px;
+  flex-wrap: wrap;
   font-size: 14px;
-  color: #999;
+  color: var(--text-muted);
 }
 
 .doc-details {
@@ -192,10 +216,10 @@ function displayMeta(value: string) {
   flex-direction: column;
   gap: 6px;
   min-width: 0;
-  padding: 12px 14px;
-  border: 1px solid #ebe5da;
-  border-radius: 10px;
-  background: #faf8f2;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface-soft);
 }
 
 .detail-item-wide {
@@ -204,60 +228,20 @@ function displayMeta(value: string) {
 
 .detail-label {
   font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: #8b887f;
+  font-weight: 750;
+  letter-spacing: 0;
+  color: var(--text-subtle);
 }
 
 .detail-value {
   font-size: 14px;
   line-height: 1.5;
-  color: #39453b;
+  color: var(--text);
   word-break: break-word;
 }
 
 .doc-body {
-  margin-top: 16px;
-  display: grid;
-  grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
-  gap: 32px;
-  align-items: start;
-}
-
-.doc-outline-placeholder {
-  position: sticky;
-  top: 24px;
-}
-
-.placeholder-card {
-  padding: 20px;
-  background: #f7f5ef;
-  border: 1px solid #e8e1d7;
-  border-radius: 16px;
-  color: #6a6a63;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
-}
-
-.placeholder-label {
-  display: inline-flex;
-  margin-bottom: 10px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: #ebe4d8;
-  color: #7b6a4e;
-  font-size: 12px;
-  letter-spacing: 0.08em;
-}
-
-.placeholder-card h2 {
-  margin: 0 0 10px;
-  font-size: 18px;
-  color: #3d4d40;
-}
-
-.placeholder-card p {
-  margin: 0;
-  line-height: 1.7;
+  margin-top: 18px;
 }
 
 .doc-reader {
@@ -268,36 +252,41 @@ function displayMeta(value: string) {
   text-align: center;
   padding: 80px 20px;
   font-size: 16px;
-  color: #999;
+  color: var(--text-subtle);
 }
 
 .status-msg.error {
-  color: #c44;
+  color: var(--danger);
 }
 
 .status-msg a {
-  color: #4a7c6f;
+  color: var(--accent);
   text-decoration: none;
+  font-weight: 700;
 }
 
 @media (max-width: 1024px) {
   .doc-details {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
-  .doc-body {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-
-  .doc-outline-placeholder {
-    position: static;
-  }
 }
 
 @media (max-width: 768px) {
   .doc-view {
     padding: 16px 12px 60px;
+  }
+
+  .doc-header {
+    padding: 16px;
+  }
+
+  .doc-topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .doc-meta {
+    justify-content: flex-start;
   }
 
   .doc-title {

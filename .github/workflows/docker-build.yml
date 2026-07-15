@@ -1,9 +1,13 @@
 name: Build and Push Docker Image
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
+    inputs:
+      rollout_after_push:
+        description: 构建并推送后是否立即部署该镜像
+        required: false
+        type: boolean
+        default: false
 
 jobs:
   build-push-image:
@@ -54,7 +58,7 @@ jobs:
       - name: 安装 Python 依赖
         run: pip install -r scripts/requirements.txt
 
-      - name: 构建图片与资源索引
+      - name: 构建页面图片与资源索引
         run: python scripts/build_assets.py
 
       # 再构建前端，把 Vue 站点输出到同一个 dist 目录。
@@ -114,6 +118,7 @@ jobs:
           echo "自动生成 tag：${{ steps.image_meta.outputs.std_tag }}"
 
   deploy-image:
+    if: ${{ inputs.rollout_after_push }}
     needs: build-push-image
     uses: ./.github/workflows/docker-rollout.yml
     with:

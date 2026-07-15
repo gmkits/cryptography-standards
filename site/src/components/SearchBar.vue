@@ -1,6 +1,6 @@
 <template>
   <div class="search-bar">
-    <div class="search-icon">🔍</div>
+    <div class="search-icon" aria-hidden="true"></div>
     <input
       ref="inputRef"
       type="text"
@@ -45,51 +45,80 @@ onMounted(() => {
 .search-bar {
   display: flex;
   align-items: center;
-  background: #fff;
-  border: 2px solid #e0ddd5;
-  border-radius: 12px;
-  padding: 0 16px;
-  height: 52px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0 14px;
+  height: 54px;
   width: 100%;
-  max-width: 640px;
-  margin: 0 auto;
+  box-shadow: var(--shadow-sm);
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .search-bar:focus-within {
-  border-color: #4a7c6f;
-  box-shadow: 0 0 0 3px rgba(74, 124, 111, 0.12);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.12);
 }
 
 .search-icon {
-  font-size: 18px;
-  margin-right: 10px;
-  opacity: 0.5;
+  position: relative;
+  width: 18px;
+  height: 18px;
+  margin-right: 12px;
+  flex: 0 0 auto;
+}
+
+.search-icon::before {
+  content: "";
+  position: absolute;
+  inset: 1px 4px 4px 1px;
+  border: 2px solid var(--text-subtle);
+  border-radius: 999px;
+}
+
+.search-icon::after {
+  content: "";
+  position: absolute;
+  right: 1px;
+  bottom: 1px;
+  width: 7px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--text-subtle);
+  transform: rotate(45deg);
+  transform-origin: center;
 }
 
 input {
   flex: 1;
   border: none;
   outline: none;
-  font-size: 16px;
+  font-size: 15px;
   background: transparent;
-  color: #2c3e2d;
+  color: var(--text);
 }
 
 input::placeholder {
-  color: #a0a09a;
+  color: var(--text-subtle);
 }
 
 .clear-btn {
   border: none;
-  background: none;
-  font-size: 16px;
+  background: var(--surface-soft);
+  border-radius: 999px;
+  font-size: 13px;
   cursor: pointer;
-  color: #999;
-  padding: 4px 8px;
+  color: var(--text-subtle);
+  width: 28px;
+  height: 28px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .clear-btn:hover {
-  color: #555;
+  color: var(--text);
+  background: #eef2f6;
 }
 </style>

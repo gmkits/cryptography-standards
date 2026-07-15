@@ -423,8 +423,8 @@ function scrollToTop() {
 
 .viewer-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 220px;
-  gap: 24px;
+  grid-template-columns: minmax(0, 1fr) 232px;
+  gap: 20px;
   align-items: start;
 }
 
@@ -439,12 +439,12 @@ function scrollToTop() {
 .viewer-toolbar {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 18px;
-  border: 1px solid #e4ddd1;
-  border-radius: 16px;
-  background: #fcfaf5;
-  box-shadow: 0 8px 24px rgba(34, 48, 37, 0.06);
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
   max-height: calc(100vh - 32px);
   overflow-y: auto;
   scrollbar-gutter: stable;
@@ -454,7 +454,7 @@ function scrollToTop() {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  color: #405246;
+  color: var(--text);
 }
 
 .toolbar-heading {
@@ -466,12 +466,14 @@ function scrollToTop() {
 
 .toolbar-header strong {
   font-size: 18px;
+  line-height: 1.2;
 }
 
 .toolbar-label {
   font-size: 12px;
-  letter-spacing: 0.08em;
-  color: #7b6a4e;
+  font-weight: 750;
+  letter-spacing: 0;
+  color: var(--text-subtle);
 }
 
 .follow-indicator,
@@ -485,18 +487,18 @@ function scrollToTop() {
   align-items: center;
   justify-content: center;
   padding: 5px 10px;
-  border: 1px solid #cfe0d9;
-  background: #eef5f2;
-  color: #4a7c6f;
+  border: 1px solid rgba(15, 118, 110, 0.18);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 750;
   white-space: nowrap;
 }
 
 .follow-indicator.navigating {
-  border-color: #d8c6a4;
-  background: #f7efdf;
-  color: #8a6a2f;
+  border-color: rgba(161, 98, 7, 0.18);
+  background: var(--warn-soft);
+  color: var(--warn);
 }
 
 .reading-state {
@@ -505,19 +507,19 @@ function scrollToTop() {
   justify-content: space-between;
   gap: 12px;
   padding: 10px 12px;
-  border: 1px solid #d8e4dd;
-  background: #f7fbf8;
-  color: #405246;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--text);
 }
 
 .reading-state.navigating {
-  border-color: #ead9b6;
-  background: #fff8eb;
+  border-color: rgba(161, 98, 7, 0.2);
+  background: var(--warn-soft);
 }
 
 .state-label {
   font-size: 12px;
-  color: #7b6a4e;
+  color: var(--text-subtle);
 }
 
 .reading-state strong {
@@ -535,9 +537,9 @@ function scrollToTop() {
   flex-direction: column;
   gap: 10px;
   padding: 12px;
-  border: 1px solid #e7dfd2;
-  border-radius: 12px;
-  background: linear-gradient(180deg, #fffdf8 0%, #f6f1e7 100%);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface-soft);
 }
 
 .progress-summary,
@@ -550,7 +552,7 @@ function scrollToTop() {
 }
 
 .progress-summary {
-  color: #405246;
+  color: var(--text);
   font-size: 14px;
 }
 
@@ -561,7 +563,7 @@ function scrollToTop() {
 
 .progress-meta {
   font-size: 12px;
-  color: #7b6a4e;
+  color: var(--text-muted);
 }
 
 .progress-bar {
@@ -569,37 +571,38 @@ function scrollToTop() {
   height: 8px;
   overflow: hidden;
   border-radius: 999px;
-  background: rgba(74, 124, 111, 0.14);
+  background: #e7ecf2;
 }
 
 .progress-bar-fill {
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, #4a7c6f 0%, #6da693 100%);
+  background: var(--accent);
   transition: width 0.18s ease-out;
 }
 
 .progress-slider {
   width: 100%;
-  accent-color: #4a7c6f;
+  accent-color: var(--accent);
   cursor: pointer;
 }
 
 .progress-scale {
   font-size: 12px;
-  color: #8a7a5e;
+  color: var(--text-subtle);
 }
 
 .nav-button,
 .page-jump button,
 .top-button {
   padding: 10px 12px;
-  background: #4a7c6f;
-  color: #fff;
+  background: var(--accent);
+  color: white;
   border: none;
-  border-radius: 10px;
+  border-radius: 7px;
   cursor: pointer;
   font-size: 14px;
+  font-weight: 700;
   transition: background 0.2s, opacity 0.2s;
 }
 
@@ -613,7 +616,7 @@ function scrollToTop() {
   flex-direction: column;
   gap: 8px;
   font-size: 14px;
-  color: #666;
+  color: var(--text-muted);
 }
 
 .page-jump-controls {
@@ -624,32 +627,36 @@ function scrollToTop() {
 .page-jump input {
   min-width: 0;
   flex: 1;
-  padding: 4px 8px;
-  border: 1.5px solid #e0ddd5;
-  border-radius: 6px;
+  height: 36px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
   text-align: center;
   font-size: 14px;
+  color: var(--text);
+  background: var(--surface);
 }
 
 .nav-button:hover:not(:disabled),
 .page-jump button:hover,
 .top-button:hover {
-  background: #3d6a5e;
+  background: var(--accent-strong);
 }
 
 .pages-container {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
   align-items: center;
 }
 
 .page-frame {
   width: 100%;
   max-width: 860px;
-  background: #fff;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 4px;
-  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08), 0 2px 16px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 10px 28px rgba(16, 24, 40, 0.08);
   overflow: hidden;
   scroll-margin-top: 16px;
 }
@@ -666,9 +673,9 @@ function scrollToTop() {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #bbb;
+  color: var(--text-subtle);
   font-size: 16px;
-  background: #fafaf6;
+  background: var(--surface-soft);
 }
 
 @media (max-width: 1024px) {
@@ -690,7 +697,7 @@ function scrollToTop() {
 @media (max-width: 768px) {
   .viewer-toolbar {
     padding: 16px;
-    border-radius: 14px;
+    border-radius: var(--radius);
   }
 
   .toolbar-actions {

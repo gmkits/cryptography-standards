@@ -148,7 +148,7 @@ jobs:
       - name: 安装 Python 依赖
         run: pip install -r scripts/requirements.txt
 
-      - name: 构建图片与资源索引
+      - name: 构建页面图片与资源索引
         run: python scripts/build_assets.py
 
       - name: 配置 Node.js

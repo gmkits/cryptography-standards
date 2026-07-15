@@ -44,11 +44,12 @@ function onCoverError(e: Event) {
 .doc-card {
   display: flex;
   flex-direction: column;
-  background: #fff;
-  border: 1px solid #ebe7de;
-  border-radius: 10px;
+  min-height: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   overflow: hidden;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 2px 8px rgba(0, 0, 0, 0.03);
+  box-shadow: var(--shadow-sm);
   transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
   text-decoration: none;
   color: inherit;
@@ -56,18 +57,19 @@ function onCoverError(e: Event) {
 
 .doc-card:hover {
   transform: translateY(-2px);
-  border-color: #d7e1dc;
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
 }
 
 .cover-wrap {
   width: 100%;
-  aspect-ratio: 1 / 1.08;
-  background: #f0efe8;
+  aspect-ratio: 4 / 5;
+  background: #eef2f6;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  border-bottom: 1px solid var(--border);
 }
 
 .cover-wrap img {
@@ -77,32 +79,33 @@ function onCoverError(e: Event) {
 }
 
 .card-body {
-  padding: 10px 12px 12px;
+  padding: 13px 14px 14px;
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 9px;
 }
 
 .code-badge {
-  font-size: 11px;
-  font-weight: 600;
-  color: #4a7c6f;
-  background: #e8f4f0;
-  padding: 2px 7px;
-  border-radius: 4px;
+  max-width: 100%;
+  font-size: 12px;
+  line-height: 1.2;
+  font-weight: 750;
+  color: var(--accent-strong);
   align-self: flex-start;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .card-title {
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.4;
-  color: #2c3e2d;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.45;
+  color: var(--text);
   margin: 0;
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -112,34 +115,34 @@ function onCoverError(e: Event) {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
 }
 
 .meta-pill {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 22px;
-  padding: 0 8px;
-  border: 1px solid #e6e1d7;
-  border-radius: 999px;
-  background: #faf8f2;
+  min-height: 24px;
+  padding: 0 7px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface-soft);
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1;
-  color: #6c6b65;
+  color: var(--text-muted);
   white-space: nowrap;
 }
 
 .meta-pill-placeholder {
-  color: #9b978e;
-  background: #fbf9f4;
+  color: var(--text-subtle);
+  background: var(--surface);
   border-style: dashed;
 }
 
 .meta-pill-category {
-  border-color: #d9e6e0;
-  background: #eef6f2;
-  color: #446d61;
+  border-color: rgba(15, 118, 110, 0.2);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
 }
 </style>

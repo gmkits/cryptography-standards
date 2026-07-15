@@ -54,8 +54,21 @@ function serveGeneratedAssets(): Plugin {
   }
 }
 
+function cleanClientBuildArtifacts(): Plugin {
+  const generatedDir = path.resolve(__dirname, '..', 'dist')
+
+  return {
+    name: 'clean-client-build-artifacts',
+    apply: 'build',
+    buildStart() {
+      fs.rmSync(path.join(generatedDir, 'assets'), { recursive: true, force: true })
+      fs.rmSync(path.join(generatedDir, 'index.html'), { force: true })
+    },
+  }
+}
+
 export default defineConfig({
-  plugins: [vue(), serveGeneratedAssets()],
+  plugins: [cleanClientBuildArtifacts(), vue(), serveGeneratedAssets()],
   base: '/',
   build: {
     outDir: '../dist',

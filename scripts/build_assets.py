@@ -13,11 +13,10 @@ import json
 import os
 import re
 import shutil
-import sys
 import time
 import unicodedata
 
-import fitz  # PyMuPDF
+import pypdfium2 as pdfium
 from PIL import Image, ImageEnhance, ImageFilter
 import io
 
@@ -38,10 +37,6 @@ from metadata_utils import (
     normalize_standard_code,
     normalize_title,
 )
-
-# 压制 MuPDF 对损坏/脏 PDF 的控制台噪音输出，真正失败仍由异常处理。
-fitz.TOOLS.mupdf_display_errors(False)
-fitz.TOOLS.mupdf_display_warnings(False)
 
 # ---------------------------------------------------------------------------
 # 工具函数
@@ -288,39 +283,55 @@ def enrich_with_remote_metadata(pdfs: list[dict]):
     }
 
 
-def render_page_to_webp(page: fitz.Page, width: int, quality: int) -> bytes:
+def extract_text_from_page(page) -> str:
+    """从 PDFium 页面提取文本。"""
+    text_page = page.get_textpage()
+    try:
+        return text_page.get_text_range().strip()
+    finally:
+        text_page.close()
+
+
+def render_page_to_webp(page, width: int, quality: int) -> bytes:
     """将 PDF 页面渲染为 WebP 字节"""
     # 计算缩放比例
-    page_rect = page.rect
-    zoom = width / page_rect.width
-    mat = fitz.Matrix(zoom, zoom)
-    pix = page.get_pixmap(matrix=mat, alpha=False)
-
-    # 通过 Pillow 转为 webp
-    img = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
-    img = img.filter(
-        ImageFilter.UnsharpMask(
-            radius=IMAGE_SHARPEN_RADIUS,
-            percent=IMAGE_SHARPEN_PERCENT,
-            threshold=IMAGE_SHARPEN_THRESHOLD,
+    page_width, _ = page.get_size()
+    zoom = width / page_width
+    bitmap = page.render(scale=zoom)
+    try:
+        # PDFium 渲染后通过 Pillow 做轻量增强并输出 WebP。
+        img = bitmap.to_pil()
+        if img.mode != "RGB":
+            img = img.convert("RGB")
+        img = img.filter(
+            ImageFilter.UnsharpMask(
+                radius=IMAGE_SHARPEN_RADIUS,
+                percent=IMAGE_SHARPEN_PERCENT,
+                threshold=IMAGE_SHARPEN_THRESHOLD,
+            )
         )
-    )
-    img = ImageEnhance.Contrast(img).enhance(IMAGE_CONTRAST)
-    buf = io.BytesIO()
-    img.save(buf, format="WEBP", quality=quality, method=4)
-    return buf.getvalue()
+        img = ImageEnhance.Contrast(img).enhance(IMAGE_CONTRAST)
+        buf = io.BytesIO()
+        img.save(buf, format="WEBP", quality=quality, method=4)
+        return buf.getvalue()
+    finally:
+        bitmap.close()
 
 
 def extract_pdf_text(path: str):
     """提取 PDF 页数、全文文本和摘要。"""
-    doc = fitz.open(path)
+    doc = pdfium.PdfDocument(path)
     try:
         page_count = len(doc)
         text_parts = []
-        for page in doc:
-            text = page.get_text().strip()
-            if text:
-                text_parts.append(text)
+        for page_index in range(page_count):
+            page = doc[page_index]
+            try:
+                text = extract_text_from_page(page)
+                if text:
+                    text_parts.append(text)
+            finally:
+                page.close()
     finally:
         doc.close()
 
@@ -331,7 +342,7 @@ def extract_pdf_text(path: str):
 
 def get_pdf_page_count(path: str) -> int:
     """仅获取页数，用于快速判断渲染目录是否完整。"""
-    doc = fitz.open(path)
+    doc = pdfium.PdfDocument(path)
     try:
         return len(doc)
     finally:
@@ -424,29 +435,33 @@ def process_pdf(info: dict, doc_hash: str):
     pages_dir = os.path.join(doc_dir, "pages")
     os.makedirs(pages_dir, exist_ok=True)
 
-    doc = fitz.open(info["abs_path"])
+    doc = pdfium.PdfDocument(info["abs_path"])
     try:
         page_count = len(doc)
         text_parts = []
 
-        for i, page in enumerate(doc):
-            # 渲染阅读图
-            webp_data = render_page_to_webp(page, IMAGE_PAGE_WIDTH, IMAGE_PAGE_QUALITY)
-            page_path = os.path.join(pages_dir, f"{i + 1:04d}.webp")
-            with open(page_path, "wb") as f:
-                f.write(webp_data)
+        for i in range(page_count):
+            page = doc[i]
+            try:
+                # 渲染阅读图
+                webp_data = render_page_to_webp(page, IMAGE_PAGE_WIDTH, IMAGE_PAGE_QUALITY)
+                page_path = os.path.join(pages_dir, f"{i + 1:04d}.webp")
+                with open(page_path, "wb") as f:
+                    f.write(webp_data)
 
-            # 封面（第一页，较小尺寸）
-            if i == 0:
-                cover_data = render_page_to_webp(page, IMAGE_COVER_WIDTH, IMAGE_COVER_QUALITY)
-                cover_path = os.path.join(doc_dir, "cover.webp")
-                with open(cover_path, "wb") as f:
-                    f.write(cover_data)
+                # 封面（第一页，较小尺寸）
+                if i == 0:
+                    cover_data = render_page_to_webp(page, IMAGE_COVER_WIDTH, IMAGE_COVER_QUALITY)
+                    cover_path = os.path.join(doc_dir, "cover.webp")
+                    with open(cover_path, "wb") as f:
+                        f.write(cover_data)
 
-            # 提取文本
-            text = page.get_text().strip()
-            if text:
-                text_parts.append(text)
+                # 提取文本
+                text = extract_text_from_page(page)
+                if text:
+                    text_parts.append(text)
+            finally:
+                page.close()
     finally:
         doc.close()
 
@@ -460,7 +475,7 @@ def process_pdf(info: dict, doc_hash: str):
 def process_pdf_job(info: dict, doc_hash: str, needs_render: bool, recover_render: bool):
     """子进程任务：提取文本，并在需要时渲染页面。"""
     t0 = time.time()
-    page_count, full_text, excerpt = extract_pdf_text(info["abs_path"])
+    page_count = get_pdf_page_count(info["abs_path"])
     render_complete = is_render_complete(info["id"], doc_hash, page_count)
 
     if needs_render and not render_complete:
@@ -469,6 +484,8 @@ def process_pdf_job(info: dict, doc_hash: str, needs_render: bool, recover_rende
             shutil.rmtree(current_dir)
         page_count, full_text, excerpt = process_pdf(info, doc_hash)
         render_complete = True
+    else:
+        page_count, full_text, excerpt = extract_pdf_text(info["abs_path"])
 
     return {
         "id": info["id"],
