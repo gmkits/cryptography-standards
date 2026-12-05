@@ -1,3 +1,7 @@
+declare global {
+  const __DATA_VERSION__: string
+}
+
 export interface DocEntry {
   id: string
   title: string

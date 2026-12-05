@@ -1,3 +1,4 @@
+import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import { defineConfig, type Plugin } from 'vite'
@@ -67,9 +68,26 @@ function cleanClientBuildArtifacts(): Plugin {
   }
 }
 
+function computeDataVersion(): string {
+  const dataDir = path.resolve(__dirname, '..', 'dist', 'data')
+  const hash = crypto.createHash('sha256')
+  let found = false
+  for (const name of ['manifest.json', 'search-index.json']) {
+    const filePath = path.join(dataDir, name)
+    if (fs.existsSync(filePath)) {
+      hash.update(fs.readFileSync(filePath))
+      found = true
+    }
+  }
+  return found ? hash.digest('hex').slice(0, 10) : Date.now().toString(36)
+}
+
 export default defineConfig({
   plugins: [cleanClientBuildArtifacts(), vue(), serveGeneratedAssets()],
   base: '/',
+  define: {
+    __DATA_VERSION__: JSON.stringify(computeDataVersion()),
+  },
   build: {
     outDir: '../dist',
     emptyOutDir: false, // 不清空，因为 Python 脚本先写入 docs/ 和 data/

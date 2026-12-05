@@ -45,7 +45,7 @@ async function loadIndex() {
   if (indexLoaded.value || indexLoading.value) return
   indexLoading.value = true
   try {
-    const docs = await fetchJsonArrayOrEmpty<SearchDoc>('/data/search-index.json')
+    const docs = await fetchJsonArrayOrEmpty<SearchDoc>(`/data/search-index.json?v=${__DATA_VERSION__}`)
     if (docs.length === 0) {
       indexLoaded.value = true
       return

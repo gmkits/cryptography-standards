@@ -12,7 +12,7 @@ async function fetchManifest() {
   loading.value = true
   error.value = null
   try {
-    manifest.value = await fetchJsonArray<DocEntry>('/data/manifest.json')
+    manifest.value = await fetchJsonArray<DocEntry>(`/data/manifest.json?v=${__DATA_VERSION__}`)
     loaded.value = true
   } catch (e: any) {
     error.value = e.message || '加载失败'
