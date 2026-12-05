@@ -3,20 +3,45 @@
     <header class="hero">
       <div class="hero-inner">
         <div class="hero-copy">
-          <span class="eyebrow">Standards Library</span>
+          <div class="eyebrow-row">
+            <span class="eyebrow">COMMERCIAL CRYPTOGRAPHY STANDARDS</span>
+            <span class="eyebrow-pill">GB/T · GM/T · ISO</span>
+          </div>
           <h1>密码标准文档库</h1>
-          <p class="subtitle">中国商用密码国家标准、行业标准与公开文档检索。</p>
+          <p class="subtitle">
+            收录中国商用密码国家标准、现行与历史行业标准及国际标准，支持按标准号与关键词检索、分页高清在线阅读。
+          </p>
+          <div class="quick-tags" aria-label="常用算法与标准速查">
+            <span class="quick-tags-label">速查：</span>
+            <button
+              v-for="preset in QUICK_PRESETS"
+              :key="preset.query"
+              type="button"
+              :class="['quick-chip', { active: query === preset.query }]"
+              @click="applyPreset(preset.query)"
+            >
+              {{ preset.label }}
+            </button>
+            <button
+              v-if="query"
+              type="button"
+              class="quick-chip quick-chip-reset"
+              @click="applyPreset('')"
+            >
+              清空筛选
+            </button>
+          </div>
         </div>
 
         <div class="hero-panel">
           <SearchBar
             v-model="query"
-            placeholder="搜索标准编号、名称或关键词…"
+            placeholder="搜索标准编号（如 GM/T 0003、GB/T 39786）、算法名或关键词…"
             @update:model-value="onQueryChange"
           />
           <div class="hero-stats">
-            <span>{{ manifest.length }} 份文档</span>
-            <span>{{ totalPages }} 页</span>
+            <span><strong>{{ manifest.length }}</strong> 份标准全文</span>
+            <span><strong>{{ totalPages }}</strong> 页高清图版</span>
             <span v-if="latestUpdatedAt">更新于 {{ latestUpdatedAt }}</span>
           </div>
         </div>
@@ -84,12 +109,64 @@
           :doc="doc"
         />
       </div>
+
+      <!-- 关联站点与密码工程矩阵 -->
+      <section class="ecosystem-section" aria-labelledby="eco-title">
+        <div class="ecosystem-head">
+          <div>
+            <h2 id="eco-title">关联站点与工程实现生态</h2>
+            <p>查阅标准条文后，可直接前往配套多语言国密库、在线数据网关或架构专栏核对工程实现</p>
+          </div>
+          <a
+            href="https://github.com/gmkits"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ecosystem-more"
+          >
+            GitHub @gmkits ↗
+          </a>
+        </div>
+
+        <div class="ecosystem-grid">
+          <article
+            v-for="site in ECOSYSTEM_SITES"
+            :key="site.domain"
+            class="eco-card"
+          >
+            <div class="eco-card-body">
+              <div class="eco-card-top">
+                <div class="eco-title-group">
+                  <a :href="site.href" target="_blank" rel="noopener noreferrer" class="eco-name">
+                    {{ site.name }} <span aria-hidden="true">↗</span>
+                  </a>
+                  <span class="eco-domain">{{ site.domain }}</span>
+                </div>
+                <span class="eco-badge">{{ site.badge }}</span>
+              </div>
+              <p class="eco-desc">{{ site.desc }}</p>
+            </div>
+            <div class="eco-links">
+              <a
+                v-for="item in site.links"
+                :key="item.label"
+                :href="item.href"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="eco-pill"
+              >
+                {{ item.label }} ↗
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
     </main>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch } from 'vue'
+import { ref, computed, watch, onMounted } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import SearchBar from '../components/SearchBar.vue'
 import CategoryFilter from '../components/CategoryFilter.vue'
 import DocCard from '../components/DocCard.vue'
@@ -98,6 +175,59 @@ import { useManifest } from '../composables/useManifest'
 import { useSearch } from '../composables/useSearch'
 import type { DocEntry } from '../types'
 
+const QUICK_PRESETS = [
+  { label: 'SM2', query: 'SM2' },
+  { label: 'SM3', query: 'SM3' },
+  { label: 'SM4', query: 'SM4' },
+  { label: 'SM9', query: 'SM9' },
+  { label: '祖冲之 ZUC', query: '祖冲之' },
+  { label: 'GM/T 0009', query: '0009' },
+  { label: 'GM/T 0018 SDF', query: '0018' },
+  { label: 'GB/T 39786 密评', query: '39786' },
+]
+
+const ECOSYSTEM_SITES = [
+  {
+    name: 'GMKit 国密双栈工具库',
+    domain: 'gmkit.cn',
+    href: 'https://gmkit.cn',
+    badge: 'Java & TypeScript',
+    desc: '对应本库标准的 Java (cn.gmkit / gmkit-sm9) 与 TypeScript (gmkitx) 多语言实现，内置跨语言共享测试向量与参数手册。',
+    links: [
+      { label: '5 分钟入门', href: 'https://gmkit.cn/guide/' },
+      { label: 'Java 手册', href: 'https://gmkit.cn/manual/java/' },
+      { label: 'TS 手册', href: 'https://gmkit.cn/manual/typescript/' },
+      { label: '跨语言协议', href: 'https://gmkit.cn/manual/interoperability.html' },
+    ],
+  },
+  {
+    name: '尺素工作台 · 尺素 API',
+    domain: 'api.oldletter.cn',
+    href: 'https://api.oldletter.cn',
+    badge: 'REST & MCP 平台',
+    desc: '离线可控的国标数据与算法服务平台，集成保结构可逆脱敏、空间大地测量、法定调休日历、证照质检与 Streamable HTTP MCP。',
+    links: [
+      { label: '打开尺素工作台', href: 'https://api.oldletter.cn' },
+      { label: 'API 调试与 MCP', href: 'https://api.oldletter.cn/explorer' },
+      { label: '离线引擎源码', href: 'https://github.com/gmkits/api-assets' },
+    ],
+  },
+  {
+    name: '沐木技术博客',
+    domain: 'oldletter.cn',
+    href: 'https://oldletter.cn',
+    badge: '15 专栏 · 66 篇',
+    desc: '涵盖密码学可证明安全、国密双证书与数字信封、商密密评改造、分布式数据同步及 JVM 运行时的深度架构手记。',
+    links: [
+      { label: '国密工程实战专栏', href: 'https://oldletter.cn/series/%E5%9B%BD%E5%AF%86%E5%B7%A5%E7%A8%8B%E5%AE%9E%E6%88%98/' },
+      { label: '密码学体系专栏', href: 'https://oldletter.cn/series/%E5%AF%86%E7%A0%81%E5%AD%A6%E4%BD%93%E7%B3%BB/' },
+      { label: '全部技术专栏', href: 'https://oldletter.cn/series/' },
+    ],
+  },
+]
+
+const route = useRoute()
+const router = useRouter()
 const { manifest, loading, error } = useManifest()
 const { search, loadIndex } = useSearch()
 
@@ -106,7 +236,27 @@ const activeCategory = ref('all')
 const sortBy = ref('code')
 const viewMode = ref<'card' | 'list'>('card')
 
-// 全部文档（当前分类筛选后的）
+onMounted(() => {
+  const q = typeof route.query.q === 'string' ? route.query.q.trim() : ''
+  if (q) {
+    query.value = q
+    loadIndex()
+  }
+})
+
+function applyPreset(nextQuery: string) {
+  query.value = nextQuery
+  if (nextQuery.trim()) {
+    loadIndex()
+    router.replace({ query: { ...route.query, q: nextQuery } })
+  } else {
+    const next = { ...route.query }
+    delete next.q
+    router.replace({ query: next })
+  }
+}
+
+// 全部文档
 const allDocs = computed(() => manifest.value)
 const totalPages = computed(() =>
   manifest.value.reduce((sum, doc) => sum + (doc.pageCount || 0), 0)
@@ -126,12 +276,10 @@ const filteredDocs = computed(() => {
     ? search(query.value, manifest.value)
     : [...manifest.value]
 
-  // 分类筛选
   if (activeCategory.value !== 'all') {
     docs = docs.filter((d) => d.category === activeCategory.value)
   }
 
-  // 排序
   docs.sort((a, b) => {
     switch (sortBy.value) {
       case 'year-desc':
@@ -140,7 +288,7 @@ const filteredDocs = computed(() => {
         return (a.year || '0').localeCompare(b.year || '0')
       case 'pages':
         return b.pageCount - a.pageCount
-      default: // code
+      default:
         return a.standardCode.localeCompare(b.standardCode)
     }
   })
@@ -152,7 +300,6 @@ function onQueryChange(val: string) {
   if (val.trim()) loadIndex()
 }
 
-// 搜索时重置分类到「全部」以展示所有结果
 watch(query, (val) => {
   if (val.trim()) activeCategory.value = 'all'
 })
@@ -160,20 +307,22 @@ watch(query, (val) => {
 
 <style scoped>
 .home {
-  min-height: 100vh;
+  min-height: calc(100vh - 120px);
 }
 
 .hero {
   border-bottom: 1px solid var(--border);
-  background: var(--surface);
+  background:
+    radial-gradient(720px 240px at 8% 0%, rgba(15, 118, 110, 0.065), transparent 70%),
+    var(--surface);
 }
 
 .hero-inner {
   max-width: 1240px;
   margin: 0 auto;
-  padding: 34px 20px 24px;
+  padding: 32px 20px 26px;
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(360px, 1.1fr);
+  grid-template-columns: minmax(0, 1.05fr) minmax(360px, 0.95fr);
   gap: 32px;
   align-items: end;
 }
@@ -182,27 +331,88 @@ watch(query, (val) => {
   min-width: 0;
 }
 
+.eyebrow-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
 .eyebrow {
-  display: block;
-  margin-bottom: 8px;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
+  letter-spacing: 0.05em;
   color: var(--accent);
 }
 
+.eyebrow-pill {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
 .hero h1 {
-  font-size: clamp(30px, 4vw, 46px);
+  font-size: clamp(28px, 3.6vw, 42px);
   font-weight: 760;
-  line-height: 1.1;
+  line-height: 1.14;
   color: var(--text);
-  margin: 0 0 12px;
+  margin: 0 0 10px;
 }
 
 .subtitle {
-  max-width: 520px;
-  font-size: 16px;
+  max-width: 580px;
+  font-size: 15px;
+  line-height: 1.65;
   color: var(--text-muted);
   margin: 0;
+}
+
+.quick-tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.quick-tags-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-subtle);
+}
+
+.quick-chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.quick-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.quick-chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.quick-chip-reset {
+  border-style: dashed;
+  color: var(--text-subtle);
 }
 
 .hero-panel {
@@ -220,10 +430,15 @@ watch(query, (val) => {
   color: var(--text-muted);
 }
 
+.hero-stats strong {
+  font-weight: 700;
+  color: var(--text);
+}
+
 .hero-stats span {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
 }
 
 .hero-stats span::before {
@@ -232,7 +447,7 @@ watch(query, (val) => {
   height: 6px;
   border-radius: 999px;
   background: var(--accent);
-  opacity: 0.45;
+  opacity: 0.5;
 }
 
 .main-content {
@@ -328,15 +543,159 @@ watch(query, (val) => {
   color: var(--danger);
 }
 
+/* 关联站点矩阵 */
+.ecosystem-section {
+  margin-top: 48px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+}
+
+.ecosystem-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.ecosystem-head h2 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+}
+
+.ecosystem-head p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.ecosystem-more {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--accent);
+}
+
+.ecosystem-more:hover {
+  text-decoration: underline;
+}
+
+.ecosystem-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.eco-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.eco-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
+  border-top-color: var(--accent);
+}
+
+.eco-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.eco-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.eco-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.eco-name:hover {
+  color: var(--accent);
+}
+
+.eco-domain {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  color: var(--accent);
+}
+
+.eco-badge {
+  font-size: 11px;
+  font-weight: 650;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.eco-desc {
+  margin: 10px 0 14px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+.eco-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+}
+
+.eco-pill {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  transition: all 0.15s ease;
+}
+
+.eco-pill:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+
+@media (max-width: 920px) {
+  .ecosystem-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 768px) {
   .hero-inner {
     grid-template-columns: 1fr;
     gap: 18px;
-    padding: 26px 16px 20px;
+    padding: 24px 16px 20px;
   }
 
   .hero h1 {
-    font-size: 30px;
+    font-size: 28px;
   }
 
   .hero-stats {
@@ -362,14 +721,8 @@ watch(query, (val) => {
     gap: 12px;
   }
 
-  .view-toggle {
-    flex: 1;
-  }
-
-  .view-toggle-btn {
-    flex: 1;
-  }
-
+  .view-toggle,
+  .view-toggle-btn,
   .sort-select {
     flex: 1;
   }
