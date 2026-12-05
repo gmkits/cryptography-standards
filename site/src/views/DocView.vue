@@ -46,6 +46,7 @@
     <section class="doc-body">
       <div class="doc-reader">
         <PageViewer
+          :key="doc.id"
           :pages-base-url="doc.pagesBaseUrl"
           :page-count="doc.pageCount"
         />
@@ -65,16 +66,26 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, watchEffect } from 'vue'
 import { useManifest } from '../composables/useManifest'
 import PageViewer from '../components/PageViewer.vue'
 
+const DEFAULT_TITLE = '密码标准文档库 — GB/T 国标与 GM/T 商密行标在线检索 | bz.gmkit.cn'
 const props = defineProps<{ id: string }>()
 const { manifest, loading, error } = useManifest()
 
 const doc = computed(() =>
   manifest.value.find((d) => d.id === props.id)
 )
+
+watchEffect(() => {
+  if (doc.value) {
+    const prefix = doc.value.standardCode ? `${doc.value.standardCode} ` : ''
+    document.title = `${prefix}${doc.value.title} — 密码标准文档库`
+  } else if (!loading.value) {
+    document.title = DEFAULT_TITLE
+  }
+})
 
 const hasExtendedMeta = computed(() => {
   if (!doc.value) return false

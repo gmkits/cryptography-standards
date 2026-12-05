@@ -112,7 +112,7 @@ const props = defineProps<{
   pageCount: number
 }>()
 
-const VIEWPORT_ANCHOR_OFFSET = 88
+const VIEWPORT_ANCHOR_OFFSET = 96
 const NAVIGATION_COMPLETE_THRESHOLD = 24
 const jumpPage = ref(1)
 const currentPage = ref(1)
@@ -430,7 +430,7 @@ function scrollToTop() {
 
 .viewer-sidebar {
   position: sticky;
-  top: 16px;
+  top: 70px;
   min-width: 0;
   align-self: start;
   z-index: 2;
@@ -445,7 +445,7 @@ function scrollToTop() {
   border-radius: var(--radius);
   background: var(--surface);
   box-shadow: var(--shadow-sm);
-  max-height: calc(100vh - 32px);
+  max-height: calc(100vh - 86px);
   overflow-y: auto;
   scrollbar-gutter: stable;
 }

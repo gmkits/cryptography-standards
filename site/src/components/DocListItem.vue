@@ -1,5 +1,5 @@
 <template>
-  <router-link :to="`/doc/${doc.id}`" class="doc-list-item">
+  <router-link :to="{ name: 'doc', params: { id: doc.id } }" class="doc-list-item">
     <div class="primary">
       <span v-if="doc.standardCode" class="standard-code">{{ doc.standardCode }}</span>
       <h3 class="title">{{ doc.title }}</h3>

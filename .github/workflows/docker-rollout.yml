@@ -162,12 +162,9 @@ jobs:
           mkdir -p "${APP_PATH}"
           decode "${COMPOSE_FILE_B64}" > "${APP_PATH}/docker-compose.prod.yml"
 
-          cat > "${APP_PATH}/.env" <<EOF
-IMAGE_REF=${IMAGE_REF}
-CONTAINER_NAME=${CONTAINER_NAME}
-HOST_PORT=${HOST_PORT}
-CONTAINER_PORT=${CONTAINER_PORT}
-EOF
+          printf 'IMAGE_REF=%s\nCONTAINER_NAME=%s\nHOST_PORT=%s\nCONTAINER_PORT=%s\n' \
+            "${IMAGE_REF}" "${CONTAINER_NAME}" "${HOST_PORT}" "${CONTAINER_PORT}" \
+            > "${APP_PATH}/.env"
 
           cd "${APP_PATH}"
           ${COMPOSE_CMD} --env-file .env -f docker-compose.prod.yml up -d --remove-orphans
@@ -198,7 +195,7 @@ EOF
           docker image prune -f >/dev/null 2>&1 || true
           echo "发布成功，当前镜像：${IMAGE_REF}"
           echo "compose 目录：${APP_PATH}"
-REMOTE_SCRIPT
+          REMOTE_SCRIPT
 
       - name: 部署总结
         run: |

@@ -7,7 +7,9 @@ import unicodedata
 from config import REMOTE_METADATA_NORMALIZED_PATH
 
 _DATE_RE = re.compile(r"^\d{8}$")
-_YEAR_RE = re.compile(r"-(\d{4})")
+_ISO_DATE_YEAR_RE = re.compile(r"^((?:19|20)\d{2})[-/.]\d{1,2}[-/.]\d{1,2}$")
+_YEAR_SUFFIX_RE = re.compile(r"[-—–]((?:19|20)\d{2})(?:\b|$)")
+_BARE_YEAR_RE = re.compile(r"^((?:19|20)\d{2})$")
 _STANDARD_CODE_SEARCH_RE = re.compile(
     r"(GB\/T|GM\/T|GB\/Z|GM\/Z|GBT|GMT|GBZ|GMZ|GBY|GMY)[\s_]*([\d]+(?:\.[\d]+)?(?:-[\d]{4})?)",
     re.IGNORECASE,
@@ -46,11 +48,19 @@ def extract_year(value) -> str:
     text = clean_text(value)
     if not text:
         return ""
+    m_iso = _ISO_DATE_YEAR_RE.match(text)
+    if m_iso:
+        return m_iso.group(1)
+    m_suffix = _YEAR_SUFFIX_RE.search(text)
+    if m_suffix:
+        return m_suffix.group(1)
+    m_bare = _BARE_YEAR_RE.match(text)
+    if m_bare:
+        return m_bare.group(1)
     digits = re.sub(r"[^\d]", "", text)
-    if len(digits) >= 4:
+    if _DATE_RE.match(digits) and digits[:2] in ("19", "20"):
         return digits[:4]
-    match = _YEAR_RE.search(text)
-    return match.group(1) if match else ""
+    return ""
 
 
 def normalize_standard_code(value) -> str:

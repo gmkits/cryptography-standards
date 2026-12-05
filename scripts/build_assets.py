@@ -31,6 +31,7 @@ from config import (
 )
 from metadata_utils import (
     build_remote_indexes,
+    clean_text,
     extract_standard_code,
     extract_year,
     load_remote_metadata,
@@ -82,18 +83,19 @@ def parse_filename(filename: str, category_slug: str):
 
     返回 (standardCode, title, year)
     """
-    stem = os.path.splitext(filename)[0].strip()
+    stem = clean_text(os.path.splitext(filename)[0])
     m = _STANDARD_CODE_RE.search(stem)
     if m:
         raw_code = m.group(1).strip()
-        title = stem[m.end():].strip().lstrip("_-:： ").strip() or stem
+        raw_tail = clean_text(stem[m.end():].strip().lstrip("_-:： ").strip())
         code = normalize_standard_code(raw_code) or extract_standard_code(stem)
-        year = extract_year(code)
+        year = extract_year(code) or extract_year(stem)
+        title = raw_tail or code or stem
         return code, title, year
 
     # 英文标准或无法解析的文件名
-    title = stem
-    return "", title, ""
+    title = clean_text(stem)
+    return "", title, extract_year(stem)
 
 
 def apply_remote_metadata(info: dict, remote_record: dict, match_confidence: str, match_key: str):
@@ -173,6 +175,13 @@ def enrich_with_remote_metadata(pdfs: list[dict]):
 
     records = payload.get("records", [])
     code_index, title_index = build_remote_indexes(records)
+    base_code_titles = {}
+    for rec in records:
+        rc = normalize_standard_code(rec.get("standardCode"))
+        rt = clean_text(rec.get("title"))
+        if rc and rt:
+            base_rc = re.sub(r"-(?:19|20)\d{2}$", "", rc)
+            base_code_titles.setdefault(base_rc, rt)
     matched_by_code = 0
     matched_by_title = 0
     ambiguous_by_code = 0
@@ -254,6 +263,11 @@ def enrich_with_remote_metadata(pdfs: list[dict]):
                 ],
             })
             continue
+
+        if normalized_code and info.get("title") in (info.get("standardCode"), normalized_code, info.get("filename", "")):
+            base_c = re.sub(r"-(?:19|20)\d{2}$", "", normalized_code)
+            if base_c in base_code_titles:
+                info["title"] = base_code_titles[base_c]
 
         unmatched.append({
             "id": info["id"],

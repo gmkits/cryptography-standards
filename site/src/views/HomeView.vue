@@ -51,13 +51,13 @@
     <main class="main-content">
       <CategoryFilter
         v-model="activeCategory"
-        :docs="allDocs"
+        :docs="matchedDocs"
       />
 
       <div class="sort-bar">
         <div>
           <span class="result-count">{{ filteredDocs.length }} 份文档</span>
-          <span v-if="query" class="query-hint">匹配 “{{ query }}”</span>
+          <span v-if="query.trim()" class="query-hint">匹配 “{{ query.trim() }}”</span>
         </div>
         <div class="toolbar-controls">
           <div class="view-toggle" role="tablist" aria-label="文档视图模式">
@@ -79,8 +79,9 @@
             </button>
           </div>
 
-          <select v-model="sortBy" class="sort-select">
-            <option value="code">按编号排序</option>
+          <select v-model="sortBy" class="sort-select" aria-label="排序方式">
+            <option v-if="query.trim()" value="default">按相关度排序</option>
+            <option :value="query.trim() ? 'code' : 'default'">按编号排序</option>
             <option value="year-desc">按年份（新→旧）</option>
             <option value="year-asc">按年份（旧→新）</option>
             <option value="pages">按页数排序</option>
@@ -233,10 +234,11 @@ const { search, loadIndex } = useSearch()
 
 const query = ref('')
 const activeCategory = ref('all')
-const sortBy = ref('code')
+const sortBy = ref<'default' | 'code' | 'year-desc' | 'year-asc' | 'pages'>('default')
 const viewMode = ref<'card' | 'list'>('card')
 
 onMounted(() => {
+  document.title = '密码标准文档库 — GB/T 国标与 GM/T 商密行标在线检索 | bz.gmkit.cn'
   const q = typeof route.query.q === 'string' ? route.query.q.trim() : ''
   if (q) {
     query.value = q
@@ -244,20 +246,44 @@ onMounted(() => {
   }
 })
 
-function applyPreset(nextQuery: string) {
-  query.value = nextQuery
-  if (nextQuery.trim()) {
-    loadIndex()
-    router.replace({ query: { ...route.query, q: nextQuery } })
-  } else {
+function syncRouteQuery(nextQuery: string) {
+  const trimmed = nextQuery.trim()
+  const currentQ = typeof route.query.q === 'string' ? route.query.q : ''
+  if (trimmed) {
+    if (currentQ !== trimmed) {
+      router.replace({ query: { ...route.query, q: trimmed } })
+    }
+  } else if ('q' in route.query) {
     const next = { ...route.query }
     delete next.q
     router.replace({ query: next })
   }
 }
 
-// 全部文档
-const allDocs = computed(() => manifest.value)
+function applyPreset(nextQuery: string) {
+  activeCategory.value = 'all'
+  sortBy.value = 'default'
+  query.value = nextQuery
+  if (nextQuery.trim()) {
+    loadIndex()
+  }
+  syncRouteQuery(nextQuery)
+}
+
+function compareByCode(a: DocEntry, b: DocEntry): number {
+  const aHasCode = a.standardCode ? 0 : 1
+  const bHasCode = b.standardCode ? 0 : 1
+  if (aHasCode !== bHasCode) return aHasCode - bHasCode
+  if (a.standardCode && b.standardCode) {
+    const cmp = a.standardCode.localeCompare(b.standardCode, 'zh-CN', {
+      numeric: true,
+      sensitivity: 'base',
+    })
+    if (cmp !== 0) return cmp
+  }
+  return a.title.localeCompare(b.title, 'zh-CN', { numeric: true, sensitivity: 'base' })
+}
+
 const totalPages = computed(() =>
   manifest.value.reduce((sum, doc) => sum + (doc.pageCount || 0), 0)
 )
@@ -270,38 +296,68 @@ const latestUpdatedAt = computed(() => {
   return dates.at(-1) ?? ''
 })
 
+// 搜索匹配结果（供分类计数与列表筛选共享）
+const matchedDocs = computed<DocEntry[]>(() => {
+  const trimmed = query.value.trim()
+  return trimmed ? search(trimmed, manifest.value) : manifest.value
+})
+
 // 搜索结果 → 分类筛选 → 排序
 const filteredDocs = computed(() => {
-  let docs: DocEntry[] = query.value
-    ? search(query.value, manifest.value)
-    : [...manifest.value]
+  const hasQuery = Boolean(query.value.trim())
+  const base =
+    activeCategory.value === 'all'
+      ? [...matchedDocs.value]
+      : matchedDocs.value.filter((d) => d.category === activeCategory.value)
 
-  if (activeCategory.value !== 'all') {
-    docs = docs.filter((d) => d.category === activeCategory.value)
+  // 有搜索词且使用默认排序时，保留 MiniSearch 相关度排序
+  if (hasQuery && sortBy.value === 'default') {
+    return base
   }
 
-  docs.sort((a, b) => {
+  base.sort((a, b) => {
     switch (sortBy.value) {
-      case 'year-desc':
-        return (b.year || '0').localeCompare(a.year || '0')
-      case 'year-asc':
-        return (a.year || '0').localeCompare(b.year || '0')
+      case 'year-desc': {
+        if (!a.year && b.year) return 1
+        if (a.year && !b.year) return -1
+        if (a.year !== b.year) return b.year.localeCompare(a.year)
+        return compareByCode(a, b)
+      }
+      case 'year-asc': {
+        if (!a.year && b.year) return 1
+        if (a.year && !b.year) return -1
+        if (a.year !== b.year) return a.year.localeCompare(b.year)
+        return compareByCode(a, b)
+      }
       case 'pages':
-        return b.pageCount - a.pageCount
+        return b.pageCount - a.pageCount || compareByCode(a, b)
+      case 'code':
       default:
-        return a.standardCode.localeCompare(b.standardCode)
+        return compareByCode(a, b)
     }
   })
 
-  return docs
+  return base
 })
 
 function onQueryChange(val: string) {
-  if (val.trim()) loadIndex()
+  if (val.trim()) {
+    loadIndex()
+  }
+  syncRouteQuery(val)
 }
 
 watch(query, (val) => {
-  if (val.trim()) activeCategory.value = 'all'
+  if (!val.trim() && sortBy.value === 'code') {
+    sortBy.value = 'default'
+  }
+  if (
+    activeCategory.value !== 'all' &&
+    matchedDocs.value.length > 0 &&
+    !matchedDocs.value.some((d) => d.category === activeCategory.value)
+  ) {
+    activeCategory.value = 'all'
+  }
 })
 </script>
 

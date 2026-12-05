@@ -1,5 +1,5 @@
 <template>
-  <router-link :to="`/doc/${doc.id}`" class="doc-card">
+  <router-link :to="{ name: 'doc', params: { id: doc.id } }" class="doc-card">
     <div class="cover-wrap">
       <img
         :src="doc.coverUrl"
