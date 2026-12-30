@@ -1,23 +1,38 @@
 <template>
   <div class="home">
-    <header class="hero">
-      <div class="hero-inner">
-        <div class="hero-copy">
-          <div class="eyebrow-row">
-            <span class="eyebrow">COMMERCIAL CRYPTOGRAPHY STANDARDS</span>
-            <span class="eyebrow-pill">GB/T · GM/T · GM/Z · GM/Y</span>
+    <section class="masthead">
+      <div class="masthead-inner">
+        <div class="masthead-top">
+          <div class="title-block">
+            <h1>中国商用密码标准文献库</h1>
+            <p class="subtitle">
+              收录 GB/T 国家标准、GM/T 行业标准、指导性文件与研究报告，支持全文检索、原版流式阅读与本地持久化批注。
+            </p>
           </div>
-          <h1>密码标准文档库</h1>
-          <p class="subtitle">
-            收录中国商用密码国家标准、现行与历史行业标准、指导性文件及研究报告，支持全文检索、S3 原版流式阅读与站内持久化批注导出。
-          </p>
-          <div class="quick-tags" aria-label="常用算法与标准速查">
-            <span class="quick-tags-label">速查：</span>
+          <div v-if="manifest.length" class="stats-inline">
+            <span><strong class="mono">{{ manifest.length }}</strong> 份标准</span>
+            <span class="dot" aria-hidden="true">·</span>
+            <span><strong class="mono">{{ totalPages.toLocaleString() }}</strong> 页原件</span>
+            <template v-if="latestUpdatedAt">
+              <span class="dot" aria-hidden="true">·</span>
+              <span>同步至 <strong class="mono">{{ latestUpdatedAt }}</strong></span>
+            </template>
+          </div>
+        </div>
+
+        <div class="search-block">
+          <SearchBar
+            v-model="query"
+            placeholder="搜索标准编号（如 GM/T 0044、GB/T 39786）、算法名或起草单位…"
+            @update:model-value="onQueryChange"
+          />
+          <div class="quick-row" aria-label="常用检索词">
+            <span class="quick-label">常用：</span>
             <button
               v-for="preset in QUICK_PRESETS"
               :key="preset.query"
               type="button"
-              :class="['quick-chip', { active: query === preset.query }]"
+              :class="['quick-tag', { active: query === preset.query }]"
               @click="applyPreset(preset.query)"
             >
               {{ preset.label }}
@@ -25,77 +40,84 @@
             <button
               v-if="query"
               type="button"
-              class="quick-chip quick-chip-reset"
+              class="quick-clear"
               @click="applyPreset('')"
             >
-              清空筛选
+              重置
             </button>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="hero-panel">
-          <SearchBar
-            v-model="query"
-            placeholder="搜索标准编号（如 GM/T 0003、GB/T 39786）、算法名或关键词…"
-            @update:model-value="onQueryChange"
-          />
-          <div class="hero-stats">
-            <span><strong>{{ manifest.length }}</strong> 份标准全文</span>
-            <span><strong>{{ totalPages }}</strong> 页原版 PDF（支持批注）</span>
-            <span v-if="latestUpdatedAt">更新于 {{ latestUpdatedAt }}</span>
+    <main class="main-container">
+      <div class="filter-toolbar">
+        <CategoryFilter
+          v-model="activeCategory"
+          :docs="matchedDocs"
+        />
+
+        <div class="controls-bar">
+          <div class="result-summary">
+            <span class="mono count-num">{{ filteredDocs.length }}</span>
+            <span>份文献</span>
+            <span v-if="query.trim()" class="match-query">· “{{ query.trim() }}”</span>
+          </div>
+
+          <div class="right-controls">
+            <div class="select-wrap">
+              <select v-model="sortBy" class="sort-select" aria-label="排序方式">
+                <option v-if="query.trim()" value="default">按相关度</option>
+                <option :value="query.trim() ? 'code' : 'default'">按标准编号</option>
+                <option value="year-desc">年份 新 → 旧</option>
+                <option value="year-asc">年份 旧 → 新</option>
+                <option value="pages">页数 多 → 少</option>
+              </select>
+              <svg class="select-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 4.5l3 3 3-3" />
+              </svg>
+            </div>
+
+            <div class="view-switch" role="tablist" aria-label="视图切换">
+              <button
+                type="button"
+                :class="['switch-btn', { active: viewMode === 'card' }]"
+                :aria-pressed="viewMode === 'card'"
+                title="封面网格"
+                @click="viewMode = 'card'"
+              >
+                <svg viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                  <rect x="1.8" y="1.8" width="4.6" height="4.6" rx="1" />
+                  <rect x="8.6" y="1.8" width="4.6" height="4.6" rx="1" />
+                  <rect x="1.8" y="8.6" width="4.6" height="4.6" rx="1" />
+                  <rect x="8.6" y="8.6" width="4.6" height="4.6" rx="1" />
+                </svg>
+                <span>封面</span>
+              </button>
+              <button
+                type="button"
+                :class="['switch-btn', { active: viewMode === 'list' }]"
+                :aria-pressed="viewMode === 'list'"
+                title="紧凑列表"
+                @click="viewMode = 'list'"
+              >
+                <svg viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+                  <path d="M2.2 3.8h10.6M2.2 7.5h10.6M2.2 11.2h10.6" />
+                </svg>
+                <span>列表</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
-    </header>
 
-    <main class="main-content">
-      <CategoryFilter
-        v-model="activeCategory"
-        :docs="matchedDocs"
-      />
-
-      <div class="sort-bar">
-        <div>
-          <span class="result-count">{{ filteredDocs.length }} 份文档</span>
-          <span v-if="query.trim()" class="query-hint">匹配 “{{ query.trim() }}”</span>
-        </div>
-        <div class="toolbar-controls">
-          <div class="view-toggle" role="tablist" aria-label="文档视图模式">
-            <button
-              type="button"
-              :class="['view-toggle-btn', { active: viewMode === 'card' }]"
-              :aria-pressed="viewMode === 'card'"
-              @click="viewMode = 'card'"
-            >
-              卡片
-            </button>
-            <button
-              type="button"
-              :class="['view-toggle-btn', { active: viewMode === 'list' }]"
-              :aria-pressed="viewMode === 'list'"
-              @click="viewMode = 'list'"
-            >
-              列表
-            </button>
-          </div>
-
-          <select v-model="sortBy" class="sort-select" aria-label="排序方式">
-            <option v-if="query.trim()" value="default">按相关度排序</option>
-            <option :value="query.trim() ? 'code' : 'default'">按编号排序</option>
-            <option value="year-desc">按年份（新→旧）</option>
-            <option value="year-asc">按年份（旧→新）</option>
-            <option value="pages">按页数排序</option>
-          </select>
-        </div>
+      <div v-if="loading" class="empty-state">正在加载标准索引…</div>
+      <div v-else-if="error" class="empty-state is-error">{{ error }}</div>
+      <div v-else-if="filteredDocs.length === 0" class="empty-state">
+        未找到匹配的标准文献
       </div>
 
-      <div v-if="loading" class="status-msg">加载中…</div>
-      <div v-else-if="error" class="status-msg error">{{ error }}</div>
-      <div v-else-if="filteredDocs.length === 0" class="status-msg">
-        没有找到匹配的文档
-      </div>
-
-      <div v-if="filteredDocs.length > 0 && viewMode === 'card'" class="card-grid">
+      <div v-else-if="viewMode === 'card'" class="card-grid">
         <DocCard
           v-for="doc in filteredDocs"
           :key="doc.id"
@@ -103,7 +125,14 @@
         />
       </div>
 
-      <div v-else-if="filteredDocs.length > 0" class="list-view">
+      <div v-else class="ledger-table">
+        <div class="ledger-head" aria-hidden="true">
+          <span>标准编号</span>
+          <span>标准名称</span>
+          <span>分类</span>
+          <span class="align-right">年份</span>
+          <span class="align-right">页数</span>
+        </div>
         <DocListItem
           v-for="doc in filteredDocs"
           :key="doc.id"
@@ -111,55 +140,22 @@
         />
       </div>
 
-      <!-- 关联站点与密码工程矩阵 -->
-      <section class="ecosystem-section" aria-labelledby="eco-title">
-        <div class="ecosystem-head">
-          <div>
-            <h2 id="eco-title">关联站点与工程实现生态</h2>
-            <p>查阅标准条文后，可直接前往配套多语言国密库、在线数据网关或架构专栏核对工程实现</p>
+      <!-- 极简关联生态栏 -->
+      <section class="eco-strip" aria-label="配套工程实现与技术站点">
+        <a
+          v-for="site in ECOSYSTEM_SITES"
+          :key="site.domain"
+          :href="site.href"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="eco-item"
+        >
+          <div class="eco-item-head">
+            <span class="eco-item-name">{{ site.name }}</span>
+            <span class="eco-item-host">{{ site.domain }} ↗</span>
           </div>
-          <a
-            href="https://github.com/gmkits"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="ecosystem-more"
-          >
-            GitHub @gmkits ↗
-          </a>
-        </div>
-
-        <div class="ecosystem-grid">
-          <article
-            v-for="site in ECOSYSTEM_SITES"
-            :key="site.domain"
-            class="eco-card"
-          >
-            <div class="eco-card-body">
-              <div class="eco-card-top">
-                <div class="eco-title-group">
-                  <a :href="site.href" target="_blank" rel="noopener noreferrer" class="eco-name">
-                    {{ site.name }} <span aria-hidden="true">↗</span>
-                  </a>
-                  <span class="eco-domain">{{ site.domain }}</span>
-                </div>
-                <span class="eco-badge">{{ site.badge }}</span>
-              </div>
-              <p class="eco-desc">{{ site.desc }}</p>
-            </div>
-            <div class="eco-links">
-              <a
-                v-for="item in site.links"
-                :key="item.label"
-                :href="item.href"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="eco-pill"
-              >
-                {{ item.label }} ↗
-              </a>
-            </div>
-          </article>
-        </div>
+          <p class="eco-item-desc">{{ site.desc }}</p>
+        </a>
       </section>
     </main>
   </div>
@@ -183,8 +179,9 @@ const QUICK_PRESETS = [
   { label: 'SM9', query: 'SM9' },
   { label: '祖冲之 ZUC', query: '祖冲之' },
   { label: 'GM/T 0009', query: '0009' },
-  { label: 'GM/T 0018 SDF', query: '0018' },
+  { label: 'GM/T 0018', query: '0018' },
   { label: 'GB/T 39786 密评', query: '39786' },
+  { label: '2025 新版', query: '2025' },
 ]
 
 const ECOSYSTEM_SITES = [
@@ -192,38 +189,19 @@ const ECOSYSTEM_SITES = [
     name: 'GMKit 国密双栈工具库',
     domain: 'gmkit.cn',
     href: 'https://gmkit.cn',
-    badge: 'Java & TypeScript',
-    desc: '对应本库标准的 Java (cn.gmkit / gmkit-sm9) 与 TypeScript (gmkitx) 多语言实现，内置跨语言共享测试向量与参数手册。',
-    links: [
-      { label: '5 分钟入门', href: 'https://gmkit.cn/guide/' },
-      { label: 'Java 手册', href: 'https://gmkit.cn/manual/java/' },
-      { label: 'TS 手册', href: 'https://gmkit.cn/manual/typescript/' },
-      { label: '跨语言协议', href: 'https://gmkit.cn/manual/interoperability.html' },
-    ],
+    desc: '本库标准对应的 Java 与 TypeScript 多语言实现、共享测试向量与参数手册。',
   },
   {
-    name: '尺素工作台 · 尺素 API',
+    name: '尺素工作台 & API',
     domain: 'api.oldletter.cn',
     href: 'https://api.oldletter.cn',
-    badge: 'REST & MCP 平台',
-    desc: '离线可控的国标数据与算法服务平台，集成保结构可逆脱敏、空间大地测量、法定调休日历、证照质检与 Streamable HTTP MCP。',
-    links: [
-      { label: '打开尺素工作台', href: 'https://api.oldletter.cn' },
-      { label: 'API 调试与 MCP', href: 'https://api.oldletter.cn/explorer' },
-      { label: '离线引擎源码', href: 'https://github.com/gmkits/api-assets' },
-    ],
+    desc: '国标数据与算法服务平台，集成保结构脱敏、空间大地测量与 Streamable HTTP MCP。',
   },
   {
     name: '沐木技术博客',
     domain: 'oldletter.cn',
     href: 'https://oldletter.cn',
-    badge: '15 专栏 · 66 篇',
-    desc: '涵盖密码学可证明安全、国密双证书与数字信封、商密密评改造、分布式数据同步及 JVM 运行时的深度架构手记。',
-    links: [
-      { label: '国密工程实战专栏', href: 'https://oldletter.cn/series/%E5%9B%BD%E5%AF%86%E5%B7%A5%E7%A8%8B%E5%AE%9E%E6%88%98/' },
-      { label: '密码学体系专栏', href: 'https://oldletter.cn/series/%E5%AF%86%E7%A0%81%E5%AD%A6%E4%BD%93%E7%B3%BB/' },
-      { label: '全部技术专栏', href: 'https://oldletter.cn/series/' },
-    ],
+    desc: '涵盖可证明安全、国密双证书与数字信封、商密密评改造的工程架构专栏。',
   },
 ]
 
@@ -238,7 +216,7 @@ const sortBy = ref<'default' | 'code' | 'year-desc' | 'year-asc' | 'pages'>('def
 const viewMode = ref<'card' | 'list'>('card')
 
 onMounted(() => {
-  document.title = '密码标准文档库 — GB/T 国标与 GM/T 商密行标在线检索 | bz.gmkit.cn'
+  document.title = '密码标准文献库 — 中国商用密码国标与行标检索阅读 | bz.gmkit.cn'
   const q = typeof route.query.q === 'string' ? route.query.q.trim() : ''
   if (q) {
     query.value = q
@@ -287,22 +265,20 @@ function compareByCode(a: DocEntry, b: DocEntry): number {
 const totalPages = computed(() =>
   manifest.value.reduce((sum, doc) => sum + (doc.pageCount || 0), 0)
 )
+
 const latestUpdatedAt = computed(() => {
   const dates = manifest.value
     .map((doc) => doc.updatedAt)
     .filter(Boolean)
     .sort()
-
   return dates.at(-1) ?? ''
 })
 
-// 搜索匹配结果（供分类计数与列表筛选共享）
 const matchedDocs = computed<DocEntry[]>(() => {
   const trimmed = query.value.trim()
   return trimmed ? search(trimmed, manifest.value) : manifest.value
 })
 
-// 搜索结果 → 分类筛选 → 排序
 const filteredDocs = computed(() => {
   const hasQuery = Boolean(query.value.trim())
   const base =
@@ -310,7 +286,6 @@ const filteredDocs = computed(() => {
       ? [...matchedDocs.value]
       : matchedDocs.value.filter((d) => d.category === activeCategory.value)
 
-  // 有搜索词且使用默认排序时，保留 MiniSearch 相关度排序
   if (hasQuery && sortBy.value === 'default') {
     return base
   }
@@ -362,425 +337,353 @@ watch(query, (val) => {
 </script>
 
 <style scoped>
-.home {
-  min-height: calc(100vh - 120px);
+.masthead {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
-.hero {
-  border-bottom: 1px solid var(--border);
-  background:
-    radial-gradient(720px 240px at 8% 0%, rgba(15, 118, 110, 0.065), transparent 70%),
-    var(--surface);
-}
-
-.hero-inner {
-  max-width: 1240px;
+.masthead-inner {
+  max-width: 1320px;
   margin: 0 auto;
-  padding: 32px 20px 26px;
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(360px, 0.95fr);
-  gap: 32px;
-  align-items: end;
-}
-
-.hero-copy {
-  min-width: 0;
-}
-
-.eyebrow-row {
+  padding: 28px 24px 22px;
   display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 10px;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.masthead-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
   flex-wrap: wrap;
 }
 
-.eyebrow {
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  color: var(--accent);
-}
-
-.eyebrow-pill {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 11px;
-  font-weight: 600;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent-strong);
-}
-
-.hero h1 {
-  font-size: clamp(28px, 3.6vw, 42px);
-  font-weight: 760;
-  line-height: 1.14;
-  color: var(--text);
-  margin: 0 0 10px;
+.title-block h1 {
+  font-size: var(--text-xl);
+  font-weight: var(--fw-semibold);
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  color: var(--ink);
 }
 
 .subtitle {
-  max-width: 580px;
-  font-size: 15px;
-  line-height: 1.65;
-  color: var(--text-muted);
-  margin: 0;
+  margin-top: 4px;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
 }
 
-.quick-tags {
+.stats-inline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.stats-inline strong {
+  font-weight: var(--fw-semibold);
+  color: var(--ink);
+}
+
+.dot {
+  color: var(--border-strong);
+}
+
+.search-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.quick-row {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: 14px;
 }
 
-.quick-tags-label {
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--text-subtle);
+.quick-label {
+  font-size: var(--text-xs);
+  color: var(--ink-faint);
 }
 
-.quick-chip {
-  padding: 4px 10px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
+.quick-tag {
+  height: 24px;
+  padding: 0 9px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
   background: var(--surface-soft);
-  color: var(--text-muted);
-  font-size: 12px;
-  font-weight: 600;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: var(--fw-medium);
+  color: var(--ink-secondary);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
 }
 
-.quick-chip:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  background: var(--accent-soft);
+.quick-tag:hover {
+  border-color: var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
 }
 
-.quick-chip.active {
-  background: var(--accent);
-  border-color: var(--accent);
+.quick-tag.active {
+  border-color: var(--brand);
+  background: var(--brand);
   color: #ffffff;
 }
 
-.quick-chip-reset {
-  border-style: dashed;
-  color: var(--text-subtle);
+.quick-clear {
+  height: 24px;
+  padding: 0 8px;
+  border: none;
+  background: transparent;
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+  cursor: pointer;
 }
 
-.hero-panel {
-  min-width: 0;
+.quick-clear:hover {
+  color: var(--ink);
+  text-decoration: underline;
 }
 
-.hero-stats {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 14px;
-  flex-wrap: wrap;
-  margin-top: 12px;
-  font-size: 13px;
-  color: var(--text-muted);
-}
-
-.hero-stats strong {
-  font-weight: 700;
-  color: var(--text);
-}
-
-.hero-stats span {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.hero-stats span::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  background: var(--accent);
-  opacity: 0.5;
-}
-
-.main-content {
-  max-width: 1240px;
+.main-container {
+  max-width: 1320px;
   margin: 0 auto;
-  padding: 22px 20px 56px;
+  padding: 12px 24px 56px;
 }
 
-.sort-bar {
+.filter-toolbar {
+  margin-bottom: 18px;
+}
+
+.controls-bar {
+  margin-top: 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  margin: 20px 0 16px;
-  font-size: 14px;
-  color: var(--text-muted);
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
-.toolbar-controls {
+.result-summary {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.count-num {
+  font-weight: var(--fw-semibold);
+  color: var(--ink);
+}
+
+.match-query {
+  color: var(--ink-faint);
+}
+
+.right-controls {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
-.view-toggle {
+.select-wrap {
+  position: relative;
   display: inline-flex;
-  padding: 2px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
-  box-shadow: var(--shadow-sm);
-}
-
-.view-toggle-btn {
-  border: none;
-  background: transparent;
-  color: var(--text-muted);
-  padding: 7px 12px;
-  border-radius: 6px;
-  font-size: 13px;
-  font-weight: 650;
-  cursor: pointer;
-  transition: background-color 0.2s, color 0.2s;
-}
-
-.view-toggle-btn.active {
-  background: var(--accent);
-  color: white;
+  align-items: center;
 }
 
 .sort-select {
-  height: 36px;
-  padding: 0 34px 0 12px;
+  appearance: none;
+  -webkit-appearance: none;
+  height: 32px;
+  padding: 0 28px 0 10px;
   border: 1px solid var(--border);
-  border-radius: var(--radius);
-  font-size: 13px;
-  color: var(--text);
+  border-radius: var(--radius-xs);
   background: var(--surface);
+  font-size: var(--text-xs);
+  font-weight: var(--fw-medium);
+  color: var(--ink-secondary);
   cursor: pointer;
-  box-shadow: var(--shadow-sm);
+  transition: border-color 0.14s ease;
 }
 
-.result-count {
-  font-weight: 700;
-  color: var(--text);
+.sort-select:hover {
+  border-color: var(--border-strong);
 }
 
-.query-hint {
-  margin-left: 10px;
-  color: var(--text-subtle);
+.select-chevron {
+  position: absolute;
+  right: 8px;
+  width: 12px;
+  height: 12px;
+  color: var(--ink-muted);
+  pointer-events: none;
+}
+
+.view-switch {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  background: var(--surface);
+}
+
+.switch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 9px;
+  border: none;
+  border-radius: 3px;
+  background: transparent;
+  font-size: var(--text-xs);
+  font-weight: var(--fw-medium);
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.switch-btn svg {
+  width: 13px;
+  height: 13px;
+}
+
+.switch-btn:hover {
+  color: var(--ink);
+}
+
+.switch-btn.active {
+  background: var(--bg-subtle);
+  color: var(--ink);
+  font-weight: var(--fw-semibold);
 }
 
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(218px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
   gap: 16px;
 }
 
-.list-view {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+.ledger-table {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  overflow: hidden;
 }
 
-.status-msg {
+.ledger-head {
+  display: grid;
+  grid-template-columns: 184px minmax(0, 1fr) 112px 68px 72px;
+  gap: 16px;
+  padding: 9px 16px;
+  background: var(--surface-soft);
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: var(--text-2xs);
+  font-weight: var(--fw-semibold);
+  color: var(--ink-faint);
+}
+
+.align-right {
+  text-align: right;
+}
+
+.empty-state {
+  padding: 64px 20px;
   text-align: center;
-  padding: 60px 20px;
-  font-size: 16px;
-  color: var(--text-subtle);
+  font-size: var(--text-base);
+  color: var(--ink-muted);
 }
 
-.status-msg.error {
+.empty-state.is-error {
   color: var(--danger);
 }
 
-/* 关联站点矩阵 */
-.ecosystem-section {
+.eco-strip {
   margin-top: 48px;
-  padding-top: 28px;
-  border-top: 1px solid var(--border);
-}
-
-.ecosystem-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 16px;
-  flex-wrap: wrap;
-}
-
-.ecosystem-head h2 {
-  font-size: 17px;
-  font-weight: 700;
-  color: var(--text);
-  margin: 0;
-}
-
-.ecosystem-head p {
-  margin: 4px 0 0;
-  font-size: 13px;
-  color: var(--text-muted);
-}
-
-.ecosystem-more {
-  font-size: 13px;
-  font-weight: 650;
-  color: var(--accent);
-}
-
-.ecosystem-more:hover {
-  text-decoration: underline;
-}
-
-.ecosystem-grid {
+  padding-top: 24px;
+  border-top: 1px solid var(--border-subtle);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  gap: 14px;
 }
 
-.eco-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 18px;
+.eco-item {
+  padding: 14px 16px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-top: 3px solid var(--accent);
-  border-radius: 12px;
-  box-shadow: var(--shadow-sm);
-  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.eco-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
+.eco-item:hover {
   border-color: var(--border-strong);
-  border-top-color: var(--accent);
+  box-shadow: var(--shadow-sm);
 }
 
-.eco-card-top {
+.eco-item-head {
   display: flex;
-  align-items: flex-start;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
+  margin-bottom: 5px;
 }
 
-.eco-title-group {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
+.eco-item-name {
+  font-size: var(--text-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--ink);
 }
 
-.eco-name {
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--text);
+.eco-item:hover .eco-item-name {
+  color: var(--brand);
 }
 
-.eco-name:hover {
-  color: var(--accent);
+.eco-item-host {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--ink-faint);
 }
 
-.eco-domain {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 12px;
-  color: var(--accent);
+.eco-item-desc {
+  font-size: var(--text-xs);
+  line-height: 1.55;
+  color: var(--ink-muted);
 }
 
-.eco-badge {
-  font-size: 11px;
-  font-weight: 650;
-  padding: 2px 8px;
-  border-radius: 6px;
-  background: var(--surface-soft);
-  border: 1px solid var(--border);
-  color: var(--text-muted);
-  white-space: nowrap;
-}
-
-.eco-desc {
-  margin: 10px 0 14px;
-  font-size: 13px;
-  line-height: 1.65;
-  color: var(--text-muted);
-}
-
-.eco-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  padding-top: 12px;
-  border-top: 1px dashed var(--border);
-}
-
-.eco-pill {
-  font-size: 12px;
-  font-weight: 600;
-  padding: 4px 9px;
-  border-radius: 6px;
-  background: var(--surface-soft);
-  border: 1px solid var(--border);
-  color: var(--text-muted);
-  transition: all 0.15s ease;
-}
-
-.eco-pill:hover {
-  background: var(--accent-soft);
-  border-color: var(--accent);
-  color: var(--accent-strong);
-}
-
-@media (max-width: 920px) {
-  .ecosystem-grid {
+@media (max-width: 860px) {
+  .eco-strip {
     grid-template-columns: 1fr;
   }
+
+  .ledger-head {
+    display: none;
+  }
 }
 
-@media (max-width: 768px) {
-  .hero-inner {
-    grid-template-columns: 1fr;
-    gap: 18px;
-    padding: 24px 16px 20px;
+@media (max-width: 640px) {
+  .masthead-inner {
+    padding: 20px 16px 16px;
   }
 
-  .hero h1 {
-    font-size: 28px;
-  }
-
-  .hero-stats {
-    justify-content: flex-start;
-  }
-
-  .main-content {
-    padding: 16px 14px 40px;
-  }
-
-  .sort-bar {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .toolbar-controls {
-    justify-content: space-between;
+  .stats-inline {
+    white-space: normal;
     flex-wrap: wrap;
   }
 
-  .card-grid {
-    grid-template-columns: repeat(auto-fill, minmax(164px, 1fr));
-    gap: 12px;
+  .main-container {
+    padding: 10px 16px 40px;
   }
 
-  .view-toggle,
-  .view-toggle-btn,
-  .sort-select {
-    flex: 1;
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
   }
 }
 </style>

@@ -7,43 +7,140 @@
 }
 
 :root {
-  --bg: #f6f8fb;
+  /* 统一双栈字体系统：界面/中文无衬线 + 等宽编号数字栈 */
+  --font-sans:
+    "Inter", -apple-system, BlinkMacSystemFont,
+    "PingFang SC", "Hiragino Sans GB", "HarmonyOS Sans SC",
+    "Noto Sans CJK SC", "Microsoft YaHei UI", "Microsoft YaHei",
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono:
+    "JetBrains Mono", "SF Mono", SFMono-Regular, ui-monospace,
+    Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+  /* 严格标准字重阶梯（杜绝 650/750/760 等导致中文字体伪加粗不均的非标值） */
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* 严格字号阶梯 */
+  --text-2xs: 11px;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 14px;
+  --text-md: 15px;
+  --text-lg: 18px;
+  --text-xl: 22px;
+  --text-2xl: 28px;
+
+  /* 纸张与桌面层级色板 */
+  --bg-canvas: #f4f6f8;
+  --bg-subtle: #edf0f4;
+  --bg-desk: #e7ebf0;
   --surface: #ffffff;
-  --surface-soft: #f9fafc;
-  --border: #dfe5ee;
-  --border-strong: #c9d3df;
-  --text: #172033;
-  --text-muted: #667085;
-  --text-subtle: #8a94a6;
-  --accent: #0f766e;
-  --accent-strong: #0b5f59;
-  --accent-soft: #e6f4f1;
-  --warn: #a16207;
-  --warn-soft: #fff7df;
-  --danger: #b42318;
-  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05);
-  --shadow-md: 0 12px 30px rgba(16, 24, 40, 0.08);
-  --radius: 8px;
+  --surface-soft: #f8f9fb;
+  --surface-hover: #f2f5f8;
+
+  /* 线条层级 */
+  --border-subtle: #e7ebf0;
+  --border: #dce1e8;
+  --border-strong: #c2cbd6;
+
+  /* 墨色层级 */
+  --ink: #0f172a;
+  --ink-secondary: #334155;
+  --ink-muted: #64748b;
+  --ink-faint: #94a3b8;
+
+  /* 品牌主色（深松石绿） */
+  --brand: #0d655d;
+  --brand-hover: #094e48;
+  --brand-soft: #ebf5f3;
+  --brand-border: rgba(13, 101, 93, 0.24);
+
+  /* 标准分类语义色（克制的点缀色，不喧宾夺主） */
+  --cat-gbt: #1d4ed8;
+  --cat-gbt-bg: #eff6ff;
+  --cat-gmt: #0d655d;
+  --cat-gmt-bg: #ebf5f3;
+  --cat-gmz: #4338ca;
+  --cat-gmz-bg: #eef2ff;
+  --cat-gmy: #0369a1;
+  --cat-gmy-bg: #f0f9ff;
+  --cat-deprecated: #92400e;
+  --cat-deprecated-bg: #fef3c7;
+  --cat-neutral: #334155;
+  --cat-neutral-bg: #f1f5f9;
+
+  /* 状态语义色 */
+  --warn: #b45309;
+  --warn-soft: #fef3c7;
+  --danger: #dc2626;
+  --danger-soft: #fef2f2;
+
+  /* 几何圆角与阴影 */
+  --radius-xs: 5px;
+  --radius-sm: 7px;
+  --radius: 10px;
+  --radius-lg: 12px;
+
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+  --shadow-sheet: 0 4px 18px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.06);
+
+  /* 兼容旧变量别名 */
+  --bg: var(--bg-canvas);
+  --text: var(--ink);
+  --text-muted: var(--ink-muted);
+  --text-subtle: var(--ink-faint);
+  --accent: var(--brand);
+  --accent-strong: var(--brand-hover);
+  --accent-soft: var(--brand-soft);
 }
 
 html {
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background: var(--bg);
+  text-rendering: optimizeLegibility;
+  background: var(--bg-canvas);
+  color: var(--ink);
 }
 
 body {
-  font-family:
-    -apple-system, BlinkMacSystemFont,
-    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
-    "Helvetica Neue", Arial, sans-serif;
-  background:
-    linear-gradient(180deg, #ffffff 0, var(--bg) 280px),
-    var(--bg);
-  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: var(--fw-regular);
   line-height: 1.6;
+  color: var(--ink);
+  background: var(--bg-canvas);
   min-height: 100vh;
+}
+
+/* 强制所有表单控件（含 textarea！）与代码元素使用统一字体栈 */
+button,
+input,
+select,
+textarea,
+optgroup {
+  font-family: var(--font-sans);
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+
+code,
+kbd,
+pre,
+samp,
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
 }
 
 a {
@@ -51,44 +148,40 @@ a {
   text-decoration: none;
 }
 
-img {
+img,
+svg {
+  display: block;
   max-width: 100%;
-  height: auto;
-}
-
-button,
-input,
-select {
-  font-family: inherit;
-}
-
-button,
-select {
-  color: inherit;
 }
 
 button:focus-visible,
 input:focus-visible,
 select:focus-visible,
+textarea:focus-visible,
 a:focus-visible {
-  outline: 3px solid rgba(15, 118, 110, 0.2);
+  outline: 2px solid rgba(13, 101, 93, 0.35);
   outline-offset: 2px;
 }
 
+::selection {
+  background: rgba(13, 101, 93, 0.16);
+  color: var(--ink);
+}
+
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #eef2f6;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #c8d1dc;
-  border-radius: 4px;
+  background: #cbd2dc;
+  border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #aab6c4;
+  background: #9aa5b4;
 }

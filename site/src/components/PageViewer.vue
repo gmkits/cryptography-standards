@@ -1,107 +1,196 @@
 <template>
-  <div class="pdf-annotator">
-    <!-- 顶部吸顶批注与阅读工具栏 -->
-    <div class="annotator-bar">
-      <div class="tool-group" role="toolbar" aria-label="PDF 批注工具">
-        <button
-          v-for="item in TOOLS"
-          :key="item.id"
-          type="button"
-          :class="['tool-btn', { active: activeTool === item.id }]"
-          :title="item.tip"
-          @click="selectTool(item.id)"
-        >
-          <span class="tool-dot" v-if="item.id !== 'select'" :style="{ background: activeColor }"></span>
-          <span>{{ item.label }}</span>
-        </button>
+  <div class="pdf-workbench">
+    <!-- 极简一体式吸顶工作台工具栏 -->
+    <div class="workbench-bar">
+      <div class="bar-section tools-section" role="toolbar" aria-label="阅读与批注工具">
+        <div class="segmented-tools">
+          <button
+            v-for="item in TOOLS"
+            :key="item.id"
+            type="button"
+            :class="['tool-item', { active: activeTool === item.id }]"
+            :title="item.tip"
+            @click="selectTool(item.id)"
+          >
+            <!-- 选词光标 -->
+            <svg v-if="item.id === 'select'" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3.5 2.2l8 5.2-3.5 1-1.3 3.6-3.2-9.8z" />
+            </svg>
+            <!-- 高亮荧光 -->
+            <svg v-else-if="item.id === 'highlight'" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9.5 2.5l3 3-6 6H3.5v-3l6-6zM2.5 13h10" />
+            </svg>
+            <!-- 矩形框注 -->
+            <svg v-else-if="item.id === 'rect'" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2.2" y="2.8" width="10.6" height="9.4" rx="1.4" />
+            </svg>
+            <!-- 自由画笔 -->
+            <svg v-else-if="item.id === 'ink'" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2.2 10.8c1.8-3.5 3.4 2.2 5.4-1.5 1.4-2.5 2.8-5.3 5.2-5.3" />
+            </svg>
+            <!-- 文字便签 -->
+            <svg v-else viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 2.5h9a1 1 0 0 1 1 1v6.2L9.7 13H3a1 1 0 0 1-1-1v-8.5a1 1 0 0 1 1-1z" />
+              <path d="M9.5 9.5V13M9.5 9.5H13" />
+            </svg>
+            <span class="tool-text">{{ item.label }}</span>
+          </button>
+        </div>
 
-        <button
-          v-if="hasSelectionInReader"
-          type="button"
-          class="selection-highlight-btn"
-          @click="highlightCurrentTextSelection"
-        >
-          荧光高亮所选文字
-        </button>
-      </div>
-
-      <div class="bar-right">
-        <div class="color-picker" aria-label="批注颜色">
+        <div class="swatch-group" aria-label="批注颜色">
           <button
             v-for="c in ANNOTATION_COLORS"
             :key="c.value"
             type="button"
-            :class="['color-swatch', { active: activeColor === c.value }]"
+            :class="['swatch-dot', { active: activeColor === c.value }]"
             :style="{ backgroundColor: c.value }"
             :title="c.name"
             @click="activeColor = c.value"
           />
         </div>
 
-        <div class="zoom-controls">
-          <button type="button" class="mini-btn" @click="stepZoom(-1)" :disabled="zoomIndex <= 0" title="缩小">−</button>
-          <select v-model.number="zoomPercent" class="zoom-select" aria-label="缩放比例">
-            <option v-for="z in ZOOM_PRESETS" :key="z" :value="z">{{ z }}%</option>
-          </select>
-          <button type="button" class="mini-btn" @click="stepZoom(1)" :disabled="zoomIndex >= ZOOM_PRESETS.length - 1" title="放大">+</button>
-        </div>
+        <button
+          v-if="hasSelectionInReader"
+          type="button"
+          class="selection-pill"
+          @click="highlightCurrentTextSelection"
+        >
+          高亮选中文本
+        </button>
+      </div>
 
-        <div class="export-controls">
-          <a
-            v-if="pdfUrl"
-            :href="pdfUrl"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="action-btn secondary"
-          >
-            原版 PDF ↗
-          </a>
+      <div class="bar-section nav-zoom-section">
+        <!-- 紧凑翻页器 -->
+        <div class="pager-box">
           <button
             type="button"
-            class="action-btn primary"
-            :disabled="!pdfUrl || exporting"
-            @click="handleExportAnnotatedPdf"
+            class="icon-btn"
+            :disabled="currentPage <= 1"
+            title="上一页"
+            @click="scrollToPage(currentPage - 1)"
           >
-            {{ exporting ? '正在导出…' : `导出带批注 PDF${annotations.length ? ` (${annotations.length})` : ''}` }}
+            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8.5 3.5L5 7l3.5 3.5" />
+            </svg>
+          </button>
+          <div class="pager-readout">
+            <input
+              type="number"
+              min="1"
+              :max="effectivePageCount"
+              :value="currentPage"
+              aria-label="当前页码"
+              class="pager-input mono"
+              @change="onInlinePageCommit"
+            />
+            <span class="pager-slash">/</span>
+            <span class="mono">{{ effectivePageCount }}</span>
+          </div>
+          <button
+            type="button"
+            class="icon-btn"
+            :disabled="currentPage >= effectivePageCount"
+            title="下一页"
+            @click="scrollToPage(currentPage + 1)"
+          >
+            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5.5 3.5L9 7l-3.5 3.5" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- 缩放控制 -->
+        <div class="zoom-box">
+          <button type="button" class="icon-btn" :disabled="zoomIndex <= 0" title="缩小" @click="stepZoom(-1)">
+            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+              <path d="M3.5 7h7" />
+            </svg>
+          </button>
+          <select v-model.number="zoomPercent" class="zoom-select mono" aria-label="缩放比例">
+            <option v-for="z in ZOOM_PRESETS" :key="z" :value="z">{{ z }}%</option>
+          </select>
+          <button type="button" class="icon-btn" :disabled="zoomIndex >= ZOOM_PRESETS.length - 1" title="放大" @click="stepZoom(1)">
+            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+              <path d="M7 3.5v7M3.5 7h7" />
+            </svg>
           </button>
         </div>
       </div>
-    </div>
 
-    <!-- 加载进度条 -->
-    <div v-if="loadingPdf" class="load-banner">
-      <div class="load-banner-text">
-        <span>正在从对象存储流式加载原版 PDF…</span>
-        <strong v-if="loadPercent > 0">{{ loadPercent }}%</strong>
+      <div class="bar-section actions-section">
+        <button
+          type="button"
+          :class="['ghost-btn', { active: showSidebar }]"
+          title="展开或收起侧边栏"
+          @click="showSidebar = !showSidebar"
+        >
+          <svg viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <rect x="1.8" y="2.2" width="11.4" height="10.6" rx="1.5" />
+            <path d="M9.5 2.2v10.6" />
+          </svg>
+          <span>侧栏</span>
+          <span v-if="annotations.length" class="count-pill mono">{{ annotations.length }}</span>
+        </button>
+
+        <a
+          v-if="pdfUrl"
+          :href="pdfUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ghost-btn"
+          title="在新标签页打开原版 PDF"
+        >
+          <span>原件</span>
+          <svg class="tiny-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3.5 8.5L8.5 3.5M4.5 3.5h4v4" />
+          </svg>
+        </a>
+
+        <button
+          type="button"
+          class="primary-btn"
+          :disabled="!pdfUrl || exporting"
+          @click="handleExportAnnotatedPdf"
+        >
+          {{ exporting ? '导出中…' : `导出 PDF${annotations.length ? ` (${annotations.length})` : ''}` }}
+        </button>
       </div>
-      <div class="load-track">
-        <div class="load-fill" :style="{ width: `${Math.max(8, loadPercent)}%` }"></div>
+    </div>
+
+    <!-- 细线流式加载进度条 -->
+    <div v-if="loadingPdf" class="stream-progress" role="status">
+      <div class="stream-bar">
+        <div class="stream-bar-fill" :style="{ width: `${Math.max(10, loadPercent)}%` }"></div>
+      </div>
+      <div class="stream-meta">
+        <span>正在分片加载原版 PDF…</span>
+        <span v-if="loadPercent > 0" class="mono">{{ loadPercent }}%</span>
       </div>
     </div>
 
-    <!-- 未配置 S3 或加载异常提示 -->
-    <div v-if="!pdfUrl" class="s3-notice">
-      <h3>尚未配置 S3 对象存储公开直连域名</h3>
-      <p>
-        当前站点已启用纯 S3 直连模式（不回退 GitHub）。请在构建或部署环境变量中设置
-        <code>S3_PUBLIC_BASE_URL</code>（如 Cloudflare R2 公开域名）并执行
-        <code>python3 scripts/sync_s3.py --configure-cors</code>。
-      </p>
+    <!-- 异常提示面板（精准区分配置缺失 / Worker 缓存 / 网络异常） -->
+    <div v-if="!pdfUrl" class="notice-card">
+      <h3>未配置对象存储加速域名</h3>
+      <p>当前环境未注入 <code>S3_PUBLIC_BASE_URL</code>，无法获取原版 PDF 地址。</p>
     </div>
 
-    <div v-else-if="pdfError" class="s3-notice error">
-      <h3>原版 PDF 加载失败</h3>
-      <p>{{ pdfError }}</p>
-      <p class="hint">
-        请检查 S3 存储桶是否已执行 <code>python3 scripts/sync_s3.py --configure-cors</code> 同步文件与跨域（CORS）规则。
-      </p>
+    <div v-else-if="pdfError" class="notice-card is-error">
+      <h3>原版 PDF 暂时无法加载</h3>
+      <p class="error-detail mono">{{ pdfError }}</p>
+      <p class="error-hint">{{ errorSuggestion }}</p>
+      <div class="notice-actions">
+        <button type="button" class="primary-btn" @click="loadPdfDocument">重新加载</button>
+        <a :href="pdfUrl" target="_blank" rel="noopener noreferrer" class="ghost-btn">
+          直接打开原版 PDF ↗
+        </a>
+      </div>
     </div>
 
-    <!-- 主体：左侧流式 PDF 画布 + 右侧阅读/批注/目录面板 -->
-    <div v-else class="viewer-layout">
+    <!-- 阅读主画布 + 可折叠侧栏 -->
+    <div v-else class="workspace-grid" :class="{ 'no-sidebar': !showSidebar }">
       <div
         ref="pagesRootRef"
-        class="pages-container"
+        class="desk-canvas"
         :class="[`tool-mode-${activeTool}`]"
         @mouseup="checkTextSelection"
         @keyup="checkTextSelection"
@@ -110,10 +199,10 @@
           v-for="page in effectivePageCount"
           :key="page"
           :ref="(el) => setPageFrameRef(el as HTMLElement | null, page)"
-          class="page-frame"
+          class="paper-sheet"
           :style="getPageFrameStyle(page)"
         >
-          <div class="page-badge">第 {{ page }} / {{ effectivePageCount }} 页</div>
+          <span class="sheet-page-tag mono">{{ page }} / {{ effectivePageCount }}</span>
 
           <canvas
             :ref="(el) => setCanvasRef(el as HTMLCanvasElement | null, page)"
@@ -126,7 +215,6 @@
             :class="{ disabled: activeTool !== 'select' }"
           />
 
-          <!-- SVG 交互批注层（归一化 0..1000 坐标系，任意缩放保持精准对齐） -->
           <svg
             class="annotation-svg"
             :class="{ interactive: activeTool !== 'select' }"
@@ -138,7 +226,6 @@
             @pointercancel="cancelDrawing"
           >
             <template v-for="ann in getPageAnnotations(page)" :key="ann.id">
-              <!-- 高亮色块 -->
               <template v-if="ann.type === 'highlight' && ann.rects">
                 <rect
                   v-for="(r, rIdx) in ann.rects"
@@ -148,7 +235,7 @@
                   :width="r.w * 1000"
                   :height="r.h * 1000"
                   :fill="ann.color"
-                  fill-opacity="0.30"
+                  fill-opacity="0.28"
                   :stroke="selectedAnnotationId === ann.id ? ann.color : 'none'"
                   stroke-width="2"
                   class="ann-shape"
@@ -156,7 +243,6 @@
                 />
               </template>
 
-              <!-- 矩形边框 -->
               <template v-else-if="ann.type === 'rect' && ann.rects">
                 <rect
                   v-for="(r, rIdx) in ann.rects"
@@ -166,21 +252,20 @@
                   :width="r.w * 1000"
                   :height="r.h * 1000"
                   :fill="ann.color"
-                  fill-opacity="0.06"
+                  fill-opacity="0.05"
                   :stroke="ann.color"
-                  :stroke-width="selectedAnnotationId === ann.id ? 3.5 : 2.2"
+                  :stroke-width="selectedAnnotationId === ann.id ? 3.2 : 2"
                   class="ann-shape"
                   @click.stop="focusAnnotationInSidebar(ann.id)"
                 />
               </template>
 
-              <!-- 自由画笔轨迹 -->
               <polyline
                 v-else-if="ann.type === 'ink' && ann.points && ann.points.length >= 2"
                 :points="formatSvgPoints(ann.points)"
                 fill="none"
                 :stroke="ann.color"
-                :stroke-width="selectedAnnotationId === ann.id ? 4 : 2.5"
+                :stroke-width="selectedAnnotationId === ann.id ? 3.6 : 2.2"
                 stroke-linecap="round"
                 stroke-linejoin="round"
                 stroke-opacity="0.9"
@@ -189,7 +274,6 @@
               />
             </template>
 
-            <!-- 正在绘制的实时预览 -->
             <rect
               v-if="draftRect && draftPage === page"
               :x="draftRect.x * 1000"
@@ -197,9 +281,9 @@
               :width="draftRect.w * 1000"
               :height="draftRect.h * 1000"
               :fill="activeColor"
-              :fill-opacity="activeTool === 'highlight' ? 0.30 : 0.08"
+              :fill-opacity="activeTool === 'highlight' ? 0.28 : 0.06"
               :stroke="activeTool === 'rect' ? activeColor : 'none'"
-              stroke-width="2.2"
+              stroke-width="2"
               stroke-dasharray="5 3"
             />
             <polyline
@@ -207,18 +291,17 @@
               :points="formatSvgPoints(draftInkPoints)"
               fill="none"
               :stroke="activeColor"
-              stroke-width="2.5"
+              stroke-width="2.2"
               stroke-linecap="round"
               stroke-linejoin="round"
             />
           </svg>
 
-          <!-- 页内便签图钉（HTML 层，保证文字圆标正圆不拉伸且支持悬浮卡片） -->
           <button
             v-for="noteAnn in getPagePinAnnotations(page)"
             :key="`pin-${noteAnn.id}`"
             type="button"
-            class="note-pin"
+            class="note-pin mono"
             :class="{ selected: selectedAnnotationId === noteAnn.id }"
             :style="getPinStyle(noteAnn)"
             :title="noteAnn.comment || '点击编辑批注'"
@@ -227,133 +310,77 @@
             {{ getAnnotationBadgeNumber(noteAnn.id) }}
           </button>
 
-          <div v-if="!renderedPages.has(page)" class="page-placeholder">
-            <span>第 {{ page }} 页加载中…</span>
+          <div v-if="!renderedPages.has(page)" class="sheet-skeleton">
+            <span class="mono">P.{{ page }}</span>
           </div>
         </div>
       </div>
 
-      <!-- 右侧吸顶多功能面板 -->
-      <aside class="viewer-sidebar">
-        <div class="viewer-toolbar">
-          <div class="sidebar-tabs" role="tablist">
+      <!-- 极简右侧检查器面板 -->
+      <aside v-if="showSidebar" class="inspector-aside">
+        <div class="inspector-card">
+          <div class="inspector-tabs" role="tablist">
             <button
               type="button"
-              :class="['sidebar-tab', { active: sidebarTab === 'nav' }]"
-              @click="sidebarTab = 'nav'"
-            >
-              阅读
-            </button>
-            <button
-              type="button"
-              :class="['sidebar-tab', { active: sidebarTab === 'notes' }]"
-              @click="sidebarTab = 'notes'"
-            >
-              批注 ({{ annotations.length }})
-            </button>
-            <button
-              type="button"
-              :class="['sidebar-tab', { active: sidebarTab === 'outline' }]"
+              :class="['insp-tab', { active: sidebarTab === 'outline' }]"
               @click="sidebarTab = 'outline'"
             >
               目录
             </button>
-          </div>
-
-          <!-- Tab 1: 阅读进度与跳页 -->
-          <div v-if="sidebarTab === 'nav'" class="tab-panel">
-            <div class="toolbar-header">
-              <div class="toolbar-heading">
-                <span class="toolbar-label">当前位置</span>
-                <span class="follow-indicator">已同步</span>
-              </div>
-              <strong>第 {{ currentPage }} / {{ effectivePageCount }} 页</strong>
-            </div>
-
-            <div class="progress-panel">
-              <div class="progress-summary">
-                <span>阅读进度</span>
-                <strong>{{ progressPercent }}%</strong>
-              </div>
-              <div class="progress-bar" aria-hidden="true">
-                <div class="progress-bar-fill" :style="{ width: `${progressPercent}%` }"></div>
-              </div>
-              <input
-                class="progress-slider"
-                type="range"
-                min="1"
-                :max="effectivePageCount"
-                :value="currentPage"
-                @input="handleSliderInput"
-                aria-label="阅读进度滑块"
-              />
-            </div>
-
-            <div class="toolbar-actions">
-              <button
-                type="button"
-                class="nav-button"
-                @click="scrollToPage(currentPage - 1)"
-                :disabled="currentPage <= 1"
-              >
-                上一页
-              </button>
-              <button
-                type="button"
-                class="nav-button"
-                @click="scrollToPage(currentPage + 1)"
-                :disabled="currentPage >= effectivePageCount"
-              >
-                下一页
-              </button>
-            </div>
-
-            <div class="page-jump">
-              <label for="page-jump-input">跳转至页码</label>
-              <div class="page-jump-controls">
-                <input
-                  id="page-jump-input"
-                  type="number"
-                  min="1"
-                  :max="effectivePageCount"
-                  v-model.number="jumpPage"
-                  @keydown.enter="scrollToPage(jumpPage)"
-                />
-                <button type="button" @click="scrollToPage(jumpPage)">前往</button>
-              </div>
-            </div>
-
-            <div class="annotation-quick-guide">
-              <strong>本地持久化批注说明</strong>
-              <p>
-                所有高亮、框选、画笔与便签均实时保存在您的浏览器本地
-                <code>IndexedDB</code>，刷新不丢失，并可随时导出带批注的 PDF 文件。
-              </p>
-            </div>
-
-            <button type="button" class="top-button" @click="scrollToTop">
-              回到顶部
+            <button
+              type="button"
+              :class="['insp-tab', { active: sidebarTab === 'notes' }]"
+              @click="sidebarTab = 'notes'"
+            >
+              批注 <span class="mono">({{ annotations.length }})</span>
+            </button>
+            <button
+              type="button"
+              :class="['insp-tab', { active: sidebarTab === 'nav' }]"
+              @click="sidebarTab = 'nav'"
+            >
+              定位
             </button>
           </div>
 
-          <!-- Tab 2: 批注管理（IndexedDB 本地持久化 + 导入导出） -->
-          <div v-else-if="sidebarTab === 'notes'" class="tab-panel notes-panel">
-            <div class="notes-actions-row">
+          <!-- 目录面板 -->
+          <div v-if="sidebarTab === 'outline'" class="insp-body">
+            <div v-if="outlineItems.length === 0" class="insp-empty">
+              该原版 PDF 未内置书签目录，可通过顶部页码框或“定位”面板快速跳页。
+            </div>
+            <ul v-else class="outline-tree">
+              <li v-for="(item, idx) in outlineItems" :key="idx">
+                <button
+                  type="button"
+                  :class="['outline-row', { current: currentPage === item.page }]"
+                  :style="{ paddingLeft: `${8 + item.level * 12}px` }"
+                  @click="scrollToPage(item.page)"
+                >
+                  <span class="outline-label">{{ item.title }}</span>
+                  <span class="outline-pg mono">{{ item.page }}</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <!-- 批注面板 -->
+          <div v-else-if="sidebarTab === 'notes'" class="insp-body">
+            <div class="notes-bar">
               <button
                 type="button"
-                class="mini-outline-btn"
+                class="line-btn"
                 :disabled="annotations.length === 0"
                 @click="exportJson(exportFilenameBase)"
               >
                 备份 JSON
               </button>
-              <label class="mini-outline-btn file-label">
-                导入 JSON
+              <label class="line-btn">
+                导入
                 <input type="file" accept="application/json" hidden @change="handleImportJson" />
               </label>
               <button
                 type="button"
-                class="mini-outline-btn danger"
+                class="line-btn is-danger"
                 :disabled="annotations.length === 0"
                 @click="confirmClearAnnotations"
               >
@@ -361,25 +388,28 @@
               </button>
             </div>
 
-            <div v-if="sortedAnnotations.length === 0" class="empty-side-msg">
-              暂无批注。在上方切换 <strong>区域高亮 / 矩形框注 / 画笔 / 文字便签</strong>，或在选词模式下划选正文即可添加批注。
+            <div v-if="sortedAnnotations.length === 0" class="insp-empty">
+              暂无本地批注。划选正文或切换上方批注工具即可记录，数据自动持久化于浏览器本地。
             </div>
 
-            <div v-else class="notes-list">
+            <div v-else class="note-items">
               <div
                 v-for="(ann, idx) in sortedAnnotations"
                 :key="ann.id"
-                :class="['note-card', { active: selectedAnnotationId === ann.id }]"
+                :class="['note-item', { active: selectedAnnotationId === ann.id }]"
                 @click="jumpToAnnotation(ann)"
               >
-                <div class="note-card-head">
-                  <span class="note-badge" :style="{ backgroundColor: ann.color }">
-                    #{{ idx + 1 }} · P{{ ann.page }} · {{ toolLabelMap[ann.type] }}
+                <div class="note-head">
+                  <span class="note-meta">
+                    <i class="note-dot" :style="{ backgroundColor: ann.color }"></i>
+                    <strong class="mono">#{{ idx + 1 }}</strong>
+                    <span class="mono">P.{{ ann.page }}</span>
+                    <span>{{ toolLabelMap[ann.type] }}</span>
                   </span>
                   <button
                     type="button"
-                    class="note-del-btn"
-                    title="删除此批注"
+                    class="del-link"
+                    title="删除批注"
                     @click.stop="removeAnnotation(ann.id)"
                   >
                     删除
@@ -390,9 +420,9 @@
 
                 <textarea
                   :ref="(el) => setNoteInputRef(el as HTMLTextAreaElement | null, ann.id)"
-                  class="note-textarea"
+                  class="note-input"
                   rows="2"
-                  placeholder="添加批注说明（自动保存，导出 PDF 时一并嵌入）…"
+                  placeholder="输入批注说明（自动保存）…"
                   :value="ann.comment"
                   @click.stop
                   @input="onCommentInput(ann.id, $event)"
@@ -401,24 +431,52 @@
             </div>
           </div>
 
-          <!-- Tab 3: PDF 书签目录 -->
-          <div v-else class="tab-panel outline-panel">
-            <div v-if="outlineItems.length === 0" class="empty-side-msg">
-              该标准原版 PDF 未内置书签目录，可使用“阅读”面板按页码快速跳转。
+          <!-- 定位面板 -->
+          <div v-else class="insp-body">
+            <div class="pos-head">
+              <span>阅读进度</span>
+              <strong class="mono">{{ currentPage }} / {{ effectivePageCount }} ({{ progressPercent }}%)</strong>
             </div>
-            <ul v-else class="outline-list">
-              <li v-for="(item, idx) in outlineItems" :key="idx">
-                <button
-                  type="button"
-                  class="outline-item-btn"
-                  :style="{ paddingLeft: `${10 + item.level * 12}px` }"
-                  @click="scrollToPage(item.page)"
-                >
-                  <span class="outline-title">{{ item.title }}</span>
-                  <span class="outline-page">P{{ item.page }}</span>
-                </button>
-              </li>
-            </ul>
+            <input
+              class="pos-slider"
+              type="range"
+              min="1"
+              :max="effectivePageCount"
+              :value="currentPage"
+              aria-label="阅读进度滑块"
+              @input="handleSliderInput"
+            />
+            <div class="pos-grid">
+              <button
+                type="button"
+                class="line-btn"
+                :disabled="currentPage <= 1"
+                @click="scrollToPage(currentPage - 1)"
+              >
+                上一页
+              </button>
+              <button
+                type="button"
+                class="line-btn"
+                :disabled="currentPage >= effectivePageCount"
+                @click="scrollToPage(currentPage + 1)"
+              >
+                下一页
+              </button>
+            </div>
+            <div class="jump-row">
+              <input
+                type="number"
+                min="1"
+                :max="effectivePageCount"
+                v-model.number="jumpPage"
+                class="jump-input mono"
+                placeholder="页码"
+                @keydown.enter="scrollToPage(jumpPage)"
+              />
+              <button type="button" class="line-btn" @click="scrollToPage(jumpPage)">跳转</button>
+              <button type="button" class="line-btn" @click="scrollToTop">回首页</button>
+            </div>
           </div>
         </div>
       </aside>
@@ -439,7 +497,6 @@ import {
 } from 'vue'
 import * as pdfjsLib from 'pdfjs-dist'
 import type { PDFDocumentProxy, RenderTask } from 'pdfjs-dist'
-import pdfWorkerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
 import {
   ANNOTATION_COLORS,
   type AnnotationTool,
@@ -450,7 +507,8 @@ import {
 import { useAnnotations } from '../composables/useAnnotations'
 import { exportAnnotatedPdf } from '../utils/exportAnnotatedPdf'
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl
+// 指向构建期生成的标准 .js 后缀 Worker，彻底兼容未配置 .mjs MIME 的 Nginx
+pdfjsLib.GlobalWorkerOptions.workerSrc = __PDFJS_WORKER_URL__
 
 const props = defineProps<{
   doc: DocEntry
@@ -459,11 +517,11 @@ const props = defineProps<{
 }>()
 
 const TOOLS: Array<{ id: AnnotationTool; label: string; tip: string }> = [
-  { id: 'select', label: '阅读/选词', tip: '选择复制正文，或划选文字一键荧光高亮' },
-  { id: 'highlight', label: '区域高亮', tip: '拖拽框选荧光高亮（支持扫描版与公式表格）' },
-  { id: 'rect', label: '矩形框注', tip: '拖拽绘制重点矩形边框并附加批注' },
-  { id: 'ink', label: '自由画笔', tip: '手绘圈点划线批注' },
-  { id: 'note', label: '文字便签', tip: '点击页面任意位置插入编号批注便签' },
+  { id: 'select', label: '阅读', tip: '选择复制正文，或划选文字一键高亮' },
+  { id: 'highlight', label: '高亮', tip: '拖拽框选荧光高亮（支持扫描版与图表）' },
+  { id: 'rect', label: '框注', tip: '拖拽绘制重点矩形边框' },
+  { id: 'ink', label: '画笔', tip: '手绘圈点划线批注' },
+  { id: 'note', label: '便签', tip: '点击页面任意位置插入编号便签' },
 ]
 
 const toolLabelMap: Record<PdfAnnotation['type'], string> = {
@@ -473,9 +531,9 @@ const toolLabelMap: Record<PdfAnnotation['type'], string> = {
   note: '便签',
 }
 
-const ZOOM_PRESETS = [75, 100, 125, 150, 175, 200]
+const ZOOM_PRESETS = [75, 90, 100, 115, 130, 150, 175, 200]
 const BASE_RENDER_WIDTH = 860
-const VIEWPORT_ANCHOR_OFFSET = 128
+const VIEWPORT_ANCHOR_OFFSET = 116
 
 const docId = computed(() => props.doc.id)
 const {
@@ -493,7 +551,8 @@ const {
 const activeTool = ref<AnnotationTool>('select')
 const activeColor = ref<string>(ANNOTATION_COLORS[0].value)
 const zoomPercent = ref<number>(100)
-const sidebarTab = ref<'nav' | 'notes' | 'outline'>('nav')
+const showSidebar = ref(true)
+const sidebarTab = ref<'outline' | 'notes' | 'nav'>('notes')
 const selectedAnnotationId = ref<string | null>(null)
 const hasSelectionInReader = ref(false)
 const exporting = ref(false)
@@ -529,6 +588,17 @@ const progressPercent = computed(() =>
 const exportFilenameBase = computed(() => {
   const code = props.doc.standardCode ? `${props.doc.standardCode.replace(/\//g, '')} ` : ''
   return `${code}${props.doc.title}`.trim()
+})
+
+const errorSuggestion = computed(() => {
+  const msg = (pdfError.value || '').toLowerCase()
+  if (msg.includes('worker') || msg.includes('imported module')) {
+    return '浏览器缓存了旧版脚本资源，请按 Shift + 刷新页面后重试。'
+  }
+  if (msg.includes('404') || msg.includes('missing pdf')) {
+    return '远端存储尚未找到该 PDF 原件，请确认对象存储同步已完成。'
+  }
+  return '若您刚切换网络或代理 DNS 缓存尚未刷新，可点击“重新加载”或直接在新标签页打开原版 PDF。'
 })
 
 const annotationIndexMap = computed(() => {
@@ -580,7 +650,6 @@ function getPageFrameStyle(page: number): Record<string, string> {
   }
 }
 
-// DOM 引用与虚拟化渲染管理
 const pageFrameRefs = new Map<number, HTMLElement>()
 const canvasRefs = new Map<number, HTMLCanvasElement>()
 const textLayerRefs = new Map<number, HTMLDivElement>()
@@ -629,8 +698,16 @@ function selectTool(tool: AnnotationTool) {
 }
 
 function stepZoom(delta: number) {
-  const nextIdx = Math.max(0, Math.min(ZOOM_PRESETS.length - 1, zoomIndex.value + delta))
+  const cur = zoomIndex.value >= 0 ? zoomIndex.value : 2
+  const nextIdx = Math.max(0, Math.min(ZOOM_PRESETS.length - 1, cur + delta))
   zoomPercent.value = ZOOM_PRESETS[nextIdx]
+}
+
+function onInlinePageCommit(event: Event) {
+  const val = Number((event.target as HTMLInputElement).value)
+  if (!Number.isNaN(val)) {
+    scrollToPage(val)
+  }
 }
 
 async function renderSinglePage(pageNumber: number) {
@@ -737,7 +814,7 @@ async function resolveOutlineItems(docProxy: PDFDocumentProxy): Promise<FlatOutl
             pageNum = idx + 1
           }
         } catch {
-          // 忽略损坏的目录目标
+          // ignore broken outline dest
         }
         if (item.title) {
           flat.push({ title: String(item.title).trim(), page: pageNum, level })
@@ -840,11 +917,15 @@ async function loadPdfDocument() {
     setupIntersectionObserver()
     scheduleVisiblePageRenders(1)
 
-    outlineItems.value = await resolveOutlineItems(loaded)
+    const resolvedOutline = await resolveOutlineItems(loaded)
+    outlineItems.value = resolvedOutline
+    if (resolvedOutline.length > 0 && annotations.value.length === 0) {
+      sidebarTab.value = 'outline'
+    }
   } catch (err: any) {
     loadingPdf.value = false
     if (err?.name === 'AbortException') return
-    pdfError.value = err?.message || '无法读取远端 PDF 流'
+    pdfError.value = err?.message || '无法读取远端 PDF 数据流'
   }
 }
 
@@ -861,7 +942,6 @@ watch(zoomPercent, async () => {
   scheduleVisiblePageRenders(currentPage.value)
 })
 
-// 文本划选转荧光高亮
 function checkTextSelection() {
   if (activeTool.value !== 'select') {
     hasSelectionInReader.value = false
@@ -923,7 +1003,6 @@ async function highlightCurrentTextSelection() {
   focusAnnotationInSidebar(created.id, false)
 }
 
-// SVG 指针绘图批注（区域高亮 / 矩形框注 / 自由画笔 / 文字便签）
 const draftPage = ref<number | null>(null)
 const draftStart = ref<[number, number] | null>(null)
 const draftRect = ref<NormalizedRect | null>(null)
@@ -1036,6 +1115,7 @@ function cancelDrawing() {
 
 function focusAnnotationInSidebar(id: string, focusInput = true) {
   selectedAnnotationId.value = id
+  showSidebar.value = true
   sidebarTab.value = 'notes'
   if (focusInput) {
     nextTick(() => {
@@ -1061,9 +1141,9 @@ async function handleImportJson(event: Event) {
   if (!file) return
   try {
     const count = await importJsonFile(file)
-    window.alert(`已成功导入 ${count} 条批注！`)
+    window.alert(`已导入 ${count} 条批注`)
   } catch (err: any) {
-    window.alert(`导入批注失败: ${err?.message || 'JSON 格式错误'}`)
+    window.alert(`导入失败: ${err?.message || 'JSON 格式不正确'}`)
   }
 }
 
@@ -1085,13 +1165,12 @@ async function handleExportAnnotatedPdf() {
       filenameBase: exportFilenameBase.value,
     })
   } catch (err: any) {
-    window.alert(`导出 PDF 失败: ${err?.message || '请检查 S3 CORS 配置'}`)
+    window.alert(`导出 PDF 失败: ${err?.message || '读取原文件流异常'}`)
   } finally {
     exporting.value = false
   }
 }
 
-// 滚动定位与页码同步
 function clampPage(page: number) {
   return Math.max(1, Math.min(page || 1, effectivePageCount.value))
 }
@@ -1140,6 +1219,9 @@ function scrollToTop() {
 }
 
 onMounted(() => {
+  if (window.innerWidth < 1080) {
+    showSidebar.value = false
+  }
   window.addEventListener('scroll', onWindowScroll, { passive: true })
   void loadPdfDocument()
 })
@@ -1152,255 +1234,382 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
-.pdf-annotator {
+.pdf-workbench {
   width: 100%;
 }
 
-.annotator-bar {
+/* 极简吸顶工具栏 */
+.workbench-bar {
   position: sticky;
-  top: 58px;
+  top: 60px;
   z-index: 25;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 10px;
-  margin-bottom: 16px;
-  padding: 10px 14px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  margin-bottom: 14px;
+  padding: 8px 12px;
   background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(12px);
+  backdrop-filter: saturate(180%) blur(12px);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
   box-shadow: var(--shadow-sm);
 }
 
-.tool-group,
-.bar-right,
-.color-picker,
-.zoom-controls,
-.export-controls {
+.bar-section {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 
-.tool-btn {
+.segmented-tools {
+  display: inline-flex;
+  padding: 2px;
+  background: var(--bg-subtle);
+  border-radius: 6px;
+  gap: 2px;
+}
+
+.tool-item {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 11px;
+  gap: 5px;
+  height: 28px;
+  padding: 0 9px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  font-size: var(--text-xs);
+  font-weight: var(--fw-medium);
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.tool-item svg {
+  width: 13.5px;
+  height: 13.5px;
+  flex-shrink: 0;
+}
+
+.tool-item:hover {
+  color: var(--ink);
+}
+
+.tool-item.active {
+  background: var(--surface);
+  color: var(--brand);
+  font-weight: var(--fw-semibold);
+  box-shadow: var(--shadow-xs);
+}
+
+.swatch-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 4px;
+}
+
+.swatch-dot {
+  width: 15px;
+  height: 15px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.12);
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.swatch-dot.active {
+  transform: scale(1.18);
+  box-shadow: 0 0 0 1.5px #ffffff, 0 0 0 3px var(--ink);
+}
+
+.selection-pill {
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid rgba(180, 83, 9, 0.35);
+  border-radius: 4px;
+  background: var(--warn-soft);
+  color: var(--warn);
+  font-size: var(--text-xs);
+  font-weight: var(--fw-semibold);
+  cursor: pointer;
+}
+
+.pager-box,
+.zoom-box {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
   border: 1px solid var(--border);
-  border-radius: 7px;
-  background: var(--surface-soft);
-  color: var(--text-muted);
-  font-size: 12.5px;
-  font-weight: 650;
-  cursor: pointer;
-  transition: all 0.15s ease;
+  border-radius: var(--radius-xs);
+  background: var(--surface);
+  overflow: hidden;
 }
 
-.tool-btn:hover {
-  border-color: var(--accent);
-  color: var(--text);
-}
-
-.tool-btn.active {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #ffffff;
-}
-
-.tool-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.7);
-}
-
-.selection-highlight-btn {
-  padding: 6px 11px;
-  border: 1px solid #d97706;
-  border-radius: 7px;
-  background: #fef3c7;
-  color: #92400e;
-  font-size: 12.5px;
-  font-weight: 750;
-  cursor: pointer;
-}
-
-.color-swatch {
-  width: 20px;
-  height: 20px;
-  border-radius: 999px;
-  border: 2px solid transparent;
-  cursor: pointer;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-
-.color-swatch.active {
-  transform: scale(1.16);
-  box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px var(--text);
-}
-
-.mini-btn {
+.icon-btn {
   width: 28px;
-  height: 30px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--surface);
-  color: var(--text);
-  font-size: 15px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.mini-btn:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
-.zoom-select {
-  height: 30px;
-  padding: 0 8px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--surface);
-  color: var(--text);
-  font-size: 12.5px;
-  font-weight: 650;
-}
-
-.action-btn {
+  height: 28px;
+  border: none;
+  background: transparent;
+  color: var(--ink-secondary);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 32px;
-  padding: 0 12px;
-  border-radius: 7px;
-  font-size: 12.5px;
-  font-weight: 700;
-  text-decoration: none;
   cursor: pointer;
-  border: 1px solid transparent;
-  transition: all 0.15s ease;
+  transition: background-color 0.12s ease, color 0.12s ease;
 }
 
-.action-btn.primary {
-  background: var(--accent);
-  color: #ffffff;
+.icon-btn svg {
+  width: 13px;
+  height: 13px;
 }
 
-.action-btn.primary:hover:not(:disabled) {
-  background: var(--accent-strong);
+.icon-btn:hover:not(:disabled) {
+  background: var(--surface-hover);
+  color: var(--ink);
 }
 
-.action-btn.primary:disabled {
-  opacity: 0.5;
+.icon-btn:disabled {
+  opacity: 0.35;
   cursor: not-allowed;
 }
 
-.action-btn.secondary {
-  background: var(--surface-soft);
-  border-color: var(--border);
-  color: var(--text);
+.pager-readout {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 0 6px;
+  border-left: 1px solid var(--border-subtle);
+  border-right: 1px solid var(--border-subtle);
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
 }
 
-.action-btn.secondary:hover {
-  border-color: var(--accent);
-  color: var(--accent-strong);
+.pager-input {
+  width: 34px;
+  height: 22px;
+  border: none;
+  outline: none;
+  background: transparent;
+  text-align: center;
+  font-size: var(--text-xs);
+  font-weight: var(--fw-semibold);
+  color: var(--ink);
+  -moz-appearance: textfield;
 }
 
-.load-banner {
-  margin-bottom: 14px;
-  padding: 10px 14px;
+.pager-input::-webkit-outer-spin-button,
+.pager-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.pager-slash {
+  color: var(--border-strong);
+}
+
+.zoom-select {
+  height: 28px;
+  padding: 0 4px;
+  border: none;
+  border-left: 1px solid var(--border-subtle);
+  border-right: 1px solid var(--border-subtle);
+  background: transparent;
+  font-size: var(--text-xs);
+  font-weight: var(--fw-medium);
+  color: var(--ink-secondary);
+  cursor: pointer;
+  outline: none;
+}
+
+.ghost-btn,
+.primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: var(--radius-xs);
+  font-size: var(--text-xs);
+  font-weight: var(--fw-medium);
+  cursor: pointer;
+  transition: all 0.14s ease;
+  white-space: nowrap;
+}
+
+.ghost-btn {
   border: 1px solid var(--border);
-  border-radius: var(--radius);
   background: var(--surface);
+  color: var(--ink-secondary);
 }
 
-.load-banner-text {
-  display: flex;
-  justify-content: space-between;
-  font-size: 12.5px;
-  color: var(--text-muted);
-  margin-bottom: 6px;
+.ghost-btn svg {
+  width: 13px;
+  height: 13px;
 }
 
-.load-track {
-  height: 6px;
+.ghost-btn .tiny-ext {
+  width: 11px;
+  height: 11px;
+  color: var(--ink-faint);
+}
+
+.ghost-btn:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-soft);
+  color: var(--ink);
+}
+
+.ghost-btn.active {
+  border-color: var(--brand-border);
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.count-pill {
+  padding: 0 5px;
   border-radius: 999px;
-  background: #e2e8f0;
+  background: rgba(13, 101, 93, 0.14);
+  font-size: var(--text-2xs);
+  font-weight: var(--fw-semibold);
+}
+
+.primary-btn {
+  border: 1px solid var(--brand);
+  background: var(--brand);
+  color: #ffffff;
+  font-weight: var(--fw-semibold);
+}
+
+.primary-btn:hover:not(:disabled) {
+  background: var(--brand-hover);
+  border-color: var(--brand-hover);
+}
+
+.primary-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* 流式加载细条 */
+.stream-progress {
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+}
+
+.stream-bar {
+  height: 3px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
   overflow: hidden;
 }
 
-.load-fill {
+.stream-bar-fill {
   height: 100%;
-  background: var(--accent);
+  background: var(--brand);
   transition: width 0.2s ease;
 }
 
-.s3-notice {
+.stream-meta {
+  margin-top: 6px;
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+}
+
+/* 提示与异常状态 */
+.notice-card {
   padding: 28px 24px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
   background: var(--surface);
-  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
 }
 
-.s3-notice.error {
-  border-color: rgba(220, 38, 38, 0.3);
-  background: #fef2f2;
+.notice-card.is-error {
+  border-color: rgba(220, 38, 38, 0.25);
+  background: #fffafa;
 }
 
-.s3-notice h3 {
-  margin: 0 0 8px;
-  font-size: 17px;
+.notice-card h3 {
+  font-size: var(--text-md);
+  font-weight: var(--fw-semibold);
+  color: var(--ink);
+  margin-bottom: 6px;
 }
 
-.s3-notice p {
-  margin: 6px 0 0;
-  font-size: 14px;
-  line-height: 1.65;
-  color: var(--text-muted);
+.error-detail {
+  font-size: var(--text-xs);
+  color: var(--danger);
+  word-break: break-all;
 }
 
-.viewer-layout {
+.error-hint {
+  margin-top: 6px;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.notice-actions {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* 主阅读工作区 */
+.workspace-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 296px;
-  gap: 20px;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 16px;
   align-items: start;
 }
 
-.pages-container {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  align-items: center;
-  overflow-x: auto;
-  padding-bottom: 24px;
+.workspace-grid.no-sidebar {
+  grid-template-columns: minmax(0, 1fr);
 }
 
-.page-frame {
+.desk-canvas {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 16px 28px;
+  background: var(--bg-desk);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+}
+
+.paper-sheet {
   position: relative;
   max-width: 100%;
   background: #ffffff;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  box-shadow: 0 10px 28px rgba(16, 24, 40, 0.08);
+  border-radius: 2px;
+  box-shadow: var(--shadow-sheet);
   overflow: hidden;
 }
 
-.page-badge {
+.sheet-page-tag {
   position: absolute;
   right: 10px;
   bottom: 8px;
   z-index: 6;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: rgba(15, 23, 42, 0.58);
+  padding: 1px 7px;
+  border-radius: 3px;
+  background: rgba(15, 23, 42, 0.48);
   color: #ffffff;
-  font-size: 11px;
+  font-size: var(--text-2xs);
   pointer-events: none;
 }
 
@@ -1410,7 +1619,6 @@ onBeforeUnmount(() => {
   height: auto;
 }
 
-/* PDF.js 透明可选文本层核心样式（无需引入 168KB 完整 pdf_viewer.css） */
 .pdf-text-layer {
   position: absolute;
   inset: 0;
@@ -1437,7 +1645,7 @@ onBeforeUnmount(() => {
 }
 
 .pdf-text-layer :deep(::selection) {
-  background: rgba(15, 118, 110, 0.26);
+  background: rgba(13, 101, 93, 0.24);
 }
 
 .annotation-svg {
@@ -1463,278 +1671,208 @@ onBeforeUnmount(() => {
   position: absolute;
   z-index: 5;
   transform: translate(-50%, -50%);
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
   border-radius: 999px;
-  border: 2px solid #ffffff;
+  border: 1.5px solid #ffffff;
   color: #ffffff;
-  font-size: 11px;
-  font-weight: 800;
+  font-size: 10px;
+  font-weight: var(--fw-bold);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.24);
   cursor: pointer;
 }
 
 .note-pin.selected {
-  transform: translate(-50%, -50%) scale(1.18);
-  box-shadow: 0 0 0 2px var(--text), 0 4px 10px rgba(0, 0, 0, 0.3);
+  transform: translate(-50%, -50%) scale(1.16);
+  box-shadow: 0 0 0 2px var(--ink), 0 4px 10px rgba(15, 23, 42, 0.28);
 }
 
-.page-placeholder {
+.sheet-skeleton {
   position: absolute;
   inset: 0;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--text-subtle);
-  font-size: 14px;
-  background: var(--surface-soft);
-  z-index: 1;
+  background: #fafbfc;
+  color: var(--ink-faint);
+  font-size: var(--text-xs);
 }
 
-.viewer-sidebar {
+/* 右侧极简检查器 */
+.inspector-aside {
   position: sticky;
-  top: 122px;
+  top: 118px;
   min-width: 0;
-  align-self: start;
-  z-index: 10;
 }
 
-.viewer-toolbar {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 14px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+.inspector-card {
   background: var(--surface);
-  box-shadow: var(--shadow-sm);
-  max-height: calc(100vh - 140px);
-  overflow-y: auto;
-}
-
-.sidebar-tabs {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 4px;
-  padding: 3px;
-  border-radius: 8px;
-  background: var(--surface-soft);
-  border: 1px solid var(--border);
-}
-
-.sidebar-tab {
-  padding: 6px 4px;
-  border: none;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--text-muted);
-  font-size: 12.5px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.sidebar-tab.active {
-  background: var(--surface);
-  color: var(--accent-strong);
-  box-shadow: var(--shadow-sm);
-}
-
-.tab-panel {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  max-height: calc(100vh - 136px);
   display: flex;
   flex-direction: column;
-  gap: 12px;
-}
-
-.toolbar-header {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.toolbar-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.toolbar-label {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--text-subtle);
-}
-
-.follow-indicator {
-  padding: 3px 8px;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent-strong);
-  font-size: 11px;
-  font-weight: 750;
-}
-
-.progress-panel {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 10px 12px;
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  background: var(--surface-soft);
-}
-
-.progress-summary {
-  display: flex;
-  justify-content: space-between;
-  font-size: 13px;
-}
-
-.progress-bar {
-  height: 7px;
-  border-radius: 999px;
-  background: #e2e8f0;
   overflow: hidden;
 }
 
-.progress-bar-fill {
-  height: 100%;
-  background: var(--accent);
-}
-
-.progress-slider {
-  width: 100%;
-  accent-color: var(--accent);
-}
-
-.toolbar-actions {
+.inspector-tabs {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--surface-soft);
 }
 
-.nav-button,
-.page-jump button,
-.top-button {
-  padding: 8px 10px;
-  background: var(--accent);
-  color: #ffffff;
+.insp-tab {
+  position: relative;
+  height: 36px;
   border: none;
-  border-radius: 7px;
-  font-size: 13px;
-  font-weight: 700;
+  background: transparent;
+  font-size: var(--text-xs);
+  font-weight: var(--fw-medium);
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: color 0.14s ease, background-color 0.14s ease;
+}
+
+.insp-tab:hover {
+  color: var(--ink);
+}
+
+.insp-tab.active {
+  background: var(--surface);
+  color: var(--brand);
+  font-weight: var(--fw-semibold);
+}
+
+.insp-tab.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--brand);
+}
+
+.insp-body {
+  padding: 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.insp-empty {
+  padding: 20px 8px;
+  text-align: center;
+  font-size: var(--text-xs);
+  line-height: 1.6;
+  color: var(--ink-faint);
+}
+
+.outline-tree {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.outline-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  font-size: var(--text-xs);
+  color: var(--ink-secondary);
+  text-align: left;
   cursor: pointer;
 }
 
-.nav-button:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
+.outline-row:hover,
+.outline-row.current {
+  background: var(--surface-hover);
+  color: var(--brand);
 }
 
-.page-jump {
-  display: flex;
-  flex-direction: column;
+.outline-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.outline-pg {
+  flex-shrink: 0;
+  font-size: var(--text-2xs);
+  color: var(--ink-faint);
+}
+
+.notes-bar {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 0.9fr;
   gap: 6px;
-  font-size: 13px;
-  color: var(--text-muted);
 }
 
-.page-jump-controls {
-  display: flex;
-  gap: 8px;
-}
-
-.page-jump input {
-  min-width: 0;
-  flex: 1;
-  height: 34px;
-  padding: 0 8px;
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  text-align: center;
-}
-
-.annotation-quick-guide {
-  padding: 10px 12px;
-  border-radius: 7px;
-  border: 1px dashed var(--border-strong);
-  background: var(--surface-soft);
-  font-size: 12px;
-  line-height: 1.55;
-  color: var(--text-muted);
-}
-
-.annotation-quick-guide strong {
-  display: block;
-  margin-bottom: 4px;
-  color: var(--text);
-}
-
-.annotation-quick-guide p {
-  margin: 0;
-}
-
-.notes-actions-row {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-
-.mini-outline-btn {
-  flex: 1;
+.line-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   height: 28px;
   padding: 0 8px;
   border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--surface-soft);
-  color: var(--text-muted);
-  font-size: 12px;
-  font-weight: 650;
+  border-radius: 4px;
+  background: var(--surface);
+  font-size: var(--text-xs);
+  font-weight: var(--fw-medium);
+  color: var(--ink-secondary);
   cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
 }
 
-.mini-outline-btn.danger {
-  color: #dc2626;
+.line-btn:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  background: var(--surface-soft);
+  color: var(--ink);
 }
 
-.mini-outline-btn:disabled {
-  opacity: 0.45;
+.line-btn.is-danger {
+  color: var(--danger);
+}
+
+.line-btn:disabled {
+  opacity: 0.4;
   cursor: not-allowed;
 }
 
-.empty-side-msg {
-  padding: 18px 10px;
-  text-align: center;
-  font-size: 12.5px;
-  line-height: 1.6;
-  color: var(--text-subtle);
-}
-
-.notes-list {
+.note-items {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
-.note-card {
-  padding: 10px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
+.note-item {
+  padding: 9px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
   background: var(--surface-soft);
   cursor: pointer;
-  transition: border-color 0.15s ease;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
 }
 
-.note-card.active {
-  border-color: var(--accent);
-  background: #f0fdfa;
+.note-item.active {
+  border-color: var(--brand-border);
+  background: var(--brand-soft);
 }
 
-.note-card-head {
+.note-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1742,103 +1880,127 @@ onBeforeUnmount(() => {
   margin-bottom: 6px;
 }
 
-.note-badge {
-  padding: 2px 7px;
-  border-radius: 999px;
-  color: #ffffff;
-  font-size: 11px;
-  font-weight: 750;
+.note-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--text-2xs);
+  color: var(--ink-secondary);
 }
 
-.note-del-btn {
+.note-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+}
+
+.del-link {
   border: none;
   background: transparent;
-  color: var(--text-subtle);
-  font-size: 11.5px;
+  font-size: var(--text-2xs);
+  color: var(--ink-faint);
   cursor: pointer;
 }
 
-.note-del-btn:hover {
-  color: #dc2626;
+.del-link:hover {
+  color: var(--danger);
 }
 
 .note-quote {
-  margin: 0 0 6px;
-  padding: 4px 8px;
-  border-left: 3px solid var(--border-strong);
-  font-size: 11.5px;
-  line-height: 1.45;
-  color: var(--text-muted);
-  background: rgba(255, 255, 255, 0.65);
+  margin-bottom: 6px;
+  padding: 4px 7px;
+  border-left: 2px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.75);
+  font-size: var(--text-2xs);
+  line-height: 1.5;
+  color: var(--ink-muted);
 }
 
-.note-textarea {
+.note-input {
   width: 100%;
-  box-sizing: border-box;
   padding: 6px 8px;
   border: 1px solid var(--border);
-  border-radius: 6px;
-  background: #ffffff;
-  color: var(--text);
-  font-size: 12px;
-  line-height: 1.45;
+  border-radius: 4px;
+  background: var(--surface);
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  color: var(--ink);
   resize: vertical;
 }
 
-.outline-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.outline-item-btn {
-  width: 100%;
+.pos-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 7px 10px;
-  border: none;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--text);
-  font-size: 12.5px;
-  text-align: left;
-  cursor: pointer;
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
 }
 
-.outline-item-btn:hover {
-  background: var(--accent-soft);
-  color: var(--accent-strong);
+.pos-head strong {
+  color: var(--ink);
+  font-weight: var(--fw-semibold);
 }
 
-.outline-title {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.pos-slider {
+  width: 100%;
+  accent-color: var(--brand);
 }
 
-.outline-page {
-  flex-shrink: 0;
-  font-size: 11px;
-  color: var(--text-subtle);
+.pos-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.jump-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 6px;
+}
+
+.jump-input {
+  min-width: 0;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  font-size: var(--text-xs);
+  text-align: center;
 }
 
 @media (max-width: 1080px) {
-  .viewer-layout {
-    grid-template-columns: 1fr;
+  .workspace-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .viewer-sidebar {
+  .inspector-aside {
     position: static;
     order: -1;
   }
 
-  .viewer-toolbar {
-    max-height: none;
+  .inspector-card {
+    max-height: 360px;
+  }
+}
+
+@media (max-width: 680px) {
+  .workbench-bar {
+    top: 46px;
+    padding: 8px;
+  }
+
+  .tool-text {
+    display: none;
+  }
+
+  .tool-item {
+    padding: 0 8px;
+  }
+
+  .desk-canvas {
+    padding: 12px 6px 20px;
   }
 }
 </style>

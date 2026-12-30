@@ -1,92 +1,137 @@
 <template>
-  <div class="doc-view" v-if="doc">
-    <header class="doc-header">
-      <div class="doc-topbar">
-        <router-link to="/" class="back-link">返回列表</router-link>
-        <div class="doc-meta">
-          <span v-if="doc.standardCode" class="code-badge">{{ doc.standardCode }}</span>
-          <span class="category-tag">{{ doc.categoryLabel }}</span>
-          <span v-if="doc.year" class="year-tag">{{ doc.year }} 年</span>
-          <span v-if="doc.statusLabel" class="status-tag">{{ doc.statusLabel }}</span>
+  <div v-if="doc" class="doc-page">
+    <header class="doc-masthead">
+      <div class="doc-masthead-inner">
+        <div class="masthead-nav">
+          <router-link to="/" class="back-btn">
+            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8.75 3.25L5 7l3.75 3.75" />
+            </svg>
+            <span>标准目录</span>
+          </router-link>
+
+          <button
+            v-if="hasExtendedMeta"
+            type="button"
+            class="meta-toggle-btn"
+            :aria-expanded="showDetails"
+            @click="showDetails = !showDetails"
+          >
+            <span>档案元数据</span>
+            <svg
+              class="chevron"
+              :class="{ open: showDetails }"
+              viewBox="0 0 12 12"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 4.5l3 3 3-3" />
+            </svg>
+          </button>
         </div>
-      </div>
-      <h1 class="doc-title">{{ doc.title }}</h1>
-      <div class="doc-info">
-        <span>共 {{ doc.pageCount }} 页</span>
-        <span v-if="fileSizeLabel">大小 {{ fileSizeLabel }}</span>
-        <span>更新于 {{ doc.updatedAt }}</span>
-      </div>
-      <div v-if="hasExtendedMeta" class="doc-details">
-        <div class="detail-item">
-          <span class="detail-label">发布日期</span>
-          <strong class="detail-value">{{ displayMeta(doc.publishDate) }}</strong>
+
+        <div class="title-row">
+          <div class="heading-wrap">
+            <span v-if="doc.standardCode" class="doc-code" :class="`cat-${doc.category}`">
+              {{ doc.standardCode }}
+            </span>
+            <h1 class="doc-title">{{ doc.title }}</h1>
+            <span v-if="isDeprecated" class="status-badge is-warn">废止</span>
+            <span v-else-if="doc.statusLabel" class="status-badge">{{ doc.statusLabel }}</span>
+          </div>
+
+          <div class="inline-specs">
+            <span>{{ doc.categoryLabel }}</span>
+            <span class="dot" aria-hidden="true">·</span>
+            <span class="mono">{{ doc.pageCount }} 页</span>
+            <template v-if="fileSizeLabel">
+              <span class="dot" aria-hidden="true">·</span>
+              <span class="mono">{{ fileSizeLabel }}</span>
+            </template>
+            <template v-if="doc.publishDate || doc.year">
+              <span class="dot" aria-hidden="true">·</span>
+              <span>发布 <strong class="mono">{{ doc.publishDate || doc.year }}</strong></span>
+            </template>
+          </div>
         </div>
-        <div class="detail-item">
-          <span class="detail-label">实施日期</span>
-          <strong class="detail-value">{{ displayMeta(doc.implementDate) }}</strong>
-        </div>
-        <div class="detail-item">
-          <span class="detail-label">标准属性</span>
-          <strong class="detail-value">{{ displayMeta(doc.standardTypeLabel) }}</strong>
-        </div>
-        <div class="detail-item">
-          <span class="detail-label">工作组</span>
-          <strong class="detail-value">{{ displayMeta(doc.workingGroupLabel) }}</strong>
-        </div>
-        <div class="detail-item detail-item-wide">
-          <span class="detail-label">起草单位</span>
-          <strong class="detail-value">{{ displayMeta(doc.draftingOrg) }}</strong>
-        </div>
-        <div class="detail-item detail-item-wide">
-          <span class="detail-label">负责单位</span>
-          <strong class="detail-value">{{ displayMeta(doc.responsibleOrg) }}</strong>
-        </div>
+
+        <dl v-if="hasExtendedMeta && showDetails" class="meta-drawer">
+          <div class="meta-cell">
+            <dt>发布日期</dt>
+            <dd class="mono">{{ doc.publishDate || '—' }}</dd>
+          </div>
+          <div class="meta-cell">
+            <dt>实施日期</dt>
+            <dd class="mono">{{ doc.implementDate || '—' }}</dd>
+          </div>
+          <div class="meta-cell">
+            <dt>标准属性</dt>
+            <dd>{{ doc.standardTypeLabel || '—' }}</dd>
+          </div>
+          <div class="meta-cell">
+            <dt>归口工作组</dt>
+            <dd>{{ doc.workingGroupLabel || '—' }}</dd>
+          </div>
+          <div v-if="doc.draftingOrg" class="meta-cell meta-cell-wide">
+            <dt>起草单位</dt>
+            <dd>{{ doc.draftingOrg }}</dd>
+          </div>
+          <div v-if="doc.responsibleOrg" class="meta-cell meta-cell-wide">
+            <dt>负责单位</dt>
+            <dd>{{ doc.responsibleOrg }}</dd>
+          </div>
+        </dl>
       </div>
     </header>
 
-    <section class="doc-body">
-      <div class="doc-reader">
-        <PageViewer
-          :key="doc.id"
-          :doc="doc"
-          :pdf-url="pdfUrl"
-          :page-count="doc.pageCount"
-        />
-      </div>
-    </section>
+    <main class="reader-stage">
+      <PageViewer
+        :key="doc.id"
+        :doc="doc"
+        :pdf-url="pdfUrl"
+        :page-count="doc.pageCount"
+      />
+    </main>
   </div>
 
-  <div v-else-if="loading" class="status-msg">加载中…</div>
-  <div v-else-if="error" class="status-msg error">
+  <div v-else-if="loading" class="state-box">正在加载文献信息…</div>
+  <div v-else-if="error" class="state-box is-error">
     <p>{{ error }}</p>
-    <router-link to="/">返回首页</router-link>
+    <router-link to="/" class="state-link">返回首页</router-link>
   </div>
-  <div v-else class="status-msg">
-    <p>未找到该文档</p>
-    <router-link to="/">返回首页</router-link>
+  <div v-else class="state-box">
+    <p>未找到该标准文献</p>
+    <router-link to="/" class="state-link">返回首页</router-link>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed, watchEffect } from 'vue'
+import { computed, ref, watchEffect } from 'vue'
 import { useManifest } from '../composables/useManifest'
 import PageViewer from '../components/PageViewer.vue'
 import { formatFileSize, resolvePdfUrl } from '../utils/s3'
 
-const DEFAULT_TITLE = '密码标准文档库 — GB/T 国标与 GM/T 商密行标在线检索 | bz.gmkit.cn'
+const DEFAULT_TITLE = '密码标准文献库 — 中国商用密码国标与行标检索阅读 | bz.gmkit.cn'
 const props = defineProps<{ id: string }>()
 const { manifest, loading, error } = useManifest()
+const showDetails = ref(false)
 
-const doc = computed(() =>
-  manifest.value.find((d) => d.id === props.id)
-)
+const doc = computed(() => manifest.value.find((d) => d.id === props.id))
 const pdfUrl = computed(() => (doc.value ? resolvePdfUrl(doc.value) : ''))
 const fileSizeLabel = computed(() => formatFileSize(doc.value?.fileSize))
+
+const isDeprecated = computed(
+  () => doc.value?.category === 'gmt-deprecated' || doc.value?.statusLabel === '废止'
+)
 
 watchEffect(() => {
   if (doc.value) {
     const prefix = doc.value.standardCode ? `${doc.value.standardCode} ` : ''
-    document.title = `${prefix}${doc.value.title} — 密码标准文档库`
+    document.title = `${prefix}${doc.value.title} — 密码标准文献库`
   } else if (!loading.value) {
     document.title = DEFAULT_TITLE
   }
@@ -97,224 +142,265 @@ const hasExtendedMeta = computed(() => {
   return [
     doc.value.publishDate,
     doc.value.implementDate,
-    doc.value.statusLabel,
     doc.value.standardTypeLabel,
     doc.value.workingGroupLabel,
     doc.value.draftingOrg,
     doc.value.responsibleOrg,
   ].some(Boolean)
 })
-
-function displayMeta(value: string) {
-  return value || '—'
-}
 </script>
 
 <style scoped>
-.doc-view {
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: 24px 20px 72px;
+.doc-page {
+  display: flex;
+  flex-direction: column;
 }
 
-.back-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--accent-strong);
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 700;
-  transition: color 0.2s, background-color 0.2s;
-  padding: 7px 10px;
-  border-radius: 7px;
-  background: var(--accent-soft);
-}
-
-.back-link::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-left: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
-  transform: rotate(45deg);
-}
-
-.back-link:hover {
-  color: var(--accent);
-  background: #dff0ec;
-}
-
-.doc-header {
-  margin-bottom: 24px;
-  padding: 22px 24px 24px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+.doc-masthead {
   background: var(--surface);
-  box-shadow: var(--shadow-sm);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
-.doc-topbar {
+.doc-masthead-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 14px 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.masthead-nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 18px;
+  gap: 12px;
 }
 
-.doc-meta {
-  display: flex;
+.back-btn {
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  justify-content: flex-end;
+  gap: 4px;
+  font-size: var(--text-xs);
+  font-weight: var(--fw-medium);
+  color: var(--ink-muted);
+  transition: color 0.14s ease;
 }
 
-.code-badge {
-  font-size: 14px;
-  font-weight: 750;
-  color: var(--accent-strong);
-  background: var(--accent-soft);
-  padding: 5px 10px;
-  border-radius: 6px;
+.back-btn svg {
+  width: 13px;
+  height: 13px;
 }
 
-.category-tag {
-  font-size: 13px;
-  font-weight: 650;
-  color: var(--text-muted);
-  background: var(--surface-soft);
+.back-btn:hover {
+  color: var(--brand);
+}
+
+.meta-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 9px;
   border: 1px solid var(--border);
-  padding: 4px 9px;
-  border-radius: 6px;
+  border-radius: 4px;
+  background: var(--surface);
+  font-size: var(--text-xs);
+  font-weight: var(--fw-medium);
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
 }
 
-.year-tag {
-  font-size: 13px;
-  color: var(--text-muted);
+.meta-toggle-btn:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-soft);
 }
 
-.status-tag {
-  font-size: 12px;
-  font-weight: 750;
-  color: var(--warn);
-  background: var(--warn-soft);
-  padding: 5px 9px;
-  border-radius: 6px;
+.chevron {
+  width: 11px;
+  height: 11px;
+  color: var(--ink-muted);
+  transition: transform 0.16s ease;
+}
+
+.chevron.open {
+  transform: rotate(180deg);
+}
+
+.title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.heading-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.doc-code {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--brand);
+  padding: 1px 7px;
+  border-radius: 4px;
+  background: var(--brand-soft);
+}
+
+.doc-code.cat-gbt {
+  color: var(--cat-gbt);
+  background: var(--cat-gbt-bg);
+}
+
+.doc-code.cat-gmz {
+  color: var(--cat-gmz);
+  background: var(--cat-gmz-bg);
+}
+
+.doc-code.cat-gmy {
+  color: var(--cat-gmy);
+  background: var(--cat-gmy-bg);
+}
+
+.doc-code.cat-gmt-deprecated {
+  color: var(--cat-deprecated);
+  background: var(--cat-deprecated-bg);
 }
 
 .doc-title {
-  max-width: 980px;
-  font-size: clamp(24px, 3vw, 34px);
-  font-weight: 760;
-  line-height: 1.25;
-  color: var(--text);
-  margin: 0 0 14px;
+  font-size: var(--text-lg);
+  font-weight: var(--fw-semibold);
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  color: var(--ink);
 }
 
-.doc-info {
+.status-badge {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+  font-size: var(--text-2xs);
+  font-weight: var(--fw-medium);
+}
+
+.status-badge.is-warn {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+.inline-specs {
   display: flex;
-  gap: 16px;
+  align-items: center;
   flex-wrap: wrap;
-  font-size: 14px;
-  color: var(--text-muted);
+  gap: 7px;
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
 }
 
-.doc-details {
+.inline-specs strong {
+  font-weight: var(--fw-medium);
+  color: var(--ink-secondary);
+}
+
+.dot {
+  color: var(--border-strong);
+}
+
+.meta-drawer {
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 20px;
+  gap: 12px 20px;
 }
 
-.detail-item {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+.meta-cell {
   min-width: 0;
-  padding: 12px;
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  background: var(--surface-soft);
 }
 
-.detail-item-wide {
+.meta-cell-wide {
   grid-column: span 2;
 }
 
-.detail-label {
-  font-size: 11px;
-  font-weight: 750;
-  letter-spacing: 0;
-  color: var(--text-subtle);
+.meta-cell dt {
+  font-size: var(--text-2xs);
+  font-weight: var(--fw-medium);
+  color: var(--ink-faint);
+  margin-bottom: 2px;
 }
 
-.detail-value {
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--text);
+.meta-cell dd {
+  font-size: var(--text-xs);
+  color: var(--ink-secondary);
+  line-height: 1.55;
   word-break: break-word;
 }
 
-.doc-body {
-  margin-top: 18px;
+.reader-stage {
+  max-width: 1320px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 16px 24px 56px;
 }
 
-.doc-reader {
-  min-width: 0;
-}
-
-.status-msg {
-  text-align: center;
+.state-box {
   padding: 80px 20px;
-  font-size: 16px;
-  color: var(--text-subtle);
+  text-align: center;
+  font-size: var(--text-base);
+  color: var(--ink-muted);
 }
 
-.status-msg.error {
+.state-box.is-error {
   color: var(--danger);
 }
 
-.status-msg a {
-  color: var(--accent);
-  text-decoration: none;
-  font-weight: 700;
+.state-link {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: var(--text-sm);
+  font-weight: var(--fw-medium);
+  color: var(--brand);
 }
 
-@media (max-width: 1024px) {
-  .doc-details {
+.state-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .meta-drawer {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 768px) {
-  .doc-view {
-    padding: 16px 12px 60px;
-  }
-
-  .doc-header {
-    padding: 16px;
-  }
-
-  .doc-topbar {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .doc-meta {
-    justify-content: flex-start;
+@media (max-width: 640px) {
+  .doc-masthead-inner {
+    padding: 12px 16px 14px;
   }
 
   .doc-title {
-    font-size: 20px;
+    font-size: var(--text-md);
   }
 
-  .doc-details {
+  .meta-drawer {
     grid-template-columns: 1fr;
   }
 
-  .detail-item-wide {
+  .meta-cell-wide {
     grid-column: auto;
+  }
+
+  .reader-stage {
+    padding: 12px 12px 44px;
   }
 }
 </style>

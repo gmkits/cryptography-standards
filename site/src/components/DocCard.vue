@@ -1,28 +1,34 @@
 <template>
   <router-link :to="{ name: 'doc', params: { id: doc.id } }" class="doc-card">
-    <div class="cover-wrap">
+    <div class="cover-stage">
       <img
+        v-if="!coverFailed"
         :src="resolveCoverUrl(doc)"
         :alt="doc.title"
         loading="lazy"
-        @error="onCoverError"
+        class="cover-sheet"
+        @error="coverFailed = true"
       />
+      <div v-else class="cover-fallback" aria-hidden="true">
+        <span class="fallback-code">{{ doc.standardCode || doc.categoryLabel }}</span>
+        <span class="fallback-title">{{ doc.title }}</span>
+      </div>
+      <span v-if="isDeprecated" class="deprecated-tag">废止</span>
     </div>
+
     <div class="card-body">
-      <span v-if="doc.standardCode" class="code-badge">{{ doc.standardCode }}</span>
-      <h3 class="card-title">{{ doc.title }}</h3>
-      <div class="card-meta">
-        <span
-          class="meta-pill meta-pill-category"
-          :class="{ 'meta-pill-placeholder': !doc.categoryLabel }"
-        >
-          {{ doc.categoryLabel || '未分类' }}
+      <div class="code-line">
+        <span class="code-text" :class="`cat-${doc.category}`">
+          {{ doc.standardCode || doc.categoryLabel || '标准文献' }}
         </span>
-        <span class="meta-pill" :class="{ 'meta-pill-placeholder': !doc.year }">
-          {{ doc.year || '年份 —' }}
-        </span>
-        <span class="meta-pill" :class="{ 'meta-pill-placeholder': !doc.pageCount }">
-          {{ doc.pageCount ? `${doc.pageCount} 页` : '页数 —' }}
+      </div>
+      <h3 class="card-title" :title="doc.title">{{ doc.title }}</h3>
+      <div class="card-foot">
+        <span class="foot-cat">{{ shortCategory }}</span>
+        <span class="foot-num">
+          <template v-if="doc.year">{{ doc.year }}</template>
+          <template v-if="doc.year && doc.pageCount"> · </template>
+          <template v-if="doc.pageCount">{{ doc.pageCount }}P</template>
         </span>
       </div>
     </div>
@@ -30,120 +36,191 @@
 </template>
 
 <script setup lang="ts">
+import { computed, ref } from 'vue'
 import type { DocEntry } from '../types'
 import { resolveCoverUrl } from '../utils/s3'
 
-defineProps<{ doc: DocEntry }>()
+const props = defineProps<{ doc: DocEntry }>()
+const coverFailed = ref(false)
 
-function onCoverError(e: Event) {
-  const img = e.target as HTMLImageElement
-  img.style.display = 'none'
-}
+const isDeprecated = computed(
+  () => props.doc.category === 'gmt-deprecated' || props.doc.statusLabel === '废止'
+)
+
+const shortCategory = computed(() => {
+  const map: Record<string, string> = {
+    gbt: '国家标准',
+    gmt: '行业标准',
+    gmz: '指导性标准',
+    gmy: '研究报告',
+    'gmt-deprecated': '历史标准',
+    public: '公开文档',
+    english: '英文标准',
+  }
+  return map[props.doc.category] || props.doc.categoryLabel || '标准'
+})
 </script>
 
 <style scoped>
 .doc-card {
   display: flex;
   flex-direction: column;
-  min-height: 100%;
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
   overflow: hidden;
-  box-shadow: var(--shadow-sm);
-  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
-  text-decoration: none;
-  color: inherit;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
 }
 
 .doc-card:hover {
-  transform: translateY(-2px);
   border-color: var(--border-strong);
   box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
 }
 
-.cover-wrap {
+.cover-stage {
+  position: relative;
   width: 100%;
-  aspect-ratio: 4 / 5;
-  background: #eef2f6;
+  aspect-ratio: 210 / 282;
+  padding: 12px 14px;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-subtle);
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  border-bottom: 1px solid var(--border);
 }
 
-.cover-wrap img {
+.cover-sheet {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  background: #ffffff;
+  border-radius: 2px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(15, 23, 42, 0.05);
+}
+
+.cover-fallback {
+  width: 100%;
+  height: 100%;
+  padding: 16px 12px;
+  background: #ffffff;
+  border-radius: 2px;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06), 0 0 0 1px rgba(15, 23, 42, 0.05);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.fallback-code {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: var(--fw-semibold);
+  color: var(--ink-muted);
+}
+
+.fallback-title {
+  font-size: var(--text-xs);
+  font-weight: var(--fw-medium);
+  color: var(--ink-secondary);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.deprecated-tag {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(146, 64, 14, 0.9);
+  color: #ffffff;
+  font-size: var(--text-2xs);
+  font-weight: var(--fw-medium);
+  line-height: 1.4;
 }
 
 .card-body {
-  padding: 13px 14px 14px;
+  padding: 12px 13px 13px;
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 5px;
 }
 
-.code-badge {
-  max-width: 100%;
-  font-size: 12px;
-  line-height: 1.2;
-  font-weight: 750;
-  color: var(--accent-strong);
-  align-self: flex-start;
+.code-line {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.code-text {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-xs);
+  font-weight: var(--fw-semibold);
+  color: var(--brand);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
+.code-text.cat-gbt {
+  color: var(--cat-gbt);
+}
+
+.code-text.cat-gmz {
+  color: var(--cat-gmz);
+}
+
+.code-text.cat-gmy {
+  color: var(--cat-gmy);
+}
+
+.code-text.cat-gmt-deprecated {
+  color: var(--cat-deprecated);
+}
+
+.code-text.cat-public,
+.code-text.cat-english {
+  color: var(--ink-secondary);
+}
+
 .card-title {
-  font-size: 14px;
-  font-weight: 650;
-  line-height: 1.45;
-  color: var(--text);
-  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: var(--fw-medium);
+  line-height: 1.48;
+  color: var(--ink);
   display: -webkit-box;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  min-height: calc(13px * 1.48 * 2);
 }
 
-.card-meta {
+.card-foot {
   margin-top: auto;
+  padding-top: 6px;
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: var(--text-2xs);
+  color: var(--ink-faint);
 }
 
-.meta-pill {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 24px;
-  padding: 0 7px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--surface-soft);
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--text-muted);
+.foot-cat {
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.meta-pill-placeholder {
-  color: var(--text-subtle);
-  background: var(--surface);
-  border-style: dashed;
-}
-
-.meta-pill-category {
-  border-color: rgba(15, 118, 110, 0.2);
-  background: var(--accent-soft);
-  color: var(--accent-strong);
+.foot-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
 }
 </style>

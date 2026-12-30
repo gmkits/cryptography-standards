@@ -1,5 +1,6 @@
 declare global {
   const __DATA_VERSION__: string
+  const __PDFJS_WORKER_URL__: string
 }
 
 export interface DocEntry {

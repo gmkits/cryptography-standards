@@ -1,153 +1,186 @@
 <template>
-  <router-link :to="{ name: 'doc', params: { id: doc.id } }" class="doc-list-item">
-    <div class="primary">
-      <span v-if="doc.standardCode" class="standard-code">{{ doc.standardCode }}</span>
-      <h3 class="title">{{ doc.title }}</h3>
+  <router-link :to="{ name: 'doc', params: { id: doc.id } }" class="ledger-row">
+    <div class="col-code">
+      <span class="cat-dot" :class="`dot-${doc.category}`" aria-hidden="true"></span>
+      <span class="code-mono">{{ doc.standardCode || '—' }}</span>
     </div>
 
-    <dl class="meta-grid">
-      <div class="meta-item">
-        <dt>分类</dt>
-        <dd :class="{ 'meta-value-placeholder': !doc.categoryLabel }">
-          {{ doc.categoryLabel || '未分类' }}
-        </dd>
-      </div>
-      <div class="meta-item">
-        <dt>年份</dt>
-        <dd :class="{ 'meta-value-placeholder': !doc.year }">{{ doc.year || '—' }}</dd>
-      </div>
-      <div class="meta-item">
-        <dt>页数</dt>
-        <dd :class="{ 'meta-value-placeholder': !doc.pageCount }">
-          {{ doc.pageCount ? `${doc.pageCount} 页` : '—' }}
-        </dd>
-      </div>
-    </dl>
+    <div class="col-title">
+      <span class="title-text">{{ doc.title }}</span>
+      <span v-if="isDeprecated" class="row-deprecated">废止</span>
+    </div>
+
+    <div class="col-cat">{{ shortCategory }}</div>
+    <div class="col-year">{{ doc.year || '—' }}</div>
+    <div class="col-pages">{{ doc.pageCount ? `${doc.pageCount} 页` : '—' }}</div>
   </router-link>
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
 import type { DocEntry } from '../types'
 
-defineProps<{ doc: DocEntry }>()
+const props = defineProps<{ doc: DocEntry }>()
+
+const isDeprecated = computed(
+  () => props.doc.category === 'gmt-deprecated' || props.doc.statusLabel === '废止'
+)
+
+const shortCategory = computed(() => {
+  const map: Record<string, string> = {
+    gbt: '国家标准',
+    gmt: '行业标准',
+    gmz: '指导性标准',
+    gmy: '研究报告',
+    'gmt-deprecated': '行业标准(废止)',
+    public: '公开文档',
+    english: '英文标准',
+  }
+  return map[props.doc.category] || props.doc.categoryLabel || '未分类'
+})
 </script>
 
 <style scoped>
-.doc-list-item {
+.ledger-row {
   display: grid;
-  grid-template-columns: minmax(0, 2.2fr) minmax(280px, 1fr);
+  grid-template-columns: 184px minmax(0, 1fr) 112px 68px 72px;
   gap: 16px;
   align-items: center;
-  padding: 15px 16px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  padding: 11px 16px;
   background: var(--surface);
-  text-decoration: none;
-  color: inherit;
-  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
-  box-shadow: var(--shadow-sm);
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background-color 0.12s ease;
 }
 
-.doc-list-item:hover {
-  border-color: var(--border-strong);
-  box-shadow: 0 10px 24px rgba(16, 24, 40, 0.07);
-  transform: translateY(-1px);
+.ledger-row:last-child {
+  border-bottom: none;
 }
 
-.primary {
+.ledger-row:hover {
+  background: var(--surface-hover);
+}
+
+.col-code {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   min-width: 0;
 }
 
-.standard-code {
-  display: inline-block;
-  margin-bottom: 6px;
-  font-size: 12px;
-  font-weight: 750;
-  color: var(--accent-strong);
+.cat-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--brand);
+  flex-shrink: 0;
 }
 
-.title {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 650;
-  line-height: 1.45;
-  color: var(--text);
+.cat-dot.dot-gbt {
+  background: var(--cat-gbt);
 }
 
-.meta-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin: 0;
+.cat-dot.dot-gmz {
+  background: var(--cat-gmz);
 }
 
-.meta-item {
-  min-width: 0;
-  padding: 8px 10px;
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  background: var(--surface-soft);
+.cat-dot.dot-gmy {
+  background: var(--cat-gmy);
 }
 
-.meta-item dt {
-  margin-bottom: 5px;
-  font-size: 10px;
-  font-weight: 750;
-  letter-spacing: 0;
-  color: var(--text-subtle);
+.cat-dot.dot-gmt-deprecated {
+  background: var(--cat-deprecated);
 }
 
-.meta-item dd {
-  margin: 0;
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1.4;
-  color: var(--text);
+.cat-dot.dot-public,
+.cat-dot.dot-english {
+  background: var(--ink-faint);
+}
+
+.code-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-xs);
+  font-weight: var(--fw-semibold);
+  color: var(--ink-secondary);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.meta-value-placeholder {
-  color: var(--text-subtle);
+.col-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
 }
 
-@media (max-width: 768px) {
-  .doc-list-item {
-    grid-template-columns: 1fr;
-    gap: 12px;
+.title-text {
+  font-size: var(--text-base);
+  font-weight: var(--fw-medium);
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ledger-row:hover .title-text {
+  color: var(--brand);
+}
+
+.row-deprecated {
+  flex-shrink: 0;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--warn-soft);
+  color: var(--warn);
+  font-size: var(--text-2xs);
+  font-weight: var(--fw-medium);
+}
+
+.col-cat {
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.col-year,
+.col-pages {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+  text-align: right;
+  white-space: nowrap;
+}
+
+@media (max-width: 820px) {
+  .ledger-row {
+    grid-template-columns: 1fr auto;
+    gap: 4px 12px;
     padding: 12px 14px;
   }
 
-  .title {
-    font-size: 14px;
+  .col-code {
+    grid-column: 1 / 2;
   }
 
-  .meta-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-  }
-}
-
-@media (max-width: 520px) {
-  .meta-grid {
-    grid-template-columns: 1fr;
-    gap: 8px;
+  .col-year {
+    grid-column: 2 / 3;
   }
 
-  .meta-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
+  .col-title {
+    grid-column: 1 / -1;
   }
 
-  .meta-item dt {
-    margin-bottom: 0;
+  .title-text {
+    white-space: normal;
   }
 
-  .meta-item dd {
-    text-align: right;
+  .col-cat,
+  .col-pages {
+    display: none;
   }
 }
 </style>

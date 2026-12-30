@@ -8,12 +8,21 @@ const GENERATED_ASSET_PREFIXES = ['/data/', '/docs/']
 const PDFJS_STATIC_DIRS = ['cmaps', 'standard_fonts', 'wasm'] as const
 const MIME_TYPES: Record<string, string> = {
   '.json': 'application/json; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.webp': 'image/webp',
   '.pdf': 'application/pdf',
   '.wasm': 'application/wasm',
   '.mjs': 'application/javascript; charset=utf-8',
   '.bcmap': 'application/octet-stream',
+}
+
+function resolvePdfWorkerAsset() {
+  const workerSrcPath = path.resolve(__dirname, 'node_modules', 'pdfjs-dist', 'build', 'pdf.worker.min.mjs')
+  const hash = crypto.createHash('sha256').update(fs.readFileSync(workerSrcPath)).digest('hex').slice(0, 10)
+  // 使用标准 .js 后缀输出，避免未配置 .mjs MIME 的宿主机 Nginx 返回 application/octet-stream 导致浏览器拦截 ES Module Worker
+  const fileName = `pdf.worker.min.${hash}.js`
+  return { workerSrcPath, fileName, publicUrl: `/pdfjs/${fileName}` }
 }
 
 function streamFileWithRange(
@@ -52,6 +61,7 @@ function serveGeneratedAndDevPdfAssets(): Plugin {
   const repoRoot = path.resolve(__dirname, '..')
   const generatedDir = path.resolve(repoRoot, 'dist')
   const pdfjsDir = path.resolve(__dirname, 'node_modules', 'pdfjs-dist')
+  const workerAsset = resolvePdfWorkerAsset()
 
   return {
     name: 'serve-generated-and-dev-pdf-assets',
@@ -59,6 +69,13 @@ function serveGeneratedAndDevPdfAssets(): Plugin {
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
         const url = req.url?.split('?')[0] ?? ''
+
+        if (url === workerAsset.publicUrl) {
+          res.setHeader('Content-Type', 'application/javascript; charset=utf-8')
+          res.setHeader('Cache-Control', 'public, max-age=3600')
+          fs.createReadStream(workerAsset.workerSrcPath).pipe(res)
+          return
+        }
 
         // 1. 本地开发模式下代理仓库原版 PDF（支持 HTTP Range，生产构建不包含此路由，严格走 S3 直连）
         if (url.startsWith('/__local_pdf__/')) {
@@ -150,6 +167,7 @@ function serveGeneratedAndDevPdfAssets(): Plugin {
 function managePdfjsAndClientArtifacts(): Plugin {
   const generatedDir = path.resolve(__dirname, '..', 'dist')
   const pdfjsDir = path.resolve(__dirname, 'node_modules', 'pdfjs-dist')
+  const workerAsset = resolvePdfWorkerAsset()
 
   return {
     name: 'manage-pdfjs-and-client-artifacts',
@@ -160,9 +178,12 @@ function managePdfjsAndClientArtifacts(): Plugin {
       fs.rmSync(path.join(generatedDir, 'index.html'), { force: true })
     },
     closeBundle() {
+      const pdfjsOutDir = path.join(generatedDir, 'pdfjs')
+      fs.mkdirSync(pdfjsOutDir, { recursive: true })
+      fs.copyFileSync(workerAsset.workerSrcPath, path.join(pdfjsOutDir, workerAsset.fileName))
       for (const dirName of PDFJS_STATIC_DIRS) {
         const src = path.join(pdfjsDir, dirName)
-        const dst = path.join(generatedDir, 'pdfjs', dirName)
+        const dst = path.join(pdfjsOutDir, dirName)
         if (fs.existsSync(src)) {
           fs.cpSync(src, dst, { recursive: true })
         }
@@ -190,6 +211,7 @@ export default defineConfig({
   base: '/',
   define: {
     __DATA_VERSION__: JSON.stringify(computeDataVersion()),
+    __PDFJS_WORKER_URL__: JSON.stringify(resolvePdfWorkerAsset().publicUrl),
   },
   build: {
     outDir: '../dist',

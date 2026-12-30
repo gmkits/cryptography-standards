@@ -2,35 +2,51 @@
   <div class="app-shell">
     <header class="site-topbar">
       <div class="site-topbar-inner">
-        <router-link to="/" class="brand">
-          <span class="brand-badge" aria-hidden="true">标</span>
-          <span class="brand-text">
-            <strong>密码标准文档库</strong>
-            <span class="brand-domain">bz.gmkit.cn</span>
+        <router-link to="/" class="brand" aria-label="密码标准文献库首页">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3.5" y="2.5" width="13" height="15" rx="2" />
+              <path d="M7 6.75h6M7 10h6M7 13.25h3.8" />
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <span class="brand-name">密码标准文献库</span>
+            <span class="brand-sep" aria-hidden="true">/</span>
+            <span class="brand-host">bz.gmkit.cn</span>
           </span>
         </router-link>
 
         <nav class="topbar-nav" aria-label="关联站点导航">
-          <a href="https://gmkit.cn" target="_blank" rel="noopener noreferrer" class="topbar-link">
+          <a href="https://gmkit.cn" target="_blank" rel="noopener noreferrer" class="nav-item">
             <span>GMKit 国密库</span>
-            <i aria-hidden="true">↗</i>
+            <svg class="ext-icon" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3.5 8.5L8.5 3.5M4.5 3.5h4v4" />
+            </svg>
           </a>
-          <a href="https://api.oldletter.cn" target="_blank" rel="noopener noreferrer" class="topbar-link">
+          <a href="https://api.oldletter.cn" target="_blank" rel="noopener noreferrer" class="nav-item">
             <span>尺素 API</span>
-            <i aria-hidden="true">↗</i>
+            <svg class="ext-icon" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3.5 8.5L8.5 3.5M4.5 3.5h4v4" />
+            </svg>
           </a>
-          <a href="https://oldletter.cn" target="_blank" rel="noopener noreferrer" class="topbar-link">
+          <a href="https://oldletter.cn" target="_blank" rel="noopener noreferrer" class="nav-item">
             <span>沐木博客</span>
-            <i aria-hidden="true">↗</i>
+            <svg class="ext-icon" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3.5 8.5L8.5 3.5M4.5 3.5h4v4" />
+            </svg>
           </a>
+          <span class="nav-divider" aria-hidden="true"></span>
           <a
             href="https://github.com/gmkits/cryptography-standards"
             target="_blank"
             rel="noopener noreferrer"
-            class="topbar-link topbar-link-muted"
+            class="nav-item nav-item-github"
+            aria-label="GitHub 标准仓库"
           >
+            <svg class="gh-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.5 7.5 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
+            </svg>
             <span>GitHub</span>
-            <i aria-hidden="true">↗</i>
           </a>
         </nav>
       </div>
@@ -42,20 +58,20 @@
 
     <footer class="site-footer">
       <div class="site-footer-inner">
-        <div class="footer-matrix">
-          <span class="footer-label">关联站点：</span>
+        <div class="footer-links">
+          <span class="footer-title">密码技术生态</span>
           <a href="https://gmkit.cn" target="_blank" rel="noopener noreferrer">GMKit 国密双栈工具库</a>
-          <span class="dot" aria-hidden="true">·</span>
+          <span class="sep" aria-hidden="true">/</span>
           <a href="https://api.oldletter.cn" target="_blank" rel="noopener noreferrer">尺素工作台 &amp; API</a>
-          <span class="dot" aria-hidden="true">·</span>
+          <span class="sep" aria-hidden="true">/</span>
           <a href="https://oldletter.cn" target="_blank" rel="noopener noreferrer">沐木技术博客</a>
-          <span class="dot" aria-hidden="true">·</span>
-          <a href="https://github.com/gmkits/cryptography-standards" target="_blank" rel="noopener noreferrer">标准索引仓库</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <a href="https://github.com/gmkits/cryptography-standards" target="_blank" rel="noopener noreferrer">标准开源仓库</a>
         </div>
-        <div class="footer-legal">
-          <span>© 2026 沐木 · 仅供密码技术学习与标准参考</span>
-          <span class="dot" aria-hidden="true">|</span>
-          <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2023009505号-2</a>
+        <div class="footer-meta">
+          <span>© 2026 沐木 · 仅供密码技术学习与标准文献参考</span>
+          <span class="sep" aria-hidden="true">·</span>
+          <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" class="icp-link">京ICP备2023009505号-2</a>
         </div>
       </div>
     </footer>
@@ -77,17 +93,18 @@
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(255, 255, 255, 0.88);
+  height: 52px;
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: saturate(180%) blur(14px);
   -webkit-backdrop-filter: saturate(180%) blur(14px);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .site-topbar-inner {
-  max-width: 1240px;
+  max-width: 1320px;
+  height: 100%;
   margin: 0 auto;
-  padding: 0 20px;
-  height: 54px;
+  padding: 0 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -101,139 +118,178 @@
   min-width: 0;
 }
 
-.brand-badge {
+.brand-mark {
   width: 28px;
   height: 28px;
   border-radius: 7px;
-  background: var(--accent);
+  background: var(--brand);
   color: #ffffff;
-  font-size: 13px;
-  font-weight: 700;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
-.brand-text {
+.brand-mark svg {
+  width: 16px;
+  height: 16px;
+}
+
+.brand-copy {
   display: inline-flex;
   align-items: baseline;
-  gap: 8px;
+  gap: 7px;
   min-width: 0;
 }
 
-.brand-text strong {
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--text);
+.brand-name {
+  font-size: var(--text-md);
+  font-weight: var(--fw-semibold);
+  letter-spacing: -0.01em;
+  color: var(--ink);
   white-space: nowrap;
 }
 
-.brand-domain {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 12px;
-  color: var(--accent);
-  background: var(--accent-soft);
-  padding: 1px 7px;
-  border-radius: 999px;
+.brand-sep {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--border-strong);
+}
+
+.brand-host {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--fw-medium);
+  color: var(--ink-muted);
 }
 
 .topbar-nav {
   display: flex;
   align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
+  gap: 2px;
 }
 
-.topbar-link {
+.nav-item {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
-  padding: 5px 10px;
-  border-radius: 7px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text-muted);
-  transition: background-color 0.15s, color 0.15s;
+  gap: 4px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: var(--radius-xs);
+  font-size: var(--text-sm);
+  font-weight: var(--fw-medium);
+  color: var(--ink-secondary);
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.topbar-link i {
-  font-style: normal;
-  font-size: 11px;
-  opacity: 0.65;
+.nav-item:hover {
+  background: var(--surface-hover);
+  color: var(--ink);
 }
 
-.topbar-link:hover {
-  background: var(--accent-soft);
-  color: var(--accent-strong);
+.ext-icon {
+  width: 11px;
+  height: 11px;
+  color: var(--ink-faint);
+  transition: transform 0.15s ease, color 0.15s ease;
 }
 
-.topbar-link-muted {
-  color: var(--text-subtle);
+.nav-item:hover .ext-icon {
+  color: var(--brand);
+  transform: translate(1px, -1px);
+}
+
+.nav-divider {
+  width: 1px;
+  height: 14px;
+  margin: 0 6px;
+  background: var(--border);
+}
+
+.nav-item-github {
+  gap: 6px;
+}
+
+.gh-icon {
+  width: 14px;
+  height: 14px;
 }
 
 .site-footer {
   margin-top: auto;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--border-subtle);
   background: var(--surface);
 }
 
 .site-footer-inner {
-  max-width: 1240px;
+  max-width: 1320px;
   margin: 0 auto;
-  padding: 18px 20px 22px;
+  padding: 16px 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
-  font-size: 12.5px;
-  color: var(--text-muted);
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
 }
 
-.footer-matrix,
-.footer-legal {
+.footer-links,
+.footer-meta {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
 }
 
-.footer-label {
-  font-weight: 650;
-  color: var(--text);
+.footer-title {
+  font-weight: var(--fw-semibold);
+  color: var(--ink-secondary);
+}
+
+.site-footer a {
+  color: var(--ink-muted);
+  transition: color 0.15s ease;
 }
 
 .site-footer a:hover {
-  color: var(--accent);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  color: var(--brand);
 }
 
-.dot {
+.icp-link {
+  font-family: var(--font-mono);
+}
+
+.sep {
   color: var(--border-strong);
 }
 
-@media (max-width: 680px) {
-  .brand-domain {
-    display: none;
+@media (max-width: 720px) {
+  .site-topbar {
+    height: auto;
   }
 
   .site-topbar-inner {
-    padding: 0 14px;
-    height: auto;
-    min-height: 50px;
-    padding-top: 8px;
-    padding-bottom: 8px;
+    padding: 8px 16px;
     flex-wrap: wrap;
+    gap: 8px;
   }
 
-  .topbar-link {
-    padding: 4px 7px;
-    font-size: 12px;
+  .brand-sep,
+  .brand-host,
+  .nav-divider {
+    display: none;
+  }
+
+  .nav-item {
+    height: 28px;
+    padding: 0 8px;
+    font-size: var(--text-xs);
   }
 
   .site-footer-inner {
+    padding: 14px 16px;
     flex-direction: column;
     align-items: flex-start;
   }
