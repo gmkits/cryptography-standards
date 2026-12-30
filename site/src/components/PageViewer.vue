@@ -565,7 +565,7 @@ const toolLabelMap: Record<PdfAnnotation['type'], string> = {
 
 const ZOOM_PRESETS = [75, 90, 100, 115, 130, 150, 175, 200]
 const IDEAL_DESKTOP_PAGE_WIDTH = 880
-const RANGE_CHUNK_SIZE = 65536 * 2 // 128 KB 按需分片
+const RANGE_CHUNK_SIZE = 65536 * 8 // 512 KB 黄金分片：首屏仅需 2~3 次往返，同时跳过未浏览的 90%+ 页面
 const MAX_CACHED_CANVASES = 10
 const VIEWPORT_ANCHOR_OFFSET = 118
 
@@ -719,6 +719,7 @@ let ioObserver: IntersectionObserver | null = null
 let resizeObserver: ResizeObserver | null = null
 let resizeTimer: number | null = null
 let scrollRaf: number | null = null
+let programmaticScrollUntil = 0
 
 function measureContainerWidth() {
   const el = pagesRootRef.value
@@ -1391,6 +1392,7 @@ function onWindowScroll() {
   if (scrollRaf !== null) return
   scrollRaf = window.requestAnimationFrame(() => {
     scrollRaf = null
+    if (performance.now() < programmaticScrollUntil) return
     syncCurrentPageFromViewport()
   })
 }
@@ -1399,6 +1401,7 @@ function scrollToPage(target: number) {
   const p = clampPage(target)
   currentPage.value = p
   jumpPage.value = p
+  programmaticScrollUntil = performance.now() + 520
   scheduleVisiblePageRenders(p)
   nextTick(() => {
     const el = pageFrameRefs.get(p)
@@ -2386,10 +2389,22 @@ onBeforeUnmount(() => {
 
 @media (max-width: 680px) {
   .workbench-bar {
-    top: 44px;
+    top: 48px;
     padding: 6px 8px;
     gap: 6px;
-    margin-bottom: 8px;
+    margin: 0 -8px 8px;
+    border-left: none;
+    border-right: none;
+    border-radius: 0;
+  }
+
+  .tools-section {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .nav-zoom-section {
+    flex: 1;
   }
 
   .tool-text,
@@ -2417,13 +2432,21 @@ onBeforeUnmount(() => {
     height: 28px;
   }
 
+  .pager-input {
+    width: 28px;
+  }
+
   .icon-btn {
-    width: 26px;
-    height: 26px;
+    width: 25px;
+    height: 25px;
+  }
+
+  .primary-btn {
+    padding: 0 9px;
   }
 
   .desk-canvas {
-    padding: 8px 6px 18px;
+    padding: 8px 4px 18px;
     gap: 10px;
   }
 }
