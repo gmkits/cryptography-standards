@@ -334,7 +334,8 @@ def main():
 
     to_upload = [
         item for item in items
-        if item["key"] not in existing or existing[item["key"]] != item["size"]
+        if item["key"] not in existing
+        or (item["kind"] == "pdf" and existing[item["key"]] != item["size"])
     ]
     skipped = len(items) - len(to_upload)
     upload_mb = sum(x["size"] for x in to_upload) / (1024 * 1024)

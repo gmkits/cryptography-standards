@@ -153,7 +153,7 @@ jobs:
           S3_PUBLIC_BASE_URL: ${{ vars.S3_PUBLIC_BASE_URL }}
         run: python scripts/build_assets.py
 
-      - name: 增量同步 PDF 原件与封面至免费 S3 (Cloudflare R2)
+      - name: 增量同步 PDF 原件与封面至 S3 对象存储
         env:
           S3_ENDPOINT_URL: ${{ secrets.S3_ENDPOINT_URL }}
           S3_BUCKET: ${{ vars.S3_BUCKET }}
@@ -185,12 +185,24 @@ jobs:
       - name: 发布 dist 到 Nginx 目录
         run: |
           set -euo pipefail
-          rsync -avz --delete \
-            --itemize-changes \
-            --rsync-path="env -i PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin rsync" \
-            -e "ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -p ${DEPLOY_PORT:-22}" \
-            dist/ \
-            "${DEPLOY_USER}@${DEPLOY_HOST}:${DEPLOY_PATH}/"
+          for attempt in 1 2 3; do
+            echo "=== rsync 发布尝试 ${attempt}/3 ==="
+            if rsync -avz --delete --timeout=120 \
+              --itemize-changes \
+              --rsync-path="env -i PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin rsync" \
+              -e "ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=30 -o ServerAliveInterval=15 -o ServerAliveCountMax=6 -p ${DEPLOY_PORT:-22}" \
+              dist/ \
+              "${DEPLOY_USER}@${DEPLOY_HOST}:${DEPLOY_PATH}/"; then
+              echo "rsync 发布成功"
+              break
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              echo "::error::rsync 连续 3 次失败"
+              exit 1
+            fi
+            echo "连接抖动中断，5 秒后断点续传重试..."
+            sleep 5
+          done
 
       - name: Purge EdgeOne CDN Cache (Domestic - CN)
         env:

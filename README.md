@@ -1510,15 +1510,15 @@
 python3 scripts/sync_gmbz_pdfs.py
 ```
 
-### 2. 构建轻量索引与同步免费 S3（Cloudflare R2）
+### 2. 构建轻量索引与同步零成本私有 S3（缤纷云 S4 + EdgeOne 私有回源加速）
 
-为避免国内对象存储流量账单及近 1GB 全页切图导致无法在文档内做批注的问题，`bz.gmkit.cn` 采用 **轻量封面构建 + 免费 S3（推荐 Cloudflare R2，10GB 免费存储且公网出站流量永久 \$0）直连 + PDF.js 在线持久化批注** 架构：
+为解决源站小带宽直传 PDF 卡顿、国内对象存储公网流量计费以及旧版近 1GB 全页切图无法复制/批注的问题，`bz.gmkit.cn` 采用 **轻量封面构建 + 缤纷云 S4 私有桶（50GB 免费额度）+ 腾讯云 EdgeOne AWS Signature V4 只读私有回源加速（`https://s3-bz.gmkit.cn`，365 天不可变边缘缓存与 `HTTP 206` 分片加载）+ PDF.js 在线持久化批注与带批注 PDF 导出** 架构（同时兼容 Cloudflare R2 / MinIO / AWS S3）：
 
 ```bash
-# 1. 生成首页轻量封面缩略图与检索索引（dist/ 仅约 12 MB）
-S3_PUBLIC_BASE_URL="https://r2-bz.gmkit.cn" python3 scripts/build_assets.py
+# 1. 生成首页轻量封面缩略图与检索索引（dist/ 仅约 14 MB）
+S3_PUBLIC_BASE_URL="https://s3-bz.gmkit.cn" python3 scripts/build_assets.py
 
-# 2. 增量同步 PDF 原件与封面至 Cloudflare R2 / S3（首次可加 --configure-cors 自动写入跨域规则）
+# 2. 增量同步 PDF 原件与封面至 S3 存储桶（首次可加 --configure-cors 自动写入跨域规则）
 python3 scripts/sync_s3.py --configure-cors
 
 # 3. 构建前端站点
