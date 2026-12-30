@@ -343,7 +343,7 @@ watch(query, (val) => {
 }
 
 .masthead-inner {
-  max-width: 1320px;
+  max-width: 1380px;
   margin: 0 auto;
   padding: 28px 24px 22px;
   display: flex;
@@ -451,7 +451,7 @@ watch(query, (val) => {
 }
 
 .main-container {
-  max-width: 1320px;
+  max-width: 1380px;
   margin: 0 auto;
   padding: 12px 24px 56px;
 }
@@ -567,8 +567,8 @@ watch(query, (val) => {
 
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(224px, 1fr));
+  gap: 18px;
 }
 
 .ledger-table {

@@ -28,7 +28,7 @@
         <span class="foot-num">
           <template v-if="doc.year">{{ doc.year }}</template>
           <template v-if="doc.year && doc.pageCount"> · </template>
-          <template v-if="doc.pageCount">{{ doc.pageCount }}P</template>
+          <template v-if="doc.pageCount">{{ doc.pageCount }} 页</template>
         </span>
       </div>
     </div>
@@ -69,6 +69,7 @@ const shortCategory = computed(() => {
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   overflow: hidden;
+  box-shadow: var(--shadow-xs);
   transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
 }
 
@@ -81,9 +82,9 @@ const shortCategory = computed(() => {
 .cover-stage {
   position: relative;
   width: 100%;
-  aspect-ratio: 210 / 282;
+  aspect-ratio: 210 / 285;
   padding: 12px 14px;
-  background: var(--bg-subtle);
+  background: linear-gradient(180deg, #eef1f6 0%, #e7ebf2 100%);
   border-bottom: 1px solid var(--border-subtle);
   display: flex;
   align-items: center;
@@ -91,22 +92,26 @@ const shortCategory = computed(() => {
   overflow: hidden;
 }
 
+/* 关键：width/height 设为 auto + max 100%，让纸张阴影严丝合缝贴合封面真实宽高比，零拉伸零假白边 */
 .cover-sheet {
-  width: 100%;
-  height: 100%;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
   object-fit: contain;
-  background: #ffffff;
   border-radius: 2px;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(15, 23, 42, 0.05);
+  background: #ffffff;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.1), 0 0 0 1px rgba(15, 23, 42, 0.06);
 }
 
 .cover-fallback {
   width: 100%;
-  height: 100%;
+  aspect-ratio: 210 / 297;
+  max-height: 100%;
   padding: 16px 12px;
   background: #ffffff;
   border-radius: 2px;
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06), 0 0 0 1px rgba(15, 23, 42, 0.05);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(15, 23, 42, 0.06);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -136,19 +141,19 @@ const shortCategory = computed(() => {
   right: 8px;
   padding: 1px 6px;
   border-radius: 4px;
-  background: rgba(146, 64, 14, 0.9);
+  background: rgba(154, 88, 18, 0.92);
   color: #ffffff;
-  font-size: var(--text-2xs);
+  font-size: 11px;
   font-weight: var(--fw-medium);
   line-height: 1.4;
 }
 
 .card-body {
-  padding: 12px 13px 13px;
+  padding: 13px 14px 14px;
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 6px;
 }
 
 .code-line {
@@ -190,15 +195,15 @@ const shortCategory = computed(() => {
 }
 
 .card-title {
-  font-size: var(--text-sm);
-  font-weight: var(--fw-medium);
+  font-size: var(--text-base);
+  font-weight: var(--fw-semibold);
   line-height: 1.48;
   color: var(--ink);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  min-height: calc(13px * 1.48 * 2);
+  min-height: calc(14.5px * 1.48 * 2);
 }
 
 .card-foot {
@@ -209,7 +214,7 @@ const shortCategory = computed(() => {
   justify-content: space-between;
   gap: 8px;
   font-size: var(--text-2xs);
-  color: var(--ink-faint);
+  color: var(--ink-muted);
 }
 
 .foot-cat {
@@ -222,5 +227,21 @@ const shortCategory = computed(() => {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .cover-stage {
+    padding: 8px 10px;
+  }
+
+  .card-body {
+    padding: 10px 11px 11px;
+    gap: 4px;
+  }
+
+  .card-title {
+    font-size: var(--text-sm);
+    min-height: calc(13.5px * 1.48 * 2);
+  }
 }
 </style>

@@ -57,12 +57,12 @@ const counts = computed(() => {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 40px;
-  padding: 0 12px;
+  height: 42px;
+  padding: 0 13px;
   border: none;
   background: transparent;
   color: var(--ink-muted);
-  font-size: var(--text-sm);
+  font-size: var(--text-base);
   font-weight: var(--fw-medium);
   white-space: nowrap;
   cursor: pointer;

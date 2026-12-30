@@ -93,15 +93,15 @@
   position: sticky;
   top: 0;
   z-index: 40;
-  height: 52px;
-  background: rgba(255, 255, 255, 0.92);
+  height: 54px;
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: saturate(180%) blur(14px);
   -webkit-backdrop-filter: saturate(180%) blur(14px);
   border-bottom: 1px solid var(--border-subtle);
 }
 
 .site-topbar-inner {
-  max-width: 1320px;
+  max-width: 1380px;
   height: 100%;
   margin: 0 auto;
   padding: 0 24px;
@@ -223,7 +223,7 @@
 }
 
 .site-footer-inner {
-  max-width: 1320px;
+  max-width: 1380px;
   margin: 0 auto;
   padding: 16px 24px;
   display: flex;

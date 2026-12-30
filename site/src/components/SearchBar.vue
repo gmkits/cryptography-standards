@@ -78,8 +78,8 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 10px;
   width: 100%;
-  height: 44px;
-  padding: 0 14px;
+  height: 46px;
+  padding: 0 15px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);

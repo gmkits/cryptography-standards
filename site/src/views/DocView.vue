@@ -110,10 +110,12 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watchEffect } from 'vue'
+import { computed, defineAsyncComponent, ref, watchEffect } from 'vue'
 import { useManifest } from '../composables/useManifest'
-import PageViewer from '../components/PageViewer.vue'
 import { formatFileSize, resolvePdfUrl } from '../utils/s3'
+
+// 异步按需加载 PDF.js 阅读工作台，首屏不阻塞主包
+const PageViewer = defineAsyncComponent(() => import('../components/PageViewer.vue'))
 
 const DEFAULT_TITLE = '密码标准文献库 — 中国商用密码国标与行标检索阅读 | bz.gmkit.cn'
 const props = defineProps<{ id: string }>()
@@ -162,7 +164,7 @@ const hasExtendedMeta = computed(() => {
 }
 
 .doc-masthead-inner {
-  max-width: 1320px;
+  max-width: 1380px;
   margin: 0 auto;
   padding: 14px 24px 16px;
   display: flex;
@@ -200,10 +202,10 @@ const hasExtendedMeta = computed(() => {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  height: 26px;
-  padding: 0 9px;
+  height: 28px;
+  padding: 0 10px;
   border: 1px solid var(--border);
-  border-radius: 4px;
+  border-radius: 5px;
   background: var(--surface);
   font-size: var(--text-xs);
   font-weight: var(--fw-medium);
@@ -250,8 +252,8 @@ const hasExtendedMeta = computed(() => {
   font-size: var(--text-sm);
   font-weight: var(--fw-semibold);
   color: var(--brand);
-  padding: 1px 7px;
-  border-radius: 4px;
+  padding: 2px 8px;
+  border-radius: 5px;
   background: var(--brand-soft);
 }
 
@@ -279,12 +281,12 @@ const hasExtendedMeta = computed(() => {
   font-size: var(--text-lg);
   font-weight: var(--fw-semibold);
   letter-spacing: -0.01em;
-  line-height: 1.35;
+  line-height: 1.38;
   color: var(--ink);
 }
 
 .status-badge {
-  padding: 1px 6px;
+  padding: 1px 7px;
   border-radius: 4px;
   background: var(--bg-subtle);
   color: var(--ink-secondary);
@@ -347,7 +349,7 @@ const hasExtendedMeta = computed(() => {
 }
 
 .reader-stage {
-  max-width: 1320px;
+  max-width: 1380px;
   width: 100%;
   margin: 0 auto;
   padding: 16px 24px 56px;
@@ -382,9 +384,10 @@ const hasExtendedMeta = computed(() => {
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 680px) {
   .doc-masthead-inner {
-    padding: 12px 16px 14px;
+    padding: 10px 14px 12px;
+    gap: 8px;
   }
 
   .doc-title {
@@ -400,7 +403,7 @@ const hasExtendedMeta = computed(() => {
   }
 
   .reader-stage {
-    padding: 12px 12px 44px;
+    padding: 8px 8px 36px;
   }
 }
 </style>

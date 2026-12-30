@@ -5,30 +5,25 @@
       <div class="bar-section tools-section" role="toolbar" aria-label="阅读与批注工具">
         <div class="segmented-tools">
           <button
-            v-for="item in TOOLS"
+            v-for="(item, idx) in TOOLS"
             :key="item.id"
             type="button"
             :class="['tool-item', { active: activeTool === item.id }]"
-            :title="item.tip"
+            :title="`${item.tip} (快捷键 ${idx + 1})`"
             @click="selectTool(item.id)"
           >
-            <!-- 选词光标 -->
             <svg v-if="item.id === 'select'" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M3.5 2.2l8 5.2-3.5 1-1.3 3.6-3.2-9.8z" />
             </svg>
-            <!-- 高亮荧光 -->
             <svg v-else-if="item.id === 'highlight'" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M9.5 2.5l3 3-6 6H3.5v-3l6-6zM2.5 13h10" />
             </svg>
-            <!-- 矩形框注 -->
             <svg v-else-if="item.id === 'rect'" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="2.2" y="2.8" width="10.6" height="9.4" rx="1.4" />
             </svg>
-            <!-- 自由画笔 -->
             <svg v-else-if="item.id === 'ink'" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M2.2 10.8c1.8-3.5 3.4 2.2 5.4-1.5 1.4-2.5 2.8-5.3 5.2-5.3" />
             </svg>
-            <!-- 文字便签 -->
             <svg v-else viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M3 2.5h9a1 1 0 0 1 1 1v6.2L9.7 13H3a1 1 0 0 1-1-1v-8.5a1 1 0 0 1 1-1z" />
               <path d="M9.5 9.5V13M9.5 9.5H13" />
@@ -55,7 +50,7 @@
           class="selection-pill"
           @click="highlightCurrentTextSelection"
         >
-          高亮选中文本
+          高亮所选
         </button>
       </div>
 
@@ -66,7 +61,7 @@
             type="button"
             class="icon-btn"
             :disabled="currentPage <= 1"
-            title="上一页"
+            title="上一页 (← / K)"
             @click="scrollToPage(currentPage - 1)"
           >
             <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -90,7 +85,7 @@
             type="button"
             class="icon-btn"
             :disabled="currentPage >= effectivePageCount"
-            title="下一页"
+            title="下一页 (→ / J)"
             @click="scrollToPage(currentPage + 1)"
           >
             <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -99,36 +94,71 @@
           </button>
         </div>
 
-        <!-- 缩放控制 -->
+        <!-- 缩放控制 + 一键适宽 -->
         <div class="zoom-box">
-          <button type="button" class="icon-btn" :disabled="zoomIndex <= 0" title="缩小" @click="stepZoom(-1)">
+          <button type="button" class="icon-btn" :disabled="zoomMode === 'standard' && zoomIndex <= 0" title="缩小 (-)" @click="stepZoom(-1)">
             <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
               <path d="M3.5 7h7" />
             </svg>
           </button>
-          <select v-model.number="zoomPercent" class="zoom-select mono" aria-label="缩放比例">
-            <option v-for="z in ZOOM_PRESETS" :key="z" :value="z">{{ z }}%</option>
+          <select :value="zoomSelectValue" class="zoom-select mono" aria-label="缩放比例" @change="onZoomSelectChange">
+            <option value="fit">适宽</option>
+            <option v-for="z in ZOOM_PRESETS" :key="z" :value="String(z)">{{ z }}%</option>
           </select>
-          <button type="button" class="icon-btn" :disabled="zoomIndex >= ZOOM_PRESETS.length - 1" title="放大" @click="stepZoom(1)">
+          <button type="button" class="icon-btn" :disabled="zoomMode === 'standard' && zoomIndex >= ZOOM_PRESETS.length - 1" title="放大 (+)" @click="stepZoom(1)">
             <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
               <path d="M7 3.5v7M3.5 7h7" />
             </svg>
+          </button>
+          <button
+            type="button"
+            :class="['fit-btn', { active: zoomMode === 'fit' }]"
+            title="适应阅读区宽度 (W)"
+            @click="toggleFitWidth"
+          >
+            适宽
           </button>
         </div>
       </div>
 
       <div class="bar-section actions-section">
+        <!-- 桌面端键盘快捷键提示浮层 -->
+        <div class="shortcut-pop-wrap">
+          <button
+            type="button"
+            :class="['ghost-btn', 'kbd-trigger', { active: showShortcuts }]"
+            title="键盘快捷键说明 (?)"
+            @click="showShortcuts = !showShortcuts"
+          >
+            <span class="mono">?</span>
+          </button>
+          <div v-if="showShortcuts" class="shortcut-popover" role="dialog" aria-label="键盘快捷键">
+            <div class="pop-head">
+              <strong>键盘快捷键</strong>
+              <button type="button" class="pop-close" @click="showShortcuts = false">✕</button>
+            </div>
+            <div class="pop-grid">
+              <span>翻页</span><span><kbd>←</kbd> <kbd>→</kbd> / <kbd>K</kbd> <kbd>J</kbd></span>
+              <span>首末页</span><span><kbd>Home</kbd> / <kbd>End</kbd></span>
+              <span>缩放</span><span><kbd>-</kbd> <kbd>+</kbd> / <kbd>0</kbd> 重置</span>
+              <span>适应宽度</span><span><kbd>W</kbd></span>
+              <span>切换工具</span><span><kbd>1</kbd> ~ <kbd>5</kbd></span>
+              <span>收起侧栏</span><span><kbd>B</kbd></span>
+            </div>
+          </div>
+        </div>
+
         <button
           type="button"
           :class="['ghost-btn', { active: showSidebar }]"
-          title="展开或收起侧边栏"
+          title="展开或收起侧边栏 (B)"
           @click="showSidebar = !showSidebar"
         >
           <svg viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
             <rect x="1.8" y="2.2" width="11.4" height="10.6" rx="1.5" />
             <path d="M9.5 2.2v10.6" />
           </svg>
-          <span>侧栏</span>
+          <span class="btn-label">侧栏</span>
           <span v-if="annotations.length" class="count-pill mono">{{ annotations.length }}</span>
         </button>
 
@@ -137,7 +167,7 @@
           :href="pdfUrl"
           target="_blank"
           rel="noopener noreferrer"
-          class="ghost-btn"
+          class="ghost-btn hide-xs"
           title="在新标签页打开原版 PDF"
         >
           <span>原件</span>
@@ -157,18 +187,18 @@
       </div>
     </div>
 
-    <!-- 细线流式加载进度条 -->
+    <!-- 细线分片加载指示条 -->
     <div v-if="loadingPdf" class="stream-progress" role="status">
       <div class="stream-bar">
-        <div class="stream-bar-fill" :style="{ width: `${Math.max(10, loadPercent)}%` }"></div>
+        <div class="stream-bar-fill" :style="{ width: `${Math.max(12, loadPercent)}%` }"></div>
       </div>
       <div class="stream-meta">
-        <span>正在分片加载原版 PDF…</span>
+        <span>正在按需读取 PDF 首屏分片…</span>
         <span v-if="loadPercent > 0" class="mono">{{ loadPercent }}%</span>
       </div>
     </div>
 
-    <!-- 异常提示面板（精准区分配置缺失 / Worker 缓存 / 网络异常） -->
+    <!-- 异常提示面板 -->
     <div v-if="!pdfUrl" class="notice-card">
       <h3>未配置对象存储加速域名</h3>
       <p>当前环境未注入 <code>S3_PUBLIC_BASE_URL</code>，无法获取原版 PDF 地址。</p>
@@ -323,7 +353,7 @@
             <button
               type="button"
               :class="['insp-tab', { active: sidebarTab === 'outline' }]"
-              @click="sidebarTab = 'outline'"
+              @click="openOutlineTab"
             >
               目录
             </button>
@@ -343,21 +373,21 @@
             </button>
           </div>
 
-          <!-- 目录面板 -->
+          <!-- 目录面板（按需解析目标页码，不提前拉取全书页树） -->
           <div v-if="sidebarTab === 'outline'" class="insp-body">
             <div v-if="outlineItems.length === 0" class="insp-empty">
-              该原版 PDF 未内置书签目录，可通过顶部页码框或“定位”面板快速跳页。
+              该原版 PDF 未内置书签目录，可通过顶部页码框或键盘 <kbd>←</kbd> <kbd>→</kbd> 快速翻页。
             </div>
             <ul v-else class="outline-tree">
               <li v-for="(item, idx) in outlineItems" :key="idx">
                 <button
                   type="button"
-                  :class="['outline-row', { current: currentPage === item.page }]"
+                  :class="['outline-row', { current: item.page !== null && currentPage === item.page }]"
                   :style="{ paddingLeft: `${8 + item.level * 12}px` }"
-                  @click="scrollToPage(item.page)"
+                  @click="handleOutlineClick(item)"
                 >
                   <span class="outline-label">{{ item.title }}</span>
-                  <span class="outline-pg mono">{{ item.page }}</span>
+                  <span v-if="item.page !== null" class="outline-pg mono">{{ item.page }}</span>
                 </button>
               </li>
             </ul>
@@ -389,7 +419,7 @@
             </div>
 
             <div v-if="sortedAnnotations.length === 0" class="insp-empty">
-              暂无本地批注。划选正文或切换上方批注工具即可记录，数据自动持久化于浏览器本地。
+              暂无本地批注。划选正文或按 <kbd>2</kbd>~<kbd>5</kbd> 切换批注工具即可记录，自动保存于浏览器本地。
             </div>
 
             <div v-else class="note-items">
@@ -477,6 +507,9 @@
               <button type="button" class="line-btn" @click="scrollToPage(jumpPage)">跳转</button>
               <button type="button" class="line-btn" @click="scrollToTop">回首页</button>
             </div>
+            <div class="lazy-badge">
+              <span>已启用 HTTP 206 按页分片懒加载（仅请求当前可见页数据）</span>
+            </div>
           </div>
         </div>
       </aside>
@@ -505,7 +538,6 @@ import {
   type PdfAnnotation,
 } from '../types'
 import { useAnnotations } from '../composables/useAnnotations'
-import { exportAnnotatedPdf } from '../utils/exportAnnotatedPdf'
 
 // 指向构建期生成的标准 .js 后缀 Worker，彻底兼容未配置 .mjs MIME 的 Nginx
 pdfjsLib.GlobalWorkerOptions.workerSrc = __PDFJS_WORKER_URL__
@@ -532,8 +564,10 @@ const toolLabelMap: Record<PdfAnnotation['type'], string> = {
 }
 
 const ZOOM_PRESETS = [75, 90, 100, 115, 130, 150, 175, 200]
-const BASE_RENDER_WIDTH = 860
-const VIEWPORT_ANCHOR_OFFSET = 116
+const IDEAL_DESKTOP_PAGE_WIDTH = 880
+const RANGE_CHUNK_SIZE = 65536 * 2 // 128 KB 按需分片
+const MAX_CACHED_CANVASES = 10
+const VIEWPORT_ANCHOR_OFFSET = 118
 
 const docId = computed(() => props.doc.id)
 const {
@@ -551,7 +585,10 @@ const {
 const activeTool = ref<AnnotationTool>('select')
 const activeColor = ref<string>(ANNOTATION_COLORS[0].value)
 const zoomPercent = ref<number>(100)
+const zoomMode = ref<'standard' | 'fit'>('standard')
+const containerInnerWidth = ref<number>(IDEAL_DESKTOP_PAGE_WIDTH)
 const showSidebar = ref(true)
+const showShortcuts = ref(false)
 const sidebarTab = ref<'outline' | 'notes' | 'nav'>('notes')
 const selectedAnnotationId = ref<string | null>(null)
 const hasSelectionInReader = ref(false)
@@ -566,10 +603,12 @@ const pageAspectRatios = shallowRef<Record<number, number>>({})
 
 interface FlatOutlineItem {
   title: string
-  page: number
+  page: number | null
+  rawDest: any
   level: number
 }
 const outlineItems = ref<FlatOutlineItem[]>([])
+let outlineResolvedAll = false
 
 const pagesRootRef = ref<HTMLElement | null>(null)
 const currentPage = ref(1)
@@ -579,7 +618,19 @@ const effectivePageCount = computed(() =>
   loadedPageCount.value > 0 ? loadedPageCount.value : Math.max(1, props.pageCount || 1)
 )
 const zoomIndex = computed(() => ZOOM_PRESETS.indexOf(zoomPercent.value))
-const displayPageWidth = computed(() => Math.round((BASE_RENDER_WIDTH * zoomPercent.value) / 100))
+const zoomSelectValue = computed(() => (zoomMode.value === 'fit' ? 'fit' : String(zoomPercent.value)))
+
+// 关键：基准宽度自动适配容器可用宽度（手机 100% 即满屏等比宽度，绝不超出容器后再被 CSS 挤压变形）
+const baseReadingWidth = computed(() =>
+  Math.max(240, Math.min(IDEAL_DESKTOP_PAGE_WIDTH, containerInnerWidth.value))
+)
+const displayPageWidth = computed(() => {
+  if (zoomMode.value === 'fit') {
+    return Math.max(240, Math.min(1240, containerInnerWidth.value))
+  }
+  return Math.max(200, Math.round((baseReadingWidth.value * zoomPercent.value) / 100))
+})
+
 const progressPercent = computed(() =>
   effectivePageCount.value > 0
     ? Math.round((currentPage.value / effectivePageCount.value) * 100)
@@ -641,12 +692,14 @@ function getPinStyle(ann: PdfAnnotation): Record<string, string> {
   }
 }
 
+// 严格按每页真实宽高比同时锁定 width 与 height，且禁止 CSS max-width 单边挤压导致纵横比畸变
 function getPageFrameStyle(page: number): Record<string, string> {
   const ratio = pageAspectRatios.value[page] || defaultAspectRatio.value
-  const heightPx = Math.round(displayPageWidth.value / ratio)
+  const w = displayPageWidth.value
+  const h = Math.round(w / ratio)
   return {
-    width: `${displayPageWidth.value}px`,
-    minHeight: `${heightPx}px`,
+    width: `${w}px`,
+    height: `${h}px`,
   }
 }
 
@@ -663,7 +716,31 @@ const renderedAtWidth = new Map<number, number>()
 let pdfDoc: PDFDocumentProxy | null = null
 let loadingTask: pdfjsLib.PDFDocumentLoadingTask | null = null
 let ioObserver: IntersectionObserver | null = null
+let resizeObserver: ResizeObserver | null = null
+let resizeTimer: number | null = null
 let scrollRaf: number | null = null
+
+function measureContainerWidth() {
+  const el = pagesRootRef.value
+  if (!el) return
+  const style = window.getComputedStyle(el)
+  const padX =
+    (Number.parseFloat(style.paddingLeft) || 0) + (Number.parseFloat(style.paddingRight) || 0)
+  const inner = Math.floor(el.clientWidth - padX)
+  if (inner > 120 && Math.abs(inner - containerInnerWidth.value) >= 2) {
+    containerInnerWidth.value = inner
+  }
+}
+
+function setupContainerResizeObserver() {
+  resizeObserver?.disconnect()
+  if (!pagesRootRef.value || typeof ResizeObserver === 'undefined') return
+  measureContainerWidth()
+  resizeObserver = new ResizeObserver(() => {
+    measureContainerWidth()
+  })
+  resizeObserver.observe(pagesRootRef.value)
+}
 
 function setPageFrameRef(el: HTMLElement | null, page: number) {
   if (el) {
@@ -698,15 +775,76 @@ function selectTool(tool: AnnotationTool) {
 }
 
 function stepZoom(delta: number) {
+  if (zoomMode.value === 'fit') {
+    const approx = Math.round((displayPageWidth.value / baseReadingWidth.value) * 100)
+    let closestIdx = 0
+    let bestDiff = Infinity
+    ZOOM_PRESETS.forEach((p, idx) => {
+      const d = Math.abs(p - approx)
+      if (d < bestDiff) {
+        bestDiff = d
+        closestIdx = idx
+      }
+    })
+    zoomMode.value = 'standard'
+    const nextIdx = Math.max(0, Math.min(ZOOM_PRESETS.length - 1, closestIdx + delta))
+    zoomPercent.value = ZOOM_PRESETS[nextIdx]
+    return
+  }
   const cur = zoomIndex.value >= 0 ? zoomIndex.value : 2
   const nextIdx = Math.max(0, Math.min(ZOOM_PRESETS.length - 1, cur + delta))
   zoomPercent.value = ZOOM_PRESETS[nextIdx]
+}
+
+function resetZoom() {
+  zoomMode.value = 'standard'
+  zoomPercent.value = 100
+}
+
+function toggleFitWidth() {
+  zoomMode.value = zoomMode.value === 'fit' ? 'standard' : 'fit'
+}
+
+function onZoomSelectChange(event: Event) {
+  const val = (event.target as HTMLSelectElement).value
+  if (val === 'fit') {
+    zoomMode.value = 'fit'
+  } else {
+    zoomMode.value = 'standard'
+    zoomPercent.value = Number(val) || 100
+  }
 }
 
 function onInlinePageCommit(event: Event) {
   const val = Number((event.target as HTMLInputElement).value)
   if (!Number.isNaN(val)) {
     scrollToPage(val)
+  }
+}
+
+// 回收远离当前视口的离屏高分 Canvas 显存，确保手机端长文档流畅不崩溃
+function evictFarOffscreenCanvases(anchorPage: number) {
+  if (renderedPages.value.size <= MAX_CACHED_CANVASES) return
+  let changed = false
+  const nextSet = new Set(renderedPages.value)
+  for (const p of nextSet) {
+    if (Math.abs(p - anchorPage) > 8 && !visiblePageSet.has(p)) {
+      const canvas = canvasRefs.get(p)
+      if (canvas) {
+        canvas.width = 1
+        canvas.height = 1
+      }
+      const textEl = textLayerRefs.get(p)
+      if (textEl) {
+        textEl.innerHTML = ''
+      }
+      renderedAtWidth.delete(p)
+      nextSet.delete(p)
+      changed = true
+    }
+  }
+  if (changed) {
+    renderedPages.value = nextSet
   }
 }
 
@@ -742,12 +880,11 @@ async function renderSinglePage(pageNumber: number) {
 
     const cssScale = targetWidth / unscaledVp.width
     const cssViewport = page.getViewport({ scale: cssScale })
-    const dpr = Math.min(window.devicePixelRatio || 1, 2.2)
+    const maxDpr = window.innerWidth < 768 ? 2 : 2.25
+    const dpr = Math.min(window.devicePixelRatio || 1, maxDpr)
 
-    canvas.width = Math.floor(cssViewport.width * dpr)
-    canvas.height = Math.floor(cssViewport.height * dpr)
-    canvas.style.width = `${Math.floor(cssViewport.width)}px`
-    canvas.style.height = `${Math.floor(cssViewport.height)}px`
+    canvas.width = Math.max(1, Math.round(cssViewport.width * dpr))
+    canvas.height = Math.max(1, Math.round(cssViewport.height * dpr))
 
     const transform = dpr !== 1 ? [dpr, 0, 0, dpr, 0, 0] : undefined
     const renderTask = page.render({
@@ -777,6 +914,7 @@ async function renderSinglePage(pageNumber: number) {
     const nextSet = new Set(renderedPages.value)
     nextSet.add(pageNumber)
     renderedPages.value = nextSet
+    evictFarOffscreenCanvases(currentPage.value)
   } catch (err: any) {
     if (err?.name === 'RenderingCancelledException') return
     console.warn(`渲染第 ${pageNumber} 页异常:`, err)
@@ -787,7 +925,8 @@ function scheduleVisiblePageRenders(centerPage?: number) {
   if (!pdfDoc) return
   const pagesToRender = new Set<number>(visiblePageSet)
   const anchor = centerPage ?? currentPage.value
-  for (let p = Math.max(1, anchor - 2); p <= Math.min(effectivePageCount.value, anchor + 2); p += 1) {
+  // 严格只预渲染当前页与相邻 1 页，避免一次性触发大量远端 Range 分片请求
+  for (let p = Math.max(1, anchor - 1); p <= Math.min(effectivePageCount.value, anchor + 1); p += 1) {
     pagesToRender.add(p)
   }
   for (const p of pagesToRender) {
@@ -795,41 +934,76 @@ function scheduleVisiblePageRenders(centerPage?: number) {
   }
 }
 
-async function resolveOutlineItems(docProxy: PDFDocumentProxy): Promise<FlatOutlineItem[]> {
+// 仅提取轻量书签标题树，目标页码在打开目录面板或点击时按需解析，避免初始加载遍历整本书页树
+async function loadShallowOutline(docProxy: PDFDocumentProxy): Promise<FlatOutlineItem[]> {
   try {
     const rawOutline = await docProxy.getOutline()
     if (!rawOutline || rawOutline.length === 0) return []
     const flat: FlatOutlineItem[] = []
-
-    const walk = async (items: any[], level: number) => {
+    const walk = (items: any[], level: number) => {
       for (const item of items) {
-        let pageNum = 1
-        try {
-          let dest = item.dest
-          if (typeof dest === 'string') {
-            dest = await docProxy.getDestination(dest)
-          }
-          if (Array.isArray(dest) && dest[0]) {
-            const idx = await docProxy.getPageIndex(dest[0])
-            pageNum = idx + 1
-          }
-        } catch {
-          // ignore broken outline dest
-        }
         if (item.title) {
-          flat.push({ title: String(item.title).trim(), page: pageNum, level })
+          flat.push({
+            title: String(item.title).trim(),
+            page: null,
+            rawDest: item.dest,
+            level,
+          })
         }
         if (Array.isArray(item.items) && item.items.length > 0 && level < 3) {
-          await walk(item.items, level + 1)
+          walk(item.items, level + 1)
         }
       }
     }
-
-    await walk(rawOutline, 0)
+    walk(rawOutline, 0)
     return flat
   } catch {
     return []
   }
+}
+
+async function resolveOutlineItemPage(item: FlatOutlineItem): Promise<number> {
+  if (item.page !== null) return item.page
+  if (!pdfDoc || !item.rawDest) {
+    item.page = 1
+    return 1
+  }
+  try {
+    let dest = item.rawDest
+    if (typeof dest === 'string') {
+      dest = await pdfDoc.getDestination(dest)
+    }
+    if (Array.isArray(dest) && dest[0]) {
+      const idx = await pdfDoc.getPageIndex(dest[0])
+      item.page = idx + 1
+      return item.page
+    }
+  } catch {
+    // ignore
+  }
+  item.page = 1
+  return 1
+}
+
+async function resolveAllOutlinePagesLazily() {
+  if (outlineResolvedAll || !pdfDoc || outlineItems.value.length === 0) return
+  outlineResolvedAll = true
+  for (const item of outlineItems.value) {
+    if (!pdfDoc) break
+    await resolveOutlineItemPage(item)
+  }
+  outlineItems.value = [...outlineItems.value]
+}
+
+function openOutlineTab() {
+  sidebarTab.value = 'outline'
+  void resolveAllOutlinePagesLazily()
+}
+
+async function handleOutlineClick(item: FlatOutlineItem) {
+  const targetPage = await resolveOutlineItemPage(item)
+  outlineItems.value = [...outlineItems.value]
+  scrollToPage(targetPage)
 }
 
 function setupIntersectionObserver() {
@@ -847,7 +1021,7 @@ function setupIntersectionObserver() {
         }
       }
     },
-    { rootMargin: '1000px 0px' }
+    { rootMargin: '480px 0px' }
   )
   for (const [, el] of pageFrameRefs) {
     ioObserver.observe(el)
@@ -863,6 +1037,7 @@ async function cleanupPdfInstance() {
   renderedAtWidth.clear()
   renderedPages.value = new Set()
   visiblePageSet.clear()
+  outlineResolvedAll = false
 
   if (loadingTask) {
     await loadingTask.destroy().catch(() => {})
@@ -887,13 +1062,17 @@ async function loadPdfDocument() {
   loadPercent.value = 0
 
   try {
+    // 严格开启按需 HTTP 206 Range 分片懒加载：
+    // disableStream: true + disableAutoFetch: true 确保绝不发起整文件下载，仅拉取当前浏览页所需字节块
     const task = pdfjsLib.getDocument({
       url: props.pdfUrl,
+      rangeChunkSize: RANGE_CHUNK_SIZE,
+      disableStream: true,
+      disableAutoFetch: true,
       cMapUrl: '/pdfjs/cmaps/',
       cMapPacked: true,
       standardFontDataUrl: '/pdfjs/standard_fonts/',
       wasmUrl: '/pdfjs/wasm/',
-      rangeChunkSize: 65536 * 4,
     })
     loadingTask = task
     task.onProgress = (prog: pdfjsLib.OnProgressParameters) => {
@@ -914,13 +1093,17 @@ async function loadPdfDocument() {
     loadPercent.value = 100
 
     await nextTick()
+    setupContainerResizeObserver()
     setupIntersectionObserver()
     scheduleVisiblePageRenders(1)
 
-    const resolvedOutline = await resolveOutlineItems(loaded)
-    outlineItems.value = resolvedOutline
-    if (resolvedOutline.length > 0 && annotations.value.length === 0) {
+    const shallowOutline = await loadShallowOutline(loaded)
+    outlineItems.value = shallowOutline
+    if (shallowOutline.length > 0 && annotations.value.length === 0) {
       sidebarTab.value = 'outline'
+      if (showSidebar.value) {
+        void resolveAllOutlinePagesLazily()
+      }
     }
   } catch (err: any) {
     loadingPdf.value = false
@@ -936,10 +1119,23 @@ watch(
   }
 )
 
-watch(zoomPercent, async () => {
-  renderedAtWidth.clear()
+// 当缩放比例或容器实际可用宽度变化时，防抖重绘当前可见页，保持高清无变形
+watch(displayPageWidth, () => {
+  if (resizeTimer !== null) window.clearTimeout(resizeTimer)
+  resizeTimer = window.setTimeout(async () => {
+    resizeTimer = null
+    renderedAtWidth.clear()
+    await nextTick()
+    scheduleVisiblePageRenders(currentPage.value)
+  }, 90)
+})
+
+watch(showSidebar, async () => {
   await nextTick()
-  scheduleVisiblePageRenders(currentPage.value)
+  measureContainerWidth()
+  if (showSidebar.value && sidebarTab.value === 'outline') {
+    void resolveAllOutlinePagesLazily()
+  }
 })
 
 function checkTextSelection() {
@@ -1154,10 +1350,12 @@ function confirmClearAnnotations() {
   }
 }
 
+// 导出引擎 pdf-lib (~430KB) 仅在用户点击“导出 PDF”时动态按需加载，阅读阶段 0 开销
 async function handleExportAnnotatedPdf() {
   if (!props.pdfUrl || exporting.value) return
   exporting.value = true
   try {
+    const { exportAnnotatedPdf } = await import('../utils/exportAnnotatedPdf')
     await exportAnnotatedPdf({
       pdfjsDoc: pdfDoc,
       pdfUrl: props.pdfUrl,
@@ -1218,17 +1416,114 @@ function scrollToTop() {
   scrollToPage(1)
 }
 
+// 键盘翻页、缩放与批注工具切换快捷键
+function onReaderKeydown(e: KeyboardEvent) {
+  const target = e.target as HTMLElement | null
+  if (
+    target &&
+    (target.tagName === 'INPUT' ||
+      target.tagName === 'TEXTAREA' ||
+      target.tagName === 'SELECT' ||
+      target.isContentEditable)
+  ) {
+    return
+  }
+  if (e.metaKey || e.ctrlKey || e.altKey) return
+
+  switch (e.key) {
+    case 'ArrowLeft':
+    case 'PageUp':
+    case 'k':
+    case 'K':
+      e.preventDefault()
+      scrollToPage(currentPage.value - 1)
+      break
+    case 'ArrowRight':
+    case 'PageDown':
+    case 'j':
+    case 'J':
+      e.preventDefault()
+      scrollToPage(currentPage.value + 1)
+      break
+    case 'Home':
+      e.preventDefault()
+      scrollToPage(1)
+      break
+    case 'End':
+      e.preventDefault()
+      scrollToPage(effectivePageCount.value)
+      break
+    case '+':
+    case '=':
+      e.preventDefault()
+      stepZoom(1)
+      break
+    case '-':
+    case '_':
+      e.preventDefault()
+      stepZoom(-1)
+      break
+    case '0':
+      e.preventDefault()
+      resetZoom()
+      break
+    case 'w':
+    case 'W':
+      e.preventDefault()
+      toggleFitWidth()
+      break
+    case 'b':
+    case 'B':
+    case '[':
+      e.preventDefault()
+      showSidebar.value = !showSidebar.value
+      break
+    case '?':
+      e.preventDefault()
+      showShortcuts.value = !showShortcuts.value
+      break
+    case '1':
+    case '2':
+    case '3':
+    case '4':
+    case '5': {
+      const idx = Number(e.key) - 1
+      if (TOOLS[idx]) {
+        e.preventDefault()
+        selectTool(TOOLS[idx].id)
+      }
+      break
+    }
+    case 'Escape':
+      if (showShortcuts.value) {
+        showShortcuts.value = false
+      } else if (draftPage.value !== null) {
+        cancelDrawing()
+      } else if (activeTool.value !== 'select') {
+        selectTool('select')
+      }
+      break
+  }
+}
+
 onMounted(() => {
   if (window.innerWidth < 1080) {
     showSidebar.value = false
   }
   window.addEventListener('scroll', onWindowScroll, { passive: true })
+  window.addEventListener('keydown', onReaderKeydown)
+  nextTick(() => {
+    setupContainerResizeObserver()
+  })
   void loadPdfDocument()
 })
 
 onBeforeUnmount(() => {
   if (scrollRaf !== null) window.cancelAnimationFrame(scrollRaf)
+  if (resizeTimer !== null) window.clearTimeout(resizeTimer)
+  resizeObserver?.disconnect()
   window.removeEventListener('scroll', onWindowScroll)
+  window.removeEventListener('keydown', onReaderKeydown)
   void cleanupPdfInstance()
 })
 </script>
@@ -1241,16 +1536,16 @@ onBeforeUnmount(() => {
 /* 极简吸顶工具栏 */
 .workbench-bar {
   position: sticky;
-  top: 60px;
+  top: 62px;
   z-index: 25;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px 12px;
   margin-bottom: 14px;
   padding: 8px 12px;
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.95);
   backdrop-filter: saturate(180%) blur(12px);
   -webkit-backdrop-filter: saturate(180%) blur(12px);
   border: 1px solid var(--border);
@@ -1277,8 +1572,8 @@ onBeforeUnmount(() => {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  height: 28px;
-  padding: 0 9px;
+  height: 30px;
+  padding: 0 10px;
   border: none;
   border-radius: 4px;
   background: transparent;
@@ -1290,8 +1585,8 @@ onBeforeUnmount(() => {
 }
 
 .tool-item svg {
-  width: 13.5px;
-  height: 13.5px;
+  width: 14px;
+  height: 14px;
   flex-shrink: 0;
 }
 
@@ -1310,15 +1605,15 @@ onBeforeUnmount(() => {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 0 4px;
+  padding: 0 2px;
 }
 
 .swatch-dot {
-  width: 15px;
-  height: 15px;
+  width: 16px;
+  height: 16px;
   border-radius: 999px;
-  border: 1.5px solid rgba(255, 255, 255, 0.9);
-  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.12);
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.14);
   cursor: pointer;
   transition: transform 0.14s ease, box-shadow 0.14s ease;
 }
@@ -1329,10 +1624,10 @@ onBeforeUnmount(() => {
 }
 
 .selection-pill {
-  height: 28px;
+  height: 30px;
   padding: 0 10px;
-  border: 1px solid rgba(180, 83, 9, 0.35);
-  border-radius: 4px;
+  border: 1px solid rgba(168, 85, 13, 0.35);
+  border-radius: 5px;
   background: var(--warn-soft);
   color: var(--warn);
   font-size: var(--text-xs);
@@ -1344,7 +1639,7 @@ onBeforeUnmount(() => {
 .zoom-box {
   display: inline-flex;
   align-items: center;
-  height: 30px;
+  height: 32px;
   border: 1px solid var(--border);
   border-radius: var(--radius-xs);
   background: var(--surface);
@@ -1352,8 +1647,8 @@ onBeforeUnmount(() => {
 }
 
 .icon-btn {
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   border: none;
   background: transparent;
   color: var(--ink-secondary);
@@ -1391,8 +1686,8 @@ onBeforeUnmount(() => {
 }
 
 .pager-input {
-  width: 34px;
-  height: 22px;
+  width: 36px;
+  height: 24px;
   border: none;
   outline: none;
   background: transparent;
@@ -1414,8 +1709,8 @@ onBeforeUnmount(() => {
 }
 
 .zoom-select {
-  height: 28px;
-  padding: 0 4px;
+  height: 30px;
+  padding: 0 5px;
   border: none;
   border-left: 1px solid var(--border-subtle);
   border-right: 1px solid var(--border-subtle);
@@ -1427,13 +1722,102 @@ onBeforeUnmount(() => {
   outline: none;
 }
 
+.fit-btn {
+  height: 30px;
+  padding: 0 9px;
+  border: none;
+  border-left: 1px solid var(--border-subtle);
+  background: transparent;
+  font-size: var(--text-xs);
+  font-weight: var(--fw-medium);
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.fit-btn:hover {
+  background: var(--surface-hover);
+  color: var(--ink);
+}
+
+.fit-btn.active {
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-weight: var(--fw-semibold);
+}
+
+/* 快捷键浮层 */
+.shortcut-pop-wrap {
+  position: relative;
+}
+
+.kbd-trigger {
+  width: 32px;
+  padding: 0 !important;
+}
+
+.shortcut-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 50;
+  width: 248px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+  font-size: var(--text-xs);
+}
+
+.pop-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--ink);
+}
+
+.pop-close {
+  border: none;
+  background: transparent;
+  color: var(--ink-faint);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.pop-grid {
+  display: grid;
+  grid-template-columns: 68px 1fr;
+  gap: 7px 8px;
+  align-items: center;
+  color: var(--ink-secondary);
+}
+
+.pop-grid kbd,
+.insp-empty kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface-soft);
+  font-size: 11px;
+  color: var(--ink);
+}
+
 .ghost-btn,
 .primary-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 5px;
-  height: 30px;
+  height: 32px;
   padding: 0 11px;
   border-radius: var(--radius-xs);
   font-size: var(--text-xs);
@@ -1450,8 +1834,8 @@ onBeforeUnmount(() => {
 }
 
 .ghost-btn svg {
-  width: 13px;
-  height: 13px;
+  width: 13.5px;
+  height: 13.5px;
 }
 
 .ghost-btn .tiny-ext {
@@ -1475,8 +1859,8 @@ onBeforeUnmount(() => {
 .count-pill {
   padding: 0 5px;
   border-radius: 999px;
-  background: rgba(13, 101, 93, 0.14);
-  font-size: var(--text-2xs);
+  background: rgba(15, 98, 89, 0.14);
+  font-size: 11px;
   font-weight: var(--fw-semibold);
 }
 
@@ -1536,7 +1920,7 @@ onBeforeUnmount(() => {
 }
 
 .notice-card.is-error {
-  border-color: rgba(220, 38, 38, 0.25);
+  border-color: rgba(200, 30, 30, 0.25);
   background: #fffafa;
 }
 
@@ -1570,7 +1954,7 @@ onBeforeUnmount(() => {
 /* 主阅读工作区 */
 .workspace-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 280px;
+  grid-template-columns: minmax(0, 1fr) 292px;
   gap: 16px;
   align-items: start;
 }
@@ -1579,21 +1963,24 @@ onBeforeUnmount(() => {
   grid-template-columns: minmax(0, 1fr);
 }
 
+/* 关键：不设 align-items: center，改用子项 margin: 0 auto，确保放大超过视口时左右横向滚动完整不截断 */
 .desk-canvas {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 16px;
-  padding: 20px 16px 28px;
+  gap: 18px;
+  padding: 22px 18px 30px;
   background: var(--bg-desk);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
+/* 关键：不加 max-width: 100%，尺寸完全由 ResizeObserver 等比计算出的精确 width × height 控制 */
 .paper-sheet {
   position: relative;
-  max-width: 100%;
+  flex-shrink: 0;
+  margin: 0 auto;
   background: #ffffff;
   border-radius: 2px;
   box-shadow: var(--shadow-sheet);
@@ -1605,18 +1992,18 @@ onBeforeUnmount(() => {
   right: 10px;
   bottom: 8px;
   z-index: 6;
-  padding: 1px 7px;
+  padding: 2px 7px;
   border-radius: 3px;
-  background: rgba(15, 23, 42, 0.48);
+  background: rgba(15, 23, 42, 0.52);
   color: #ffffff;
-  font-size: var(--text-2xs);
+  font-size: 11px;
   pointer-events: none;
 }
 
 .pdf-canvas {
   display: block;
-  max-width: 100%;
-  height: auto;
+  width: 100%;
+  height: 100%;
 }
 
 .pdf-text-layer {
@@ -1645,7 +2032,7 @@ onBeforeUnmount(() => {
 }
 
 .pdf-text-layer :deep(::selection) {
-  background: rgba(13, 101, 93, 0.24);
+  background: rgba(15, 98, 89, 0.24);
 }
 
 .annotation-svg {
@@ -1671,17 +2058,17 @@ onBeforeUnmount(() => {
   position: absolute;
   z-index: 5;
   transform: translate(-50%, -50%);
-  width: 20px;
-  height: 20px;
+  width: 21px;
+  height: 21px;
   border-radius: 999px;
   border: 1.5px solid #ffffff;
   color: #ffffff;
-  font-size: 10px;
+  font-size: 10.5px;
   font-weight: var(--fw-bold);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.24);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
   cursor: pointer;
 }
 
@@ -1705,7 +2092,7 @@ onBeforeUnmount(() => {
 /* 右侧极简检查器 */
 .inspector-aside {
   position: sticky;
-  top: 118px;
+  top: 120px;
   min-width: 0;
 }
 
@@ -1713,10 +2100,11 @@ onBeforeUnmount(() => {
   background: var(--surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
-  max-height: calc(100vh - 136px);
+  max-height: calc(100vh - 138px);
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  box-shadow: var(--shadow-xs);
 }
 
 .inspector-tabs {
@@ -1728,7 +2116,7 @@ onBeforeUnmount(() => {
 
 .insp-tab {
   position: relative;
-  height: 36px;
+  height: 38px;
   border: none;
   background: transparent;
   font-size: var(--text-xs);
@@ -1767,18 +2155,18 @@ onBeforeUnmount(() => {
 }
 
 .insp-empty {
-  padding: 20px 8px;
+  padding: 22px 10px;
   text-align: center;
   font-size: var(--text-xs);
-  line-height: 1.6;
-  color: var(--ink-faint);
+  line-height: 1.65;
+  color: var(--ink-muted);
 }
 
 .outline-tree {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 1px;
+  gap: 2px;
 }
 
 .outline-row {
@@ -1787,9 +2175,9 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 6px 8px;
+  padding: 7px 8px;
   border: none;
-  border-radius: 4px;
+  border-radius: 5px;
   background: transparent;
   font-size: var(--text-xs);
   color: var(--ink-secondary);
@@ -1825,10 +2213,10 @@ onBeforeUnmount(() => {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 28px;
+  height: 30px;
   padding: 0 8px;
   border: 1px solid var(--border);
-  border-radius: 4px;
+  border-radius: 5px;
   background: var(--surface);
   font-size: var(--text-xs);
   font-weight: var(--fw-medium);
@@ -1859,7 +2247,7 @@ onBeforeUnmount(() => {
 }
 
 .note-item {
-  padding: 9px 10px;
+  padding: 10px;
   border: 1px solid var(--border-subtle);
   border-radius: 6px;
   background: var(--surface-soft);
@@ -1908,10 +2296,10 @@ onBeforeUnmount(() => {
 
 .note-quote {
   margin-bottom: 6px;
-  padding: 4px 7px;
+  padding: 5px 8px;
   border-left: 2px solid var(--border-strong);
-  background: rgba(255, 255, 255, 0.75);
-  font-size: var(--text-2xs);
+  background: rgba(255, 255, 255, 0.8);
+  font-size: var(--text-xs);
   line-height: 1.5;
   color: var(--ink-muted);
 }
@@ -1920,7 +2308,7 @@ onBeforeUnmount(() => {
   width: 100%;
   padding: 6px 8px;
   border: 1px solid var(--border);
-  border-radius: 4px;
+  border-radius: 5px;
   background: var(--surface);
   font-family: var(--font-sans);
   font-size: var(--text-xs);
@@ -1961,13 +2349,24 @@ onBeforeUnmount(() => {
 
 .jump-input {
   min-width: 0;
-  height: 28px;
+  height: 30px;
   padding: 0 8px;
   border: 1px solid var(--border);
-  border-radius: 4px;
+  border-radius: 5px;
   background: var(--surface);
   font-size: var(--text-xs);
   text-align: center;
+}
+
+.lazy-badge {
+  margin-top: 4px;
+  padding: 8px 10px;
+  border-radius: 5px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border-subtle);
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--ink-muted);
 }
 
 @media (max-width: 1080px) {
@@ -1987,20 +2386,45 @@ onBeforeUnmount(() => {
 
 @media (max-width: 680px) {
   .workbench-bar {
-    top: 46px;
-    padding: 8px;
+    top: 44px;
+    padding: 6px 8px;
+    gap: 6px;
+    margin-bottom: 8px;
   }
 
-  .tool-text {
+  .tool-text,
+  .shortcut-pop-wrap,
+  .hide-xs,
+  .fit-btn,
+  .btn-label {
     display: none;
   }
 
   .tool-item {
+    height: 28px;
     padding: 0 8px;
   }
 
+  .swatch-dot {
+    width: 14px;
+    height: 14px;
+  }
+
+  .pager-box,
+  .zoom-box,
+  .ghost-btn,
+  .primary-btn {
+    height: 28px;
+  }
+
+  .icon-btn {
+    width: 26px;
+    height: 26px;
+  }
+
   .desk-canvas {
-    padding: 12px 6px 20px;
+    padding: 8px 6px 18px;
+    gap: 10px;
   }
 }
 </style>

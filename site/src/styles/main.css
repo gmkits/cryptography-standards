@@ -7,7 +7,7 @@
 }
 
 :root {
-  /* 统一双栈字体系统：界面/中文无衬线 + 等宽编号数字栈 */
+  /* 统一双栈字体系统：中文与界面无衬线 + 等宽对齐编号栈 */
   --font-sans:
     "Inter", -apple-system, BlinkMacSystemFont,
     "PingFang SC", "Hiragino Sans GB", "HarmonyOS Sans SC",
@@ -17,79 +17,79 @@
     "JetBrains Mono", "SF Mono", SFMono-Regular, ui-monospace,
     Menlo, Monaco, Consolas, "Liberation Mono", monospace;
 
-  /* 严格标准字重阶梯（杜绝 650/750/760 等导致中文字体伪加粗不均的非标值） */
+  /* 标准字重阶梯 */
   --fw-regular: 400;
   --fw-medium: 500;
   --fw-semibold: 600;
   --fw-bold: 700;
 
-  /* 严格字号阶梯 */
-  --text-2xs: 11px;
-  --text-xs: 12px;
-  --text-sm: 13px;
-  --text-base: 14px;
-  --text-md: 15px;
-  --text-lg: 18px;
-  --text-xl: 22px;
-  --text-2xl: 28px;
+  /* 针对中文屏幕阅读优化的字号阶梯（整体更舒展清晰） */
+  --text-2xs: 11.5px;
+  --text-xs: 12.5px;
+  --text-sm: 13.5px;
+  --text-base: 14.5px;
+  --text-md: 16px;
+  --text-lg: 19px;
+  --text-xl: 24px;
+  --text-2xl: 30px;
 
-  /* 纸张与桌面层级色板 */
-  --bg-canvas: #f4f6f8;
-  --bg-subtle: #edf0f4;
-  --bg-desk: #e7ebf0;
+  /* 温润高对比度纸张与阅读台色板 */
+  --bg-canvas: #f7f8fa;
+  --bg-subtle: #eff2f6;
+  --bg-desk: #e2e6ed;
   --surface: #ffffff;
-  --surface-soft: #f8f9fb;
-  --surface-hover: #f2f5f8;
+  --surface-soft: #f9fafb;
+  --surface-hover: #f1f4f8;
 
   /* 线条层级 */
-  --border-subtle: #e7ebf0;
-  --border: #dce1e8;
-  --border-strong: #c2cbd6;
+  --border-subtle: #e5e9f0;
+  --border: #d5dce6;
+  --border-strong: #b8c2d0;
 
-  /* 墨色层级 */
+  /* 墨色层级（提升次级信息可读性） */
   --ink: #0f172a;
-  --ink-secondary: #334155;
-  --ink-muted: #64748b;
-  --ink-faint: #94a3b8;
+  --ink-secondary: #2c3a4f;
+  --ink-muted: #5b687c;
+  --ink-faint: #8492a6;
 
-  /* 品牌主色（深松石绿） */
-  --brand: #0d655d;
-  --brand-hover: #094e48;
-  --brand-soft: #ebf5f3;
-  --brand-border: rgba(13, 101, 93, 0.24);
+  /* 品牌主色（沉稳深松绿） */
+  --brand: #0f6259;
+  --brand-hover: #0a4d46;
+  --brand-soft: #eaf4f2;
+  --brand-border: rgba(15, 98, 89, 0.24);
 
-  /* 标准分类语义色（克制的点缀色，不喧宾夺主） */
-  --cat-gbt: #1d4ed8;
-  --cat-gbt-bg: #eff6ff;
-  --cat-gmt: #0d655d;
-  --cat-gmt-bg: #ebf5f3;
-  --cat-gmz: #4338ca;
-  --cat-gmz-bg: #eef2ff;
-  --cat-gmy: #0369a1;
-  --cat-gmy-bg: #f0f9ff;
-  --cat-deprecated: #92400e;
-  --cat-deprecated-bg: #fef3c7;
+  /* 协调统一的分类档案语义色（降低刺眼纯蓝饱和度，与主色同属沉稳低饱和色域） */
+  --cat-gbt: #1e4e79;
+  --cat-gbt-bg: #eef4fa;
+  --cat-gmt: #0f6259;
+  --cat-gmt-bg: #eaf4f2;
+  --cat-gmz: #3f4685;
+  --cat-gmz-bg: #eff0f9;
+  --cat-gmy: #165b73;
+  --cat-gmy-bg: #edf6f9;
+  --cat-deprecated: #9a5812;
+  --cat-deprecated-bg: #fdf3e6;
   --cat-neutral: #334155;
   --cat-neutral-bg: #f1f5f9;
 
   /* 状态语义色 */
-  --warn: #b45309;
+  --warn: #a8550d;
   --warn-soft: #fef3c7;
-  --danger: #dc2626;
+  --danger: #c81e1e;
   --danger-soft: #fef2f2;
 
-  /* 几何圆角与阴影 */
+  /* 圆角与阴影 */
   --radius-xs: 5px;
-  --radius-sm: 7px;
+  --radius-sm: 8px;
   --radius: 10px;
   --radius-lg: 12px;
 
   --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
   --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
-  --shadow-sheet: 0 4px 18px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 10px 24px -6px rgba(15, 23, 42, 0.09), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+  --shadow-sheet: 0 6px 22px rgba(15, 23, 42, 0.1), 0 1px 4px rgba(15, 23, 42, 0.06);
 
-  /* 兼容旧变量别名 */
+  /* 兼容别名 */
   --bg: var(--bg-canvas);
   --text: var(--ink);
   --text-muted: var(--ink-muted);
@@ -118,7 +118,6 @@ body {
   min-height: 100vh;
 }
 
-/* 强制所有表单控件（含 textarea！）与代码元素使用统一字体栈 */
 button,
 input,
 select,
@@ -159,12 +158,12 @@ input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 a:focus-visible {
-  outline: 2px solid rgba(13, 101, 93, 0.35);
+  outline: 2px solid rgba(15, 98, 89, 0.36);
   outline-offset: 2px;
 }
 
 ::selection {
-  background: rgba(13, 101, 93, 0.16);
+  background: rgba(15, 98, 89, 0.16);
   color: var(--ink);
 }
 
@@ -178,10 +177,10 @@ a:focus-visible {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd2dc;
+  background: #c6cfd9;
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #9aa5b4;
+  background: #97a3b4;
 }
