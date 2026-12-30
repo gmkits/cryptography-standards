@@ -1,23 +1,33 @@
 #!/usr/bin/env python3
 """
-抓取 gmbz.org.cn 标准检索元数据，并保存原始快照与标准化快照。
+抓取 gmbz.org.cn 标准检索元数据，自动维护会话 Cookie 并过滤测试脏数据。
 
 用法:
-    python fetch_remote_metadata.py
+    python scripts/fetch_remote_metadata.py
+    python scripts/fetch_remote_metadata.py --page-size 100
 """
 import argparse
+import http.cookiejar
 import json
 import os
+import ssl
 import time
 import urllib.parse
 import urllib.request
 
 from config import REMOTE_METADATA_DIR, REMOTE_METADATA_NORMALIZED_PATH, REMOTE_METADATA_RAW_PATH
-from metadata_utils import normalize_remote_record
+from metadata_utils import is_valid_remote_record, normalize_remote_record
 
-ENDPOINT = "http://www.gmbz.org.cn/main/normsearch.json"
-REFERER = "http://www.gmbz.org.cn/main/bzlb.html"
-DEFAULT_PAGE_SIZE = 200
+BASE_ORIGIN = "http://www.gmbz.org.cn"
+REFERER = f"{BASE_ORIGIN}/main/bzlb.html"
+LANG_URL = f"{BASE_ORIGIN}/component/dataTables/language.lang"
+ENDPOINT = f"{BASE_ORIGIN}/main/normsearch.json"
+DEFAULT_PAGE_SIZE = 100
+USER_AGENT = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+)
+
 _COLUMNS = [
     ("NORM_ISO_ID", "NORM_ISO_ID"),
     ("NORM_NAME_C", "NORM_NAME_C"),
@@ -33,6 +43,33 @@ _COLUMNS = [
 ]
 
 
+def create_gmbz_opener() -> urllib.request.OpenerDirector:
+    """初始化带 Cookie 会话的 Opener，先预热标准列表页防止 code=900 菜单获取失败。"""
+    ssl_ctx = ssl._create_unverified_context()
+    cookie_jar = http.cookiejar.CookieJar()
+    opener = urllib.request.build_opener(
+        urllib.request.HTTPSHandler(context=ssl_ctx),
+        urllib.request.HTTPCookieProcessor(cookie_jar),
+    )
+    opener.open(
+        urllib.request.Request(REFERER, headers={"User-Agent": USER_AGENT}),
+        timeout=20,
+    ).read()
+    opener.open(
+        urllib.request.Request(
+            LANG_URL,
+            headers={
+                "User-Agent": USER_AGENT,
+                "Referer": REFERER,
+                "X-Requested-With": "XMLHttpRequest",
+                "Accept": "application/json, text/javascript, */*; q=0.01",
+            },
+        ),
+        timeout=20,
+    ).read()
+    return opener
+
+
 def build_form(draw: int, start: int, length: int) -> bytes:
     form = {
         "draw": str(draw),
@@ -45,6 +82,7 @@ def build_form(draw: int, start: int, length: int) -> bytes:
         "norm_name_c": "",
         "norm_name_e": "",
         "norm_co_name": "",
+        "norm_ca_name": "",
         "norm_zt": "",
         "norm_pub_date_begin": "",
         "norm_pub_date_end": "",
@@ -63,7 +101,7 @@ def build_form(draw: int, start: int, length: int) -> bytes:
     return urllib.parse.urlencode(form).encode("utf-8")
 
 
-def fetch_page(draw: int, start: int, length: int) -> dict:
+def fetch_page(opener: urllib.request.OpenerDirector, draw: int, start: int, length: int) -> dict:
     request = urllib.request.Request(
         ENDPOINT,
         data=build_form(draw, start, length),
@@ -71,17 +109,18 @@ def fetch_page(draw: int, start: int, length: int) -> dict:
             "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
             "X-Requested-With": "XMLHttpRequest",
             "Referer": REFERER,
-            "Origin": "http://www.gmbz.org.cn",
-            "User-Agent": "Mozilla/5.0",
+            "Origin": BASE_ORIGIN,
+            "User-Agent": USER_AGENT,
             "Accept": "application/json, text/javascript, */*; q=0.01",
         },
     )
-    with urllib.request.urlopen(request, timeout=30) as response:
+    with opener.open(request, timeout=30) as response:
         payload = json.loads(response.read().decode("utf-8"))
     return payload
 
 
 def fetch_all(page_size: int) -> tuple[list[dict], int, int]:
+    opener = create_gmbz_opener()
     start = 0
     draw = 1
     rows = []
@@ -89,15 +128,15 @@ def fetch_all(page_size: int) -> tuple[list[dict], int, int]:
     records_filtered = 0
 
     while True:
-        payload = fetch_page(draw=draw, start=start, length=page_size)
-        chunk = payload.get("data") or []
+        payload = fetch_page(opener=opener, draw=draw, start=start, length=page_size)
+        chunk = payload.get("data")
         if not isinstance(chunk, list):
             raise RuntimeError(f"远端返回异常: {payload}")
 
         rows.extend(chunk)
         records_total = int(payload.get("recordsTotal") or records_total or 0)
         records_filtered = int(payload.get("recordsFiltered") or records_filtered or len(rows))
-        print(f"[FETCH] start={start} length={page_size} -> {len(chunk)} 条")
+        print(f"[FETCH] draw={draw} start={start} length={page_size} -> {len(chunk)} 条")
 
         if len(chunk) < page_size or len(rows) >= records_filtered:
             break
@@ -107,14 +146,16 @@ def fetch_all(page_size: int) -> tuple[list[dict], int, int]:
     return rows, records_total, records_filtered
 
 
-def main():
-    parser = argparse.ArgumentParser(description="抓取 gmbz.org.cn 标准元数据")
-    parser.add_argument("--page-size", type=int, default=DEFAULT_PAGE_SIZE, help="分页抓取大小")
-    args = parser.parse_args()
-
+def run_fetch(page_size: int = DEFAULT_PAGE_SIZE) -> list[dict]:
     fetched_at = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
-    rows, records_total, records_filtered = fetch_all(page_size=args.page_size)
-    normalized_records = [normalize_remote_record(row, fetched_at) for row in rows]
+    rows, records_total, records_filtered = fetch_all(page_size=page_size)
+
+    valid_rows = [row for row in rows if is_valid_remote_record(row)]
+    skipped_count = len(rows) - len(valid_rows)
+    if skipped_count:
+        print(f"[FILTER] 已过滤 {skipped_count} 条异常/测试脏数据")
+
+    normalized_records = [normalize_remote_record(row, fetched_at) for row in valid_rows]
 
     os.makedirs(REMOTE_METADATA_DIR, exist_ok=True)
 
@@ -122,7 +163,7 @@ def main():
         "fetchedAt": fetched_at,
         "endpoint": ENDPOINT,
         "referer": REFERER,
-        "pageSize": args.page_size,
+        "pageSize": page_size,
         "recordsTotal": records_total,
         "recordsFiltered": records_filtered,
         "records": rows,
@@ -133,8 +174,9 @@ def main():
     normalized_payload = {
         "fetchedAt": fetched_at,
         "source": "gmbz.org.cn",
-        "recordsTotal": records_total,
-        "recordsFiltered": records_filtered,
+        "recordsTotal": len(normalized_records),
+        "recordsFiltered": len(normalized_records),
+        "rawRecordsTotal": records_total,
         "records": normalized_records,
     }
     with open(REMOTE_METADATA_NORMALIZED_PATH, "w", encoding="utf-8") as f:
@@ -142,7 +184,15 @@ def main():
 
     print(f"[OK] 原始快照: {REMOTE_METADATA_RAW_PATH}")
     print(f"[OK] 标准化快照: {REMOTE_METADATA_NORMALIZED_PATH}")
-    print(f"[OK] 共保存 {len(normalized_records)} 条记录")
+    print(f"[OK] 共保存 {len(normalized_records)} 条有效标准记录")
+    return normalized_records
+
+
+def main():
+    parser = argparse.ArgumentParser(description="抓取 gmbz.org.cn 标准元数据")
+    parser.add_argument("--page-size", type=int, default=DEFAULT_PAGE_SIZE, help="分页抓取大小")
+    args = parser.parse_args()
+    run_fetch(page_size=args.page_size)
 
 
 if __name__ == "__main__":

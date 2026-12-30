@@ -5,11 +5,11 @@
         <div class="hero-copy">
           <div class="eyebrow-row">
             <span class="eyebrow">COMMERCIAL CRYPTOGRAPHY STANDARDS</span>
-            <span class="eyebrow-pill">GB/T · GM/T · ISO</span>
+            <span class="eyebrow-pill">GB/T · GM/T · GM/Z · GM/Y</span>
           </div>
           <h1>密码标准文档库</h1>
           <p class="subtitle">
-            收录中国商用密码国家标准、现行与历史行业标准及国际标准，支持按标准号与关键词检索、分页高清在线阅读。
+            收录中国商用密码国家标准、现行与历史行业标准、指导性文件及研究报告，支持全文检索、S3 原版流式阅读与站内持久化批注导出。
           </p>
           <div class="quick-tags" aria-label="常用算法与标准速查">
             <span class="quick-tags-label">速查：</span>
@@ -41,7 +41,7 @@
           />
           <div class="hero-stats">
             <span><strong>{{ manifest.length }}</strong> 份标准全文</span>
-            <span><strong>{{ totalPages }}</strong> 页高清图版</span>
+            <span><strong>{{ totalPages }}</strong> 页原版 PDF（支持批注）</span>
             <span v-if="latestUpdatedAt">更新于 {{ latestUpdatedAt }}</span>
           </div>
         </div>

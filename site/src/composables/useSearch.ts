@@ -13,6 +13,8 @@ function normalizeQueryPrefixes(raw: string): string {
     .replace(/\bGMT(?=[\s_\d])/gi, 'GM/T ')
     .replace(/\bGBZ(?=[\s_\d])/gi, 'GB/Z ')
     .replace(/\bGMZ(?=[\s_\d])/gi, 'GM/Z ')
+    .replace(/\bGBY(?=[\s_\d])/gi, 'GB/Y ')
+    .replace(/\bGMY(?=[\s_\d])/gi, 'GM/Y ')
 }
 
 function tokenizeStandardText(text: string): string[] {
@@ -89,6 +91,8 @@ export function useSearch() {
     switch (category) {
       case 'gbt':
       case 'gmt':
+      case 'gmz':
+      case 'gmy':
         return 0
       case 'gmt-deprecated':
         return 1
@@ -101,7 +105,11 @@ export function useSearch() {
     const code = doc.standardCode.toLowerCase()
     const title = doc.title.toLowerCase()
     const header = `${code} ${title}`
-    const isActiveCn = doc.category === 'gbt' || doc.category === 'gmt'
+    const isActiveCn =
+      doc.category === 'gbt' ||
+      doc.category === 'gmt' ||
+      doc.category === 'gmz' ||
+      doc.category === 'gmy'
 
     if (code && (code === qLower || code.startsWith(qLower) || code.includes(qLower))) {
       return isActiveCn ? 0 : 1

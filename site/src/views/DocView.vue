@@ -13,6 +13,7 @@
       <h1 class="doc-title">{{ doc.title }}</h1>
       <div class="doc-info">
         <span>共 {{ doc.pageCount }} 页</span>
+        <span v-if="fileSizeLabel">大小 {{ fileSizeLabel }}</span>
         <span>更新于 {{ doc.updatedAt }}</span>
       </div>
       <div v-if="hasExtendedMeta" class="doc-details">
@@ -47,7 +48,8 @@
       <div class="doc-reader">
         <PageViewer
           :key="doc.id"
-          :pages-base-url="doc.pagesBaseUrl"
+          :doc="doc"
+          :pdf-url="pdfUrl"
           :page-count="doc.pageCount"
         />
       </div>
@@ -69,6 +71,7 @@
 import { computed, watchEffect } from 'vue'
 import { useManifest } from '../composables/useManifest'
 import PageViewer from '../components/PageViewer.vue'
+import { formatFileSize, resolvePdfUrl } from '../utils/s3'
 
 const DEFAULT_TITLE = '密码标准文档库 — GB/T 国标与 GM/T 商密行标在线检索 | bz.gmkit.cn'
 const props = defineProps<{ id: string }>()
@@ -77,6 +80,8 @@ const { manifest, loading, error } = useManifest()
 const doc = computed(() =>
   manifest.value.find((d) => d.id === props.id)
 )
+const pdfUrl = computed(() => (doc.value ? resolvePdfUrl(doc.value) : ''))
+const fileSizeLabel = computed(() => formatFileSize(doc.value?.fileSize))
 
 watchEffect(() => {
   if (doc.value) {

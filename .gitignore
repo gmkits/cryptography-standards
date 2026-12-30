@@ -19,7 +19,9 @@ _book
 dist/
 site/node_modules/
 
-# Python 构建缓存
+# Python 构建缓存与本地密钥（严禁提交）
 scripts/remote-metadata/gmbz-normsearch-raw.json
 scripts/__pycache__/
 *.pyc
+.env.s3
+.env.local

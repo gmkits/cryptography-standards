@@ -148,8 +148,24 @@ jobs:
       - name: 安装 Python 依赖
         run: pip install -r scripts/requirements.txt
 
-      - name: 构建页面图片与资源索引
+      - name: 构建轻量封面与资源索引
+        env:
+          S3_PUBLIC_BASE_URL: ${{ vars.S3_PUBLIC_BASE_URL }}
         run: python scripts/build_assets.py
+
+      - name: 增量同步 PDF 原件与封面至免费 S3 (Cloudflare R2)
+        env:
+          S3_ENDPOINT_URL: ${{ secrets.S3_ENDPOINT_URL }}
+          S3_BUCKET: ${{ vars.S3_BUCKET }}
+          S3_REGION: ${{ vars.S3_REGION || 'auto' }}
+          S3_ACCESS_KEY_ID: ${{ secrets.S3_ACCESS_KEY_ID }}
+          S3_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_ACCESS_KEY }}
+        run: |
+          if [ -z "$S3_ENDPOINT_URL" ] || [ -z "$S3_BUCKET" ] || [ -z "$S3_ACCESS_KEY_ID" ] || [ -z "$S3_SECRET_ACCESS_KEY" ]; then
+            echo "::warning::未配置完整的 S3 凭据，跳过远端 S3 同步"
+            exit 0
+          fi
+          python scripts/sync_s3.py
 
       - name: 配置 Node.js
         uses: actions/setup-node@v4
@@ -162,6 +178,8 @@ jobs:
         run: cd site && npm ci
 
       - name: 构建 Vite 站点
+        env:
+          VITE_S3_PUBLIC_BASE_URL: ${{ vars.S3_PUBLIC_BASE_URL }}
         run: cd site && npm run build
 
       - name: 发布 dist 到 Nginx 目录

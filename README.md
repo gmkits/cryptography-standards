@@ -6,18 +6,36 @@
 
 **项目目的：** 为密码学开发者和研究人员提供便捷的标准文档参考资源，促进密码学技术的学习、研究和实现。
 
-## 包含的标准
+## 在线阅读与批注文档站
 
-### 1. 国密标准（SM系列）
+- **在线站点**：[https://bz.gmkit.cn](https://bz.gmkit.cn)
+- 支持按标准编号、算法名、起草单位检索，支持 **PDF.js 原生流式阅读**、**文本选择复制**、**站内本地持久化批注**（高亮 / 矩形框选 / 自由画笔 / 文字便签，自动保存于浏览器 IndexedDB）以及 **一键导出带批注的 PDF 文件**。
 
-- **SM2**: 公钥密码算法 - 基于椭圆曲线密码（ECC）的非对称加密算法
-- **SM3**: 哈希算法 - 密码杂凑算法，用于数据完整性校验
-- **SM4**: 对称加密算法 - 分组密码算法，用于数据加密
-- **SM9**: 标识密码算法 - 基于身份的密码算法
+## 目录结构
+
+本仓库按标准性质与状态划分为 **7 个分类目录**（共收录 **311 份** PDF 标准文档）：
+
+- **GBT 密码国家标准** — 中国密码国家标准文档（`GB/T` 系列，93 份）
+- **GMT 密码行业标准（现行）** — 现行有效的推荐性密码行业标准（`GM/T` 系列，160 份，已同步至 2025 版）
+- **GMZ 密码行业指导性标准** — 密码行业指导性标准化技术文件（`GM/Z` 系列，1 份）
+- **GMY 密码行业研究报告** — 密码行业标准化研究类报告与使用指南（`GM/Y` 系列，16 份，含 2025 版《密码标准使用指南》）
+- **GMT 密码行业标准（废止）** — 已废止或已被新版替代的历史行业标准（19 份，供历史对照参考）
+- **公开文档** — 其他公开密码学标准与算法草案（7 份）
+- **英文标准** — 国密算法（SM2 / SM3 / SM4 / SM9 / ZUC）英文版标准文档（15 份）
+
+## 包含的核心算法标准
+
+### 1. 国密标准（SM 与祖冲之系列）
+
+- **SM2**: 公钥密码算法 - 基于椭圆曲线密码（ECC）的非对称加密与签名算法（`GM/T 0003`、`GB/T 32918`）
+- **SM3**: 密码杂凑算法 - 用于消息摘要与数据完整性校验（`GM/T 0004`、`GB/T 32905`）
+- **SM4**: 分组密码算法 - 对称分组加密算法（`GM/T 0002`、`GB/T 32907`）
+- **SM9**: 标识密码算法 - 基于身份的公钥密码算法（已更新至 `GM/T 0044.1~4-2025`、`GB/T 38635`）
+- **ZUC**: 祖冲之序列密码算法（`GM/T 0001.1~3-2012`、`GM/T 0001.4-2024`、`GB/T 33133`）
 
 ### 2. 中国密码国家标准和行业标准
 
-详见下表，包含GB/T国家标准和GM/T行业标准的完整对照。
+详见下表，包含 `GB/T` 国家标准与 `GM/T`、`GM/Z`、`GM/Y` 行业标准的对照。
 
 ---
 
@@ -26,7 +44,7 @@
 <table class="xl65">
  <tbody>
   <tr > 
-    <th colspan="4" >中国密码国家标准、行业标准一览表 ——更新时间：2026年07月03日</th>
+    <th colspan="4" >中国密码国家标准、行业标准一览表 ——更新时间：2026年12月30日</th>
   </tr> 
         <tr>
             <th colspan="2" class="xl65">密码国家标准</th>
@@ -55,6 +73,12 @@
    <td class="xl66">信息安全技术 祖冲之序列密码算法 第3部分：完整性算法</td> 
    <td class="xl66">GM/T 0001.3-2012</td> 
    <td class="xl66">祖冲之序列密码算法 第3部分：基于祖冲之算法的完整性算法</td> 
+  </tr> 
+  <tr > 
+   <td class="xl66">　</td> 
+   <td class="xl66">　</td> 
+   <td class="xl66">GM/T 0001.4-2024</td> 
+   <td class="xl66">祖冲之序列密码算法 第4部分：鉴别式加密机制</td> 
   </tr> 
   <tr > 
    <td class="xl66">GB/T 32907-2016</td> 
@@ -101,7 +125,7 @@
   <tr > 
    <td class="xl66">GB/T 32915-2016</td> 
    <td class="xl66">信息安全技术 二元序列随机性检测方法</td> 
-   <td class="xl66">GM/T 0005-2012</td> 
+   <td class="xl66">GM/T 0005-2021</td> 
    <td class="xl66">随机性检测规范</td> 
   </tr> 
   <tr > 
@@ -233,8 +257,8 @@
   <tr > 
    <td class="xl66">GB/T 37092-2018</td> 
    <td class="xl66">信息安全技术 密码模块安全要求</td> 
-   <td class="xl66">GM/T 0028-2014</td> 
-   <td class="xl66">密码模块安全技术要求</td> 
+   <td class="xl66">GM/T 0028-2024</td> 
+   <td class="xl66">密码模块安全要求</td> 
   </tr> 
   <tr > 
    <td class="xl66">GB/T 38629-2020</td> 
@@ -251,7 +275,7 @@
   <tr > 
    <td class="xl66">GB/T 38540-2020</td> 
    <td class="xl66">信息安全技术 安全电子签章密码技术规范</td> 
-   <td class="xl66">GM/T 0031-2014</td> 
+   <td class="xl66">GM/T 0031-2025</td> 
    <td class="xl66">安全电子签章密码技术规范</td> 
   </tr> 
   <tr > 
@@ -275,32 +299,32 @@
   <tr > 
    <td class="xl66">GB/T 37033.1-2018</td> 
    <td class="xl66">信息安全技术 射频识别系统密码应用技术要求 第1部分：密码安全保护框架及安全级别</td> 
-   <td class="xl66">GM/T 0035.1-2014</td> 
+   <td class="xl66">GM/T 0035.1-2025</td> 
    <td class="xl66">射频识别系统密码应用技术要求 第1部分：密码安全保护框架及安全级别</td> 
   </tr> 
   <tr > 
    <td class="xl66">GB/T 37033.2-2018</td> 
    <td class="xl66">信息安全技术 射频识别系统密码应用技术要求 第2部分：电子标签与读写器及其通信密码应用技术要求</td> 
-   <td class="xl66">GM/T 0035.2-2014</td> 
+   <td class="xl66">GM/T 0035.2-2025</td> 
    <td class="xl66">射频识别系统密码应用技术要求 第2部分：电子标签芯片密码应用技术要求</td> 
   </tr> 
   <tr > 
    <td class="xl66">GB/T 37033.3-2018</td> 
    <td class="xl66">信息安全技术 射频识别系统密码应用技术要求 第3部分：密钥管理技术要求</td> 
-   <td class="xl66">GM/T 0035.3-2014</td> 
-   <td class="xl66">射频识别系统密码应用技术要求 第３部分：读写器密码应用技术要求</td> 
+   <td class="xl66">GM/T 0035.3-2025</td> 
+   <td class="xl66">射频识别系统密码应用技术要求 第3部分：读写器密码应用技术要求</td> 
   </tr> 
   <tr > 
    <td class="xl66">　</td> 
    <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0035.4-2014</td> 
-   <td class="xl66">射频识别系统密码应用技术要求 第４部分：电子标签与读写器通信密码应用技术要求</td> 
+   <td class="xl66">GM/T 0035.4-2025</td> 
+   <td class="xl66">射频识别系统密码应用技术要求 第4部分：电子标签与读写器通信密码应用技术要求</td> 
   </tr> 
   <tr > 
    <td class="xl66">　</td> 
    <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0035.5-2014</td> 
-   <td class="xl66">射频识别系统密码应用技术要求 第５部分：密钥管理技术要求</td> 
+   <td class="xl66">GM/T 0035.5-2025</td> 
+   <td class="xl66">射频识别系统密码应用技术要求 第5部分：密钥管理技术要求</td> 
   </tr> 
   <tr > 
    <td class="xl66">　</td> 
@@ -323,19 +347,19 @@
   <tr > 
    <td class="xl66">GB/T 38625-2020</td> 
    <td class="xl66">信息安全技术 密码模块安全检测要求</td> 
-   <td class="xl66">GM/T 0039-2015</td> 
+   <td class="xl66">GM/T 0039-2024</td> 
    <td class="xl66">密码模块安全检测要求</td> 
   </tr> 
   <tr > 
    <td class="xl66">　</td> 
    <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0040-2015</td> 
-   <td class="xl66">射频识别标签模块密码检测准则</td> 
+   <td class="xl66">GM/T 0040-2024</td> 
+   <td class="xl66">射频识别标签模块密码检测规范</td> 
   </tr> 
   <tr > 
    <td class="xl66">　</td> 
    <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0041-2015</td> 
+   <td class="xl66">GM/T 0041-2024</td> 
    <td class="xl66">智能IC卡密码检测规范</td> 
   </tr> 
   <tr > 
@@ -347,38 +371,38 @@
   <tr > 
    <td class="xl66">　</td> 
    <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0043-2015</td> 
+   <td class="xl66">GM/T 0043-2024</td> 
    <td class="xl66">数字证书互操作检测规范</td> 
   </tr> 
   <tr > 
    <td class="xl66">GB/T 38635.1-2020</td> 
    <td class="xl66">信息安全技术 SM9标识密码算法第1部分：总则</td> 
-   <td class="xl66">GM/T 0044.1-2016</td> 
+   <td class="xl66">GM/T 0044.1-2025</td> 
    <td class="xl66">SM9 标识密码算法 第1部分：总则</td> 
   </tr> 
   <tr > 
    <td class="xl66">GB/T 38635.2-2020</td> 
    <td class="xl66">信息安全技术 SM9标识密码算法第2部分：算法</td> 
-   <td class="xl66">GM/T 0044.2-2016</td> 
+   <td class="xl66">GM/T 0044.2-2025</td> 
    <td class="xl66">SM9 标识密码算法 第2部分：数字签名算法</td> 
   </tr> 
   <tr > 
    <td class="xl66">　</td> 
    <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0044.3-2016</td> 
+   <td class="xl66">GM/T 0044.3-2025</td> 
    <td class="xl66">SM9 标识密码算法 第3部分：密钥交换协议</td> 
   </tr> 
   <tr > 
    <td class="xl66">　</td> 
    <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0044.4-2016</td> 
+   <td class="xl66">GM/T 0044.4-2025</td> 
    <td class="xl66">SM9 标识密码算法 第4部分：密钥封装机制和公钥加密算法</td> 
   </tr> 
   <tr > 
    <td class="xl66">　</td> 
    <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0044.5-2016</td> 
-   <td class="xl66">SM9 标识密码算法 第5部分：参数定义</td> 
+   <td class="xl66">GM/T 0044.5-2016 / 2025</td> 
+   <td class="xl66">SM9 标识密码算法 第5部分：参数定义（2025版官网待上传文本）</td> 
   </tr> 
   <tr > 
    <td class="xl66">　</td> 
@@ -389,13 +413,13 @@
   <tr > 
    <td class="xl66">　</td> 
    <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0046-2016</td> 
+   <td class="xl66">GM/T 0046-2024</td> 
    <td class="xl66">金融数据密码机检测规范</td> 
   </tr> 
   <tr > 
    <td class="xl66">　</td> 
    <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0047-2016</td> 
+   <td class="xl66">GM/T 0047-2024</td> 
    <td class="xl66">安全电子签章密码检测规范</td> 
   </tr> 
   <tr > 
@@ -885,37 +909,123 @@
    <td class="xl66">JSON Web 密码应用语法规范 第4部分：密钥</td> 
   </tr> 
   <tr > 
-   <td rowspan="8" class="xl66">　</td> 
-   <td rowspan="8" class="xl66">　</td> 
+   <td class="xl66">　</td> 
+   <td class="xl66">　</td> 
    <td class="xl73">GM/T 0126-2023</td> 
    <td class="xl66">HTML密码应用置标语法</td> 
   </tr> 
   <tr > 
+   <td class="xl66">　</td> 
+   <td class="xl66">　</td> 
    <td class="xl73">GM/T 0127-2023</td> 
    <td class="xl66">移动终端密码模块应用接口规范</td> 
   </tr> 
   <tr > 
+   <td class="xl66">　</td> 
+   <td class="xl66">　</td> 
    <td class="xl73">GM/T 0128-2023</td> 
    <td class="xl66">数据报传输层密码协议规范</td> 
   </tr> 
   <tr > 
+   <td class="xl66">　</td> 
+   <td class="xl66">　</td> 
    <td class="xl73">GM/T 0129-2023</td> 
    <td class="xl66">SSH密码协议规范</td> 
   </tr> 
   <tr > 
+   <td class="xl66">　</td> 
+   <td class="xl66">　</td> 
    <td class="xl73">GM/T 0130-2023</td> 
    <td class="xl66">基于SM2算法的无证书及隐式证书公钥机制</td> 
   </tr> 
   <tr > 
+   <td class="xl66">　</td> 
+   <td class="xl66">　</td> 
    <td class="xl73">GM/T 0131-2023</td> 
    <td class="xl66">电子签章应用接口规范</td> 
   </tr> 
   <tr > 
+   <td class="xl66">　</td> 
+   <td class="xl66">　</td> 
    <td class="xl73">GM/T 0132-2023</td> 
    <td class="xl66">信息系统密码应用实施指南</td> 
   </tr> 
   <tr > 
-   <td class="xl66">GM/Y 5001-2023</td> 
+   <td class="xl66">　</td> 
+   <td class="xl66">　</td> 
+   <td class="xl66">GM/T 0133-2024</td> 
+   <td class="xl66">关键信息基础设施密码应用要求</td> 
+  </tr> 
+  <tr > 
+   <td class="xl66">　</td> 
+   <td class="xl66">　</td> 
+   <td class="xl66">GM/T 0134-2024</td> 
+   <td class="xl66">密码模块安全设计指南</td> 
+  </tr> 
+  <tr > 
+   <td class="xl66">　</td> 
+   <td class="xl66">　</td> 
+   <td class="xl66">GM/T 0135-2024</td> 
+   <td class="xl66">多方安全计算 技术框架</td> 
+  </tr> 
+  <tr > 
+   <td class="xl66">　</td> 
+   <td class="xl66">　</td> 
+   <td class="xl66">GM/T 0136-2024</td> 
+   <td class="xl66">密码应用HTTP接口规范</td> 
+  </tr> 
+  <tr > 
+   <td class="xl66">　</td> 
+   <td class="xl66">　</td> 
+   <td class="xl66">GM/T 0137-2024</td> 
+   <td class="xl66">密码卡技术要求</td> 
+  </tr> 
+  <tr > 
+   <td class="xl66">　</td> 
+   <td class="xl66">　</td> 
+   <td class="xl66">GM/T 0138-2024</td> 
+   <td class="xl66">C-V2X车联网证书策略与认证业务声明框架</td> 
+  </tr> 
+  <tr > 
+   <td class="xl66">　</td> 
+   <td class="xl66">　</td> 
+   <td class="xl66">GM/T 0139-2024</td> 
+   <td class="xl66">信息系统密码应用安全管理体系</td> 
+  </tr> 
+  <tr > 
+   <td class="xl66">　</td> 
+   <td class="xl66">　</td> 
+   <td class="xl66">GM/T 0140-2024</td> 
+   <td class="xl66">支付系统个人可信确认密码应用技术规范</td> 
+  </tr> 
+  <tr > 
+   <td class="xl66">　</td> 
+   <td class="xl66">　</td> 
+   <td class="xl66">GM/T 0141-2024</td> 
+   <td class="xl66">V2X证书认证系统检测规范</td> 
+  </tr> 
+  <tr > 
+   <td class="xl66">　</td> 
+   <td class="xl66">　</td> 
+   <td class="xl66">GM/T 0142-2024</td> 
+   <td class="xl66">云服务器密码机检测规范</td> 
+  </tr> 
+  <tr > 
+   <td class="xl66">　</td> 
+   <td class="xl66">　</td> 
+   <td class="xl66">GM/T 0143-2024</td> 
+   <td class="xl66">对称密钥管理系统检测规范</td> 
+  </tr> 
+  <tr > 
+   <td class="xl66">　</td> 
+   <td class="xl66">　</td> 
+   <td class="xl66">GM/Z 4001-2013</td> 
+   <td class="xl66">密码术语</td> 
+  </tr> 
+  <tr > 
+   <td class="xl66">　</td> 
+   <td class="xl66">　</td> 
+   <td class="xl66">GM/Y 5001-2025</td> 
    <td class="xl66">密码标准使用指南</td> 
   </tr> 
   <tr > 
@@ -927,8 +1037,86 @@
   <tr > 
    <td class="xl66">　</td> 
    <td class="xl66">　</td> 
-   <td class="xl66">GM/Z 4001-2013</td> 
-   <td class="xl66">密码术语</td> 
+   <td class="xl66">GM/Y 5003-2024</td> 
+   <td class="xl66">多方安全计算密码技术研究</td> 
+  </tr> 
+  <tr > 
+   <td class="xl66">　</td> 
+   <td class="xl66">　</td> 
+   <td class="xl66">GM/Y 5004-2024</td> 
+   <td class="xl66">数据安全密码技术应用研究</td> 
+  </tr> 
+  <tr > 
+   <td class="xl66">　</td> 
+   <td class="xl66">　</td> 
+   <td class="xl66">GM/Y 5005-2024</td> 
+   <td class="xl66">密码功能服务安全要求及评估标准研究</td> 
+  </tr> 
+  <tr > 
+   <td class="xl66">　</td> 
+   <td class="xl66">　</td> 
+   <td class="xl66">GM/Y 5006-2024</td> 
+   <td class="xl66">信息系统密钥生命周期选取研究</td> 
+  </tr> 
+  <tr > 
+   <td class="xl66">　</td> 
+   <td class="xl66">　</td> 
+   <td class="xl66">GM/Y 5007-2024</td> 
+   <td class="xl66">基于SM4密码算法的保留格式加密技术研究</td> 
+  </tr> 
+  <tr > 
+   <td class="xl66">　</td> 
+   <td class="xl66">　</td> 
+   <td class="xl66">GM/Y 5008-2024</td> 
+   <td class="xl66">基于可信执行环境的密码模块技术研究</td> 
+  </tr> 
+  <tr > 
+   <td class="xl66">　</td> 
+   <td class="xl66">　</td> 
+   <td class="xl66">GM/Y 5009-2024</td> 
+   <td class="xl66">区块链隐私保护机制中的范围证明算法和环签名算法研究</td> 
+  </tr> 
+  <tr > 
+   <td class="xl66">　</td> 
+   <td class="xl66">　</td> 
+   <td class="xl66">GM/Y 5010-2024</td> 
+   <td class="xl66">秘密分享技术研究</td> 
+  </tr> 
+  <tr > 
+   <td class="xl66">　</td> 
+   <td class="xl66">　</td> 
+   <td class="xl66">GM/Y 5011-2024</td> 
+   <td class="xl66">车联网密码应用标准体系研究</td> 
+  </tr> 
+  <tr > 
+   <td class="xl66">　</td> 
+   <td class="xl66">　</td> 
+   <td class="xl66">GM/Y 5012-2024</td> 
+   <td class="xl66">北斗短报文密码技术应用研究</td> 
+  </tr> 
+  <tr > 
+   <td class="xl66">　</td> 
+   <td class="xl66">　</td> 
+   <td class="xl66">GM/Y 5013-2024</td> 
+   <td class="xl66">电子合同服务平台密码应用技术研究</td> 
+  </tr> 
+  <tr > 
+   <td class="xl66">　</td> 
+   <td class="xl66">　</td> 
+   <td class="xl66">GM/Y 5014-2024</td> 
+   <td class="xl66">涉及身份管理的个人信息保护技术研究</td> 
+  </tr> 
+  <tr > 
+   <td class="xl66">　</td> 
+   <td class="xl66">　</td> 
+   <td class="xl66">GM/Y 5015-2024</td> 
+   <td class="xl66">政务云密码应用安全性测评研究</td> 
+  </tr> 
+  <tr > 
+   <td class="xl66">　</td> 
+   <td class="xl66">　</td> 
+   <td class="xl66">GM/Y 5016-2024</td> 
+   <td class="xl66">车载SoC密码模块保护轮廓与测评要求研究</td> 
   </tr> 
   <tr > 
    <td class="xl66">GB/T 18238.1-2000</td> 
@@ -1313,15 +1501,29 @@
 
 ---
 
-## 使用说明
+## 自动化同步与文档站部署
 
-本仓库包含以下目录：
+### 1. 一键同步密标委最新标准
 
-- **GBT 密码国家标准** - 中国国家密码标准文档（GB/T系列）
-- **GMT 密码行业标准（现行）** - 现行有效的密码行业标准（GM/T系列）
-- **GMT 密码行业标准（废止）** - 已废止的密码行业标准（供参考）
-- **公开文档** - 其他公开的密码相关文档
-- **英文标准** - 密码学相关的英文标准文档
+```bash
+# 拉取 gmbz.org.cn 最新标准元数据，自动下载缺失 PDF、按类型归类并将被替代旧版移入废止目录
+python3 scripts/sync_gmbz_pdfs.py
+```
+
+### 2. 构建轻量索引与同步免费 S3（Cloudflare R2）
+
+为避免国内对象存储流量账单及近 1GB 全页切图导致无法在文档内做批注的问题，`bz.gmkit.cn` 采用 **轻量封面构建 + 免费 S3（推荐 Cloudflare R2，10GB 免费存储且公网出站流量永久 \$0）直连 + PDF.js 在线持久化批注** 架构：
+
+```bash
+# 1. 生成首页轻量封面缩略图与检索索引（dist/ 仅约 12 MB）
+S3_PUBLIC_BASE_URL="https://r2-bz.gmkit.cn" python3 scripts/build_assets.py
+
+# 2. 增量同步 PDF 原件与封面至 Cloudflare R2 / S3（首次可加 --configure-cors 自动写入跨域规则）
+python3 scripts/sync_s3.py --configure-cors
+
+# 3. 构建前端站点
+cd site && npm ci && npm run build
+```
 
 ## 重要声明
 

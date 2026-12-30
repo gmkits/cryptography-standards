@@ -1,0 +1,5 @@
+# Keep PDF and image assets strictly binary to prevent line-ending corruption
+*.pdf binary
+*.webp binary
+*.png binary
+*.jpg binary

@@ -2,7 +2,7 @@
   <router-link :to="{ name: 'doc', params: { id: doc.id } }" class="doc-card">
     <div class="cover-wrap">
       <img
-        :src="doc.coverUrl"
+        :src="resolveCoverUrl(doc)"
         :alt="doc.title"
         loading="lazy"
         @error="onCoverError"
@@ -31,6 +31,7 @@
 
 <script setup lang="ts">
 import type { DocEntry } from '../types'
+import { resolveCoverUrl } from '../utils/s3'
 
 defineProps<{ doc: DocEntry }>()
 
