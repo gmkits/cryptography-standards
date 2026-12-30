@@ -712,6 +712,7 @@ const renderedPages = shallowRef(new Set<number>())
 const activeRenderTasks = new Map<number, RenderTask>()
 const activeTextLayers = new Map<number, pdfjsLib.TextLayer>()
 const renderedAtWidth = new Map<number, number>()
+const pageRenderGen = new Map<number, number>()
 
 let pdfDoc: PDFDocumentProxy | null = null
 let loadingTask: pdfjsLib.PDFDocumentLoadingTask | null = null
@@ -856,16 +857,22 @@ async function renderSinglePage(pageNumber: number) {
     return
   }
 
+  const gen = (pageRenderGen.get(pageNumber) ?? 0) + 1
+  pageRenderGen.set(pageNumber, gen)
+
   const prevTask = activeRenderTasks.get(pageNumber)
   if (prevTask) {
-    prevTask.cancel()
     activeRenderTasks.delete(pageNumber)
+    prevTask.cancel()
+    await prevTask.promise.catch(() => {})
   }
   const prevText = activeTextLayers.get(pageNumber)
   if (prevText) {
-    prevText.cancel()
     activeTextLayers.delete(pageNumber)
+    prevText.cancel()
   }
+
+  if (!pdfDoc || pageRenderGen.get(pageNumber) !== gen) return
 
   const canvas = canvasRefs.get(pageNumber)
   const textContainer = textLayerRefs.get(pageNumber)
@@ -873,6 +880,8 @@ async function renderSinglePage(pageNumber: number) {
 
   try {
     const page = await pdfDoc.getPage(pageNumber)
+    if (!pdfDoc || pageRenderGen.get(pageNumber) !== gen) return
+
     const unscaledVp = page.getViewport({ scale: 1 })
     const ratio = unscaledVp.width / unscaledVp.height
     if (pageAspectRatios.value[pageNumber] !== ratio) {
@@ -895,12 +904,16 @@ async function renderSinglePage(pageNumber: number) {
     })
     activeRenderTasks.set(pageNumber, renderTask)
     await renderTask.promise
-    activeRenderTasks.delete(pageNumber)
+    if (activeRenderTasks.get(pageNumber) === renderTask) {
+      activeRenderTasks.delete(pageNumber)
+    }
+    if (pageRenderGen.get(pageNumber) !== gen) return
 
     if (textContainer) {
       textContainer.innerHTML = ''
       textContainer.style.setProperty('--scale-factor', String(cssViewport.scale))
       const textContent = await page.getTextContent()
+      if (pageRenderGen.get(pageNumber) !== gen) return
       const textLayer = new pdfjsLib.TextLayer({
         textContentSource: textContent,
         container: textContainer,
@@ -908,7 +921,9 @@ async function renderSinglePage(pageNumber: number) {
       })
       activeTextLayers.set(pageNumber, textLayer)
       await textLayer.render()
-      activeTextLayers.delete(pageNumber)
+      if (activeTextLayers.get(pageNumber) === textLayer) {
+        activeTextLayers.delete(pageNumber)
+      }
     }
 
     renderedAtWidth.set(pageNumber, targetWidth)
@@ -918,6 +933,7 @@ async function renderSinglePage(pageNumber: number) {
     evictFarOffscreenCanvases(currentPage.value)
   } catch (err: any) {
     if (err?.name === 'RenderingCancelledException') return
+    if (pageRenderGen.get(pageNumber) !== gen) return
     console.warn(`渲染第 ${pageNumber} 页异常:`, err)
   }
 }
@@ -1036,6 +1052,7 @@ async function cleanupPdfInstance() {
   for (const [, tl] of activeTextLayers) tl.cancel()
   activeTextLayers.clear()
   renderedAtWidth.clear()
+  pageRenderGen.clear()
   renderedPages.value = new Set()
   visiblePageSet.clear()
   outlineResolvedAll = false
@@ -1095,6 +1112,7 @@ async function loadPdfDocument() {
 
     await nextTick()
     setupContainerResizeObserver()
+    await nextTick()
     setupIntersectionObserver()
     scheduleVisiblePageRenders(1)
 
