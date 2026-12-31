@@ -1,5 +1,23 @@
 <template>
   <div class="pdf-workbench">
+    <!-- 扫描件实时卷积锐化与去底灰 SVG 滤镜（仅作用于 PDF Canvas，不影响批注色彩） -->
+    <svg class="pdf-filter-defs" width="0" height="0" aria-hidden="true">
+      <defs>
+        <filter id="pdf-scan-crisp" color-interpolation-filters="sRGB">
+          <feConvolveMatrix
+            order="3"
+            kernelMatrix="0 -0.42 0 -0.42 2.68 -0.42 0 -0.42 0"
+            preserveAlpha="true"
+          />
+          <feComponentTransfer>
+            <feFuncR type="linear" slope="1.15" intercept="-0.08" />
+            <feFuncG type="linear" slope="1.15" intercept="-0.08" />
+            <feFuncB type="linear" slope="1.15" intercept="-0.08" />
+          </feComponentTransfer>
+        </filter>
+      </defs>
+    </svg>
+
     <!-- 极简一体式吸顶工作台工具栏 -->
     <div class="workbench-bar">
       <div class="bar-section tools-section" role="toolbar" aria-label="阅读与批注工具">
@@ -122,6 +140,20 @@
       </div>
 
       <div class="bar-section actions-section">
+        <button
+          type="button"
+          :class="['ghost-btn', 'enhance-btn', { active: scanEnhance }]"
+          title="扫描件锐化与去底灰增强，改善低分辨率扫描版清晰度 (E)"
+          :aria-pressed="scanEnhance"
+          @click="toggleScanEnhance"
+        >
+          <svg viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7.5 1.8l1.3 3.4 3.4 1.3-3.4 1.3-1.3 3.4-1.3-3.4-3.4-1.3 3.4-1.3 1.3-3.4z" />
+            <path d="M12.2 10.2l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6.6-1.5z" />
+          </svg>
+          <span class="enhance-label">清晰增强</span>
+        </button>
+
         <!-- 桌面端键盘快捷键提示浮层 -->
         <div class="shortcut-pop-wrap">
           <button
@@ -142,6 +174,7 @@
               <span>首末页</span><span><kbd>Home</kbd> / <kbd>End</kbd></span>
               <span>缩放</span><span><kbd>-</kbd> <kbd>+</kbd> / <kbd>0</kbd> 重置</span>
               <span>适应宽度</span><span><kbd>W</kbd></span>
+              <span>清晰增强</span><span><kbd>E</kbd> 扫描件锐化</span>
               <span>切换工具</span><span><kbd>1</kbd> ~ <kbd>5</kbd></span>
               <span>收起侧栏</span><span><kbd>B</kbd></span>
             </div>
@@ -252,7 +285,7 @@
 
           <canvas
             :ref="(el) => setCanvasRef(el as HTMLCanvasElement | null, page)"
-            class="pdf-canvas"
+            :class="['pdf-canvas', { 'is-enhanced': scanEnhance }]"
           />
 
           <div
@@ -606,6 +639,18 @@ const zoomMode = ref<'standard' | 'fit'>('standard')
 const containerInnerWidth = ref<number>(IDEAL_DESKTOP_PAGE_WIDTH)
 const showSidebar = ref(true)
 const showShortcuts = ref(false)
+const scanEnhance = ref(
+  typeof window !== 'undefined' && window.localStorage.getItem('bz_gmkit_scan_enhance') === '1'
+)
+
+function toggleScanEnhance() {
+  scanEnhance.value = !scanEnhance.value
+  try {
+    window.localStorage.setItem('bz_gmkit_scan_enhance', scanEnhance.value ? '1' : '0')
+  } catch {
+    // ignore
+  }
+}
 const sidebarTab = ref<'outline' | 'notes' | 'nav'>('notes')
 const selectedAnnotationId = ref<string | null>(null)
 const hasSelectionInReader = ref(false)
@@ -1562,6 +1607,11 @@ function onReaderKeydown(e: KeyboardEvent) {
       e.preventDefault()
       toggleFitWidth()
       break
+    case 'e':
+    case 'E':
+      e.preventDefault()
+      toggleScanEnhance()
+      break
     case 'b':
     case 'B':
     case '[':
@@ -2150,10 +2200,22 @@ onBeforeUnmount(() => {
   pointer-events: none;
 }
 
+.pdf-filter-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
 .pdf-canvas {
   display: block;
   width: 100%;
   height: 100%;
+}
+
+.pdf-canvas.is-enhanced {
+  filter: url(#pdf-scan-crisp);
 }
 
 .pdf-text-layer {
@@ -2558,7 +2620,8 @@ onBeforeUnmount(() => {
   .shortcut-pop-wrap,
   .hide-xs,
   .fit-btn,
-  .btn-label {
+  .btn-label,
+  .enhance-label {
     display: none;
   }
 

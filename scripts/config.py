@@ -36,8 +36,8 @@ CATEGORY_MAP = {
 }
 
 # 封面渲染参数（仅渲染首页轻量缩略封面，正文由前端 PDF.js 从 S3 直连加载并支持批注）
-IMAGE_COVER_WIDTH = 480      # 封面宽度 px
-IMAGE_COVER_QUALITY = 72
+IMAGE_COVER_WIDTH = 720      # 封面宽度 px（适配 2x/3x Retina 高分屏）
+IMAGE_COVER_QUALITY = 82
 IMAGE_SHARPEN_RADIUS = 0.8
 IMAGE_SHARPEN_PERCENT = 115
 IMAGE_SHARPEN_THRESHOLD = 2
