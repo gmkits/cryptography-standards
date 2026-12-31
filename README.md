@@ -1,1550 +1,547 @@
-# cryptography-standards
+<div align="center">
 
-## 项目简介
+<a href="https://bz.gmkit.cn">
+  <img src="./.github/assets/hero-zh.svg" alt="中国商用密码与信息安全标准文献库" width="100%" />
+</a>
 
-该仓库收录了多种密码学标准，主要包括中国的商用密码（SM系列）以及其他常见的密码学标准，如中国密码国家标准、行业标准等。
+<br/>
 
-**项目目的：** 为密码学开发者和研究人员提供便捷的标准文档参考资源，促进密码学技术的学习、研究和实现。
+**简体中文** · [**English**](./README.en.md) · [**日本語**](./README.ja.md)
 
-## 在线阅读与批注文档站
+[![在线工作台](https://img.shields.io/badge/在线阅读与批注工作台-bz.gmkit.cn-0f6b61?style=for-the-badge&logo=readthedocs&logoColor=white)](https://bz.gmkit.cn)
+[![核心专题](https://img.shields.io/badge/核心国密专题-6%20大工程导读-1d5bbf?style=for-the-badge)](https://bz.gmkit.cn/?tab=topics)
+[![2025新版](https://img.shields.io/badge/2025%20最新标准-11%20份已同步-a8580e?style=for-the-badge)](https://bz.gmkit.cn/?tab=latest)
+[![GMKit双栈库](https://img.shields.io/badge/GMKit%20国密算法库-Java%20%26%20TypeScript-4346a3?style=for-the-badge)](https://github.com/gmkits/gmkit)
 
-- **在线站点**：[https://bz.gmkit.cn](https://bz.gmkit.cn)
-- 支持按标准编号、算法名、起草单位检索，支持 **PDF.js 原生流式阅读**、**文本选择复制**、**站内本地持久化批注**（高亮 / 矩形框选 / 自由画笔 / 文字便签，自动保存于浏览器 IndexedDB）以及 **一键导出带批注的 PDF 文件**。
+</div>
 
-## 目录结构
+> [!TIP]
+> **推荐直接访问在线阅读工作台 [https://bz.gmkit.cn](https://bz.gmkit.cn)** —— 支持按标准号、算法与起草单位秒搜，采用 **HTTP 206 按页分片懒加载**（数百页 PDF 无需整本下载即可秒开），内置 **日光 / 青瓷护眼 / 暗夜** 三套主题与**纯本地浏览器批注 + 带批注 PDF 合成导出**。
 
-本仓库按标准性质与状态划分为 **7 个分类目录**（共收录 **311 份** PDF 标准文档）：
+## 在线导览与批注工作台预览
 
-- **GBT 密码国家标准** — 中国密码国家标准文档（`GB/T` 系列，93 份）
-- **GMT 密码行业标准（现行）** — 现行有效的推荐性密码行业标准（`GM/T` 系列，160 份，已同步至 2025 版）
-- **GMZ 密码行业指导性标准** — 密码行业指导性标准化技术文件（`GM/Z` 系列，1 份）
-- **GMY 密码行业研究报告** — 密码行业标准化研究类报告与使用指南（`GM/Y` 系列，16 份，含 2025 版《密码标准使用指南》）
-- **GMT 密码行业标准（废止）** — 已废止或已被新版替代的历史行业标准（19 份，供历史对照参考）
-- **公开文档** — 其他公开密码学标准与算法草案（7 份）
-- **英文标准** — 国密算法（SM2 / SM3 / SM4 / SM9 / ZUC）英文版标准文档（15 份）
+<div align="center">
+  <a href="https://bz.gmkit.cn">
+    <img src="./.github/assets/workbench-preview.webp" alt="密码标准工作台 bz.gmkit.cn 界面预览" width="98%" />
+  </a>
+</div>
 
-## 包含的核心算法标准
+| 工作台核心能力 | 工程体验说明 | 快捷直达 |
+| :--- | :--- | :---: |
+| ![导览](https://img.shields.io/badge/导览-体系与专题导读-0d7a5f?style=flat-square) | 厘清 `GB/T`、`GM/T`、`GM/Z`、`GM/Y` 标准层级，按 **SM2 / SM3·SM4 / SM9·ZUC / 密评合规 / 设备接口 / 协议签章** 六大专题聚合 | [进入主页导览 ↗](https://bz.gmkit.cn/) |
+| ![秒开](https://img.shields.io/badge/性能-HTTP%20206%20分片流式-1d5bbf?style=flat-square) | 基于 `PDF.js` Range 按需拉取当前可见页分片（`512 KB` 块 + 边缘 CDN 缓存），支持正文划选复制与目录跳转 | [检索全部 311 份 ↗](https://bz.gmkit.cn/?tab=library) |
+| ![批注](https://img.shields.io/badge/批注-本地隐私存储导出-a8580e?style=flat-square) | 支持**荧光高亮、矩形框注、自由画笔、文字便签**，100% 存于本机 `IndexedDB`（零上传），一键合成导出批注 PDF | [2025 最新标准 ↗](https://bz.gmkit.cn/?tab=latest) |
+| ![主题](https://img.shields.io/badge/交互-三套主题与快捷键-4346a3?style=flat-square) | 内置 **日光 / 青瓷护眼 / 暗夜** 配色，支持 `⌘K` 全局检索与 `K/J` 翻页、`W` 适宽、`1~5` 切换批注工具 | [核心国密专题 ↗](https://bz.gmkit.cn/?tab=topics) |
 
-### 1. 国密标准（SM 与祖冲之系列）
+## 商用密码标准体系与选型路径
 
-- **SM2**: 公钥密码算法 - 基于椭圆曲线密码（ECC）的非对称加密与签名算法（`GM/T 0003`、`GB/T 32918`）
-- **SM3**: 密码杂凑算法 - 用于消息摘要与数据完整性校验（`GM/T 0004`、`GB/T 32905`）
-- **SM4**: 分组密码算法 - 对称分组加密算法（`GM/T 0002`、`GB/T 32907`）
-- **SM9**: 标识密码算法 - 基于身份的公钥密码算法（已更新至 `GM/T 0044.1~4-2025`、`GB/T 38635`）
-- **ZUC**: 祖冲之序列密码算法（`GM/T 0001.1~3-2012`、`GM/T 0001.4-2024`、`GB/T 33133`）
+```mermaid
+flowchart LR
+  classDef gmt fill:#eaf7f2,stroke:#0d7a5f,color:#0a523f,stroke-width:1.5px;
+  classDef gbt fill:#edf4ff,stroke:#1d5bbf,color:#153e85,stroke-width:1.5px;
+  classDef gmy fill:#fff4e5,stroke:#a8580e,color:#7c3f08,stroke-width:1.5px;
+  classDef track fill:#f4effc,stroke:#6b3fa0,color:#4a2873,stroke-width:1.5px;
 
-### 2. 中国密码国家标准和行业标准
-
-详见下表，包含 `GB/T` 国家标准与 `GM/T`、`GM/Z`、`GM/Y` 行业标准的对照。
-
----
-
-## 标准一览表
-
-<table class="xl65">
- <tbody>
-  <tr > 
-    <th colspan="4" >中国密码国家标准、行业标准一览表 ——更新时间：2026年12月30日</th>
-  </tr> 
-        <tr>
-            <th colspan="2" class="xl65">密码国家标准</th>
-            <th colspan="2" class="xl65">密码行业标准</th>
-        </tr>
-  <tr > 
-   <th class="xl65">标准编号</th> 
-   <th class="xl65">标准名称</th> 
-   <th class="xl65">标准编号</th> 
-   <th class="xl65">标准名称</th> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 33133.1-2016</td> 
-   <td class="xl66">信息安全技术 祖冲之序列密码算法 第1部分：算法描述</td> 
-   <td class="xl66">GM/T 0001.1-2012</td> 
-   <td class="xl66">祖冲之序列密码算法 第1部分：算法描述</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 33133.2-2021</td> 
-   <td class="xl66">信息安全技术 祖冲之序列密码算法 第2部分：保密性算法</td> 
-   <td class="xl66">GM/T 0001.2-2012</td> 
-   <td class="xl66">祖冲之序列密码算法 第2部分：基于祖冲之算法的机密性算法</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 33133.3-2021</td> 
-   <td class="xl66">信息安全技术 祖冲之序列密码算法 第3部分：完整性算法</td> 
-   <td class="xl66">GM/T 0001.3-2012</td> 
-   <td class="xl66">祖冲之序列密码算法 第3部分：基于祖冲之算法的完整性算法</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0001.4-2024</td> 
-   <td class="xl66">祖冲之序列密码算法 第4部分：鉴别式加密机制</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 32907-2016</td> 
-   <td class="xl66">信息安全技术 SM4分组密码算法</td> 
-   <td class="xl66">GM/T 0002-2012</td> 
-   <td class="xl66">SM4分组密码算法</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 32918.1-2016</td> 
-   <td class="xl66">信息安全技术 SM2圆曲线公钥密码算法 第1部分：总则</td> 
-   <td class="xl66">GM/T 0003.1-2012</td> 
-   <td class="xl66">SM2圆曲线公钥密码算法 第 1部分：总则</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 32918.2-2016</td> 
-   <td class="xl66">信息安全技术 SM2 圆曲线公钥密码算法 第2部分：数字签名算法</td> 
-   <td class="xl66">GM/T 0003.2-2012</td> 
-   <td class="xl66">SM2 圆曲线公钥密码算法 第2部分：数字签名算法</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 32918.3-2016</td> 
-   <td class="xl66">信息安全技术 SM2 圆曲线公钥密码算法 第3 部分：密钥交换协议</td> 
-   <td class="xl66">GM/T 0003.3-2012</td> 
-   <td class="xl66">SM2 圆曲线公钥密码算法 第3部分：密钥交换协议</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 32918.4-2016</td> 
-   <td class="xl66">信息安全技术 SM2 圆曲线公钥密码算法 第4部分：公钥加密算法</td> 
-   <td class="xl66">GM/T 0003.4-2012</td> 
-   <td class="xl66">SM2 圆曲线公钥密码算法 第4部分：公钥加密算法</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 32918.5-2017</td> 
-   <td class="xl66">信息安全技术 SM2 圆曲线公钥密码算法 第5部分：参数定义</td> 
-   <td class="xl66">GM/T 0003.5-2012</td> 
-   <td class="xl66">SM2 圆曲线公钥密码算法 第5部分：参数定义</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 32905-2016</td> 
-   <td class="xl66">信息安全技术 SM3 密码杂凑算法</td> 
-   <td class="xl66">GM/T 0004-2012</td> 
-   <td class="xl66">SM3 密码杂凑算法</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 32915-2016</td> 
-   <td class="xl66">信息安全技术 二元序列随机性检测方法</td> 
-   <td class="xl66">GM/T 0005-2021</td> 
-   <td class="xl66">随机性检测规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 33560-2017</td> 
-   <td class="xl66">信息安全技术 密码应用标识规范</td> 
-   <td class="xl66">GM/T 0006-2023</td> 
-   <td class="xl66">密码应用标识规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0008-2012</td> 
-   <td class="xl66">安全芯片密码检测准则</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 35276-2017</td> 
-   <td class="xl66">信息安全技术 SM2密码算法使用规范</td> 
-   <td class="xl66">GM/T 0009-2023</td> 
-   <td class="xl66">SM2密码算法使用规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 35275-2017</td> 
-   <td class="xl66">信息安全技术 SM2密码算法加密签名消息语法规范</td> 
-   <td class="xl66">GM/T 0010-2023</td> 
-   <td class="xl66">SM2 密码算法加密签名消息语法规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 29829-2022</td> 
-   <td class="xl66">信息安全技术 可信计算密码支撑平台功能与接口规范</td> 
-   <td class="xl66">GM/T 0011-2023</td> 
-   <td class="xl66">可信计算 可信密码支撑平台功能与接口规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0012-2020</td> 
-   <td class="xl66">可信计算 可信密码模块接口规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0013-2021</td> 
-   <td class="xl66">可信计算 可信密码模块接口符合性测试规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0014-2023</td> 
-   <td class="xl66">数字证书认证系统密码协议规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 20518-2018</td> 
-   <td class="xl66">信息安全技术 公钥基础设施 数字证书格式</td> 
-   <td class="xl66">GM/T 0015-2023</td> 
-   <td class="xl66">基于SM2密码算法的数字证书格式规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 35291-2017</td> 
-   <td class="xl66">信息安全技术 智能密码钥匙应用接口规范</td> 
-   <td class="xl66">GM/T 0016-2023</td> 
-   <td class="xl66">智能密码钥匙密码应用接口规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0017-2023</td> 
-   <td class="xl66">智能密码钥匙密码应用接口数据格式规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 36322-2018</td> 
-   <td class="xl66">信息安全技术 密码设备应用接口规范</td> 
-   <td class="xl66">GM/T 0018-2023</td> 
-   <td class="xl66">密码设备应用接口规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0019-2023</td> 
-   <td class="xl66">通用密码服务接口规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0020-2023</td> 
-   <td class="xl66">证书应用综合服务接口规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 38556-2020</td> 
-   <td class="xl66">信息安全技术 动态口令密码应用技术规范</td> 
-   <td class="xl66">GM/T 0021-2023</td> 
-   <td class="xl66">动态口令密码应用技术规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 36968-2018</td> 
-   <td class="xl66">信息安全技术 IPSec VPN 技术规范</td> 
-   <td class="xl66">GM/T 0022-2023</td> 
-   <td class="xl66">IPSecVPN 技术规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0023-2023</td> 
-   <td class="xl66">IPSec VPN 网关产品规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0024-2023</td> 
-   <td class="xl66">SSL VPN 技术规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0025-2023</td> 
-   <td class="xl66">SSL VPN 网关产品规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0026-2023</td> 
-   <td class="xl66">安全认证网关产品规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0027-2014</td> 
-   <td class="xl66">智能密码钥匙技术规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 37092-2018</td> 
-   <td class="xl66">信息安全技术 密码模块安全要求</td> 
-   <td class="xl66">GM/T 0028-2024</td> 
-   <td class="xl66">密码模块安全要求</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 38629-2020</td> 
-   <td class="xl66">信息安全技术 签名验签服务器技术规范</td> 
-   <td class="xl66">GM/T 0029-2014</td> 
-   <td class="xl66">签名验签服务器技术规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0030-2014</td> 
-   <td class="xl66">服务器密码机技术规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 38540-2020</td> 
-   <td class="xl66">信息安全技术 安全电子签章密码技术规范</td> 
-   <td class="xl66">GM/T 0031-2025</td> 
-   <td class="xl66">安全电子签章密码技术规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0032-2014</td> 
-   <td class="xl66">基于角色的授权与访问控制技术规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0033-2023</td> 
-   <td class="xl66">时间戳接口规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 25056-2018</td> 
-   <td class="xl66">信息安全技术 证书认证系统密码及其相关安全技术规范</td> 
-   <td class="xl66">GM/T 0034-2014</td> 
-   <td class="xl66">基于 SM2 密码算法的证书认证系统密码及其相关安全技术规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 37033.1-2018</td> 
-   <td class="xl66">信息安全技术 射频识别系统密码应用技术要求 第1部分：密码安全保护框架及安全级别</td> 
-   <td class="xl66">GM/T 0035.1-2025</td> 
-   <td class="xl66">射频识别系统密码应用技术要求 第1部分：密码安全保护框架及安全级别</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 37033.2-2018</td> 
-   <td class="xl66">信息安全技术 射频识别系统密码应用技术要求 第2部分：电子标签与读写器及其通信密码应用技术要求</td> 
-   <td class="xl66">GM/T 0035.2-2025</td> 
-   <td class="xl66">射频识别系统密码应用技术要求 第2部分：电子标签芯片密码应用技术要求</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 37033.3-2018</td> 
-   <td class="xl66">信息安全技术 射频识别系统密码应用技术要求 第3部分：密钥管理技术要求</td> 
-   <td class="xl66">GM/T 0035.3-2025</td> 
-   <td class="xl66">射频识别系统密码应用技术要求 第3部分：读写器密码应用技术要求</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0035.4-2025</td> 
-   <td class="xl66">射频识别系统密码应用技术要求 第4部分：电子标签与读写器通信密码应用技术要求</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0035.5-2025</td> 
-   <td class="xl66">射频识别系统密码应用技术要求 第5部分：密钥管理技术要求</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0036-2014</td> 
-   <td class="xl66">采用非接触卡的门禁系统密码应用技术指南</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0037-2014</td> 
-   <td class="xl66">证书认证系统检测规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0038-2014</td> 
-   <td class="xl66">证书认证密钥管理系统检测规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 38625-2020</td> 
-   <td class="xl66">信息安全技术 密码模块安全检测要求</td> 
-   <td class="xl66">GM/T 0039-2024</td> 
-   <td class="xl66">密码模块安全检测要求</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0040-2024</td> 
-   <td class="xl66">射频识别标签模块密码检测规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0041-2024</td> 
-   <td class="xl66">智能IC卡密码检测规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0042-2015</td> 
-   <td class="xl66">三元对等密码安全协议测试规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0043-2024</td> 
-   <td class="xl66">数字证书互操作检测规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 38635.1-2020</td> 
-   <td class="xl66">信息安全技术 SM9标识密码算法第1部分：总则</td> 
-   <td class="xl66">GM/T 0044.1-2025</td> 
-   <td class="xl66">SM9 标识密码算法 第1部分：总则</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 38635.2-2020</td> 
-   <td class="xl66">信息安全技术 SM9标识密码算法第2部分：算法</td> 
-   <td class="xl66">GM/T 0044.2-2025</td> 
-   <td class="xl66">SM9 标识密码算法 第2部分：数字签名算法</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0044.3-2025</td> 
-   <td class="xl66">SM9 标识密码算法 第3部分：密钥交换协议</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0044.4-2025</td> 
-   <td class="xl66">SM9 标识密码算法 第4部分：密钥封装机制和公钥加密算法</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0044.5-2016 / 2025</td> 
-   <td class="xl66">SM9 标识密码算法 第5部分：参数定义（2025版官网待上传文本）</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0045-2016</td> 
-   <td class="xl66">金融数据密码机技术规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0046-2024</td> 
-   <td class="xl66">金融数据密码机检测规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0047-2024</td> 
-   <td class="xl66">安全电子签章密码检测规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0048-2016</td> 
-   <td class="xl66">智能密码钥匙密码检测规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0049-2016</td> 
-   <td class="xl66">密码键盘密码检测规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0050-2016</td> 
-   <td class="xl66">密码设备管理 设备管理技术规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0051-2016</td> 
-   <td class="xl66">密码设备管理 对称密钥管理技术规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0052-2016</td> 
-   <td class="xl66">密码设备管理 VPN设备监察管理规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0053-2016</td> 
-   <td class="xl66">密码设备管理 远程监控与合规性检验接口数据规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 39786-2021</td> 
-   <td class="xl66">信息安全技术 信息系统密码应用基本要求</td> 
-   <td class="xl66">GM/T 0054-2018</td> 
-   <td class="xl66">信息系统密码应用基本要求</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0055-2018</td> 
-   <td class="xl66">电子文件密码应用技术规范（报批稿）</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0056-2018</td> 
-   <td class="xl66">多应用载体密码应用接口规范（报批稿）</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0057-2018</td> 
-   <td class="xl66">基于IBC技术的身份鉴别规范（报批稿）</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0058-2018</td> 
-   <td class="xl66">可信计算TCM服务模块接口规范（报批稿）</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0059-2018</td> 
-   <td class="xl66">服务器密码机检测规范（报批稿）</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0060-2018</td> 
-   <td class="xl66">签名验签服务器检测规范（报批稿）</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0061-2018</td> 
-   <td class="xl66">动态口令密码应用检测规范（报批稿）</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0062-2018</td> 
-   <td class="xl66">密码产品随机数检测要求（报批稿）</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0063-2018</td> 
-   <td class="xl66">智能密码钥匙密码应用接口检测规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0064-2018</td> 
-   <td class="xl66">限域通信（RCC）密码检测要求</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0065-2019</td> 
-   <td class="xl66">商用密码产品生产和保障能力建设规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0066-2019</td> 
-   <td class="xl66">商用密码产品生产和保障能力建设实施指南</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0067-2019</td> 
-   <td class="xl66">基于数字证书的身份鉴别接口规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0068-2019</td> 
-   <td class="xl66">开放的第三方资源授权协议框架</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0069-2019</td> 
-   <td class="xl66">开放的身份鉴别框架</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0070-2019</td> 
-   <td class="xl66">电子保单密码应用技术要求</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 38541-2020</td> 
-   <td class="xl66">信息安全技术 电子文件密码应用指南</td> 
-   <td class="xl66">GM/T 0071-2019</td> 
-   <td class="xl66">电子文件密码应用指南</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0072-2019</td> 
-   <td class="xl66">远程移动支付密码应用技术要求</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0073-2019</td> 
-   <td class="xl66">手机银行信息系统密码应用技术要求</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0074-2019</td> 
-   <td class="xl66">网上银行密码应用技术要求</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0075-2019</td> 
-   <td class="xl66">银行信贷信息系统密码应用技术要求</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0076-2019</td> 
-   <td class="xl66">银行卡信息系统密码应用技术要求</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0077-2019</td> 
-   <td class="xl66">银行核心信息系统密码应用技术要求</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0078-2020</td> 
-   <td class="xl66">密码随机数生成模块设计指南</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0079-2020</td> 
-   <td class="xl66">可信计算平台直接匿名证明规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 41389-2022</td> 
-   <td class="xl66">信息安全技术 SM9密码算法使用规范</td> 
-   <td class="xl66">GM/T 0080-2020</td> 
-   <td class="xl66">SM9密码算法使用规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0081-2020</td> 
-   <td class="xl66">SM9密码算法加密签名消息语法规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0082-2020</td> 
-   <td class="xl66">可信密码模块保护轮廓</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0083-2020</td> 
-   <td class="xl66">密码模块非入侵式攻击缓解技术指南</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0084-2020</td> 
-   <td class="xl66">密码模块物理攻击缓解技术指南</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0085-2020</td> 
-   <td class="xl66">基于SM9标识密码算法的技术体系框架</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0086-2020</td> 
-   <td class="xl66">基于SM9标识密码算法的密钥管理系统技术规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0087-2020</td> 
-   <td class="xl66">浏览器密码应用接口规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0088-2020</td> 
-   <td class="xl66">云服务器密码机管理接口规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0089-2020</td> 
-   <td class="xl66">简单证书注册协议规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0090-2020</td> 
-   <td class="xl66">标识密码应用标识格式规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0091-2020</td> 
-   <td class="xl66">基于口令的密钥派生规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0092-2020</td> 
-   <td class="xl66">基于SM2算法的证书申请语法规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0093-2020</td> 
-   <td class="xl66">证书与密钥交换格式规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0094-2020</td> 
-   <td class="xl66">公钥密码应用技术体系框架规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0095-2020</td> 
-   <td class="xl66">电子招投标密码应用技术要求</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0096-2020</td> 
-   <td class="xl66">射频识别防伪系统密码应用指南</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0097-2020</td> 
-   <td class="xl66">射频识别电子标签统一名称解析服务安全技术规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0098-2020</td> 
-   <td class="xl66">基于IP网络的加密语音通信密码技术规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0099-2020</td> 
-   <td class="xl66">开放式版式文档密码应用技术规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0100-2020</td> 
-   <td class="xl66">人工确权型数字签名密码应用技术要求</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0101-2020</td> 
-   <td class="xl66">近场通信密码安全协议检测规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0102-2020</td> 
-   <td class="xl66">密码设备应用接口符合性检测规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0103-2021</td> 
-   <td class="xl66">随机数发生器总体框架</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0104-2021</td> 
-   <td class="xl66">云服务器密码机技术规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0105-2021</td> 
-   <td class="xl66">软件随机数发生器设计指南</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0106-2021</td> 
-   <td class="xl66">银行卡终端产品密码应用技术要求</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0107-2021</td> 
-   <td class="xl66">智能IC卡密钥管理系统基本技术要求</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0108-2021</td> 
-   <td class="xl66">诱骗态84量子密钥分配产品技术规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0109-2021</td> 
-   <td class="xl66">基于云计算的电子签名服务技术要求</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0110-2021</td> 
-   <td class="xl66">密钥管理互操作协议规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0111-2021</td> 
-   <td class="xl66">区块链密码应用技术要求</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0112-2021</td> 
-   <td class="xl66">PDF 格式文档的密码应用技术要求</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0113-2021</td> 
-   <td class="xl66">在线快捷身份鉴别协议</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0114-2021</td> 
-   <td class="xl66">诱骗态BB84量子密钥分配产品检测规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 43206-2023</td> 
-   <td class="xl66">信息安全技术 信息系统密码应用测评要求</td> 
-   <td class="xl66">GM/T 0115-2021</td> 
-   <td class="xl66">信息系统密码应用测评要求</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0116-2021</td> 
-   <td class="xl66">信息系统密码应用测评过程指南</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0117-2022</td> 
-   <td class="xl66">网络身份服务密码应用技术要求</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0118-2022</td> 
-   <td class="xl66">浏览器数字证书应用接口规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0119-2022</td> 
-   <td class="xl66">PLC控制系统及PLC控制器密码应用技术规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0120-2022</td> 
-   <td class="xl66">基于云计算的电子签名服务技术实施指南</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0121-2022</td> 
-   <td class="xl66">密码卡检测规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0122-2022</td> 
-   <td class="xl66">区块链密码检测规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0123-2022</td> 
-   <td class="xl66">时间戳服务器密码检测规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0124-2022</td> 
-   <td class="xl66">安全隔离与信息交换产品密码检测规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0125.1-2022</td> 
-   <td class="xl66">JSON Web 密码应用语法规范 第1部分：算法标识</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0125.2-2022</td> 
-   <td class="xl66">JSON Web 密码应用语法规范 第2部分：数字签名</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0125.3-2022</td> 
-   <td class="xl66">JSON Web 密码应用语法规范 第3部分：数据加密</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0125.4-2022</td> 
-   <td class="xl66">JSON Web 密码应用语法规范 第4部分：密钥</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl73">GM/T 0126-2023</td> 
-   <td class="xl66">HTML密码应用置标语法</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl73">GM/T 0127-2023</td> 
-   <td class="xl66">移动终端密码模块应用接口规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl73">GM/T 0128-2023</td> 
-   <td class="xl66">数据报传输层密码协议规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl73">GM/T 0129-2023</td> 
-   <td class="xl66">SSH密码协议规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl73">GM/T 0130-2023</td> 
-   <td class="xl66">基于SM2算法的无证书及隐式证书公钥机制</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl73">GM/T 0131-2023</td> 
-   <td class="xl66">电子签章应用接口规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl73">GM/T 0132-2023</td> 
-   <td class="xl66">信息系统密码应用实施指南</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0133-2024</td> 
-   <td class="xl66">关键信息基础设施密码应用要求</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0134-2024</td> 
-   <td class="xl66">密码模块安全设计指南</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0135-2024</td> 
-   <td class="xl66">多方安全计算 技术框架</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0136-2024</td> 
-   <td class="xl66">密码应用HTTP接口规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0137-2024</td> 
-   <td class="xl66">密码卡技术要求</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0138-2024</td> 
-   <td class="xl66">C-V2X车联网证书策略与认证业务声明框架</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0139-2024</td> 
-   <td class="xl66">信息系统密码应用安全管理体系</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0140-2024</td> 
-   <td class="xl66">支付系统个人可信确认密码应用技术规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0141-2024</td> 
-   <td class="xl66">V2X证书认证系统检测规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0142-2024</td> 
-   <td class="xl66">云服务器密码机检测规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/T 0143-2024</td> 
-   <td class="xl66">对称密钥管理系统检测规范</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/Z 4001-2013</td> 
-   <td class="xl66">密码术语</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/Y 5001-2025</td> 
-   <td class="xl66">密码标准使用指南</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/Y 5002-2018</td> 
-   <td class="xl66">云计算身份鉴别服务密码标准体系</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/Y 5003-2024</td> 
-   <td class="xl66">多方安全计算密码技术研究</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/Y 5004-2024</td> 
-   <td class="xl66">数据安全密码技术应用研究</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/Y 5005-2024</td> 
-   <td class="xl66">密码功能服务安全要求及评估标准研究</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/Y 5006-2024</td> 
-   <td class="xl66">信息系统密钥生命周期选取研究</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/Y 5007-2024</td> 
-   <td class="xl66">基于SM4密码算法的保留格式加密技术研究</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/Y 5008-2024</td> 
-   <td class="xl66">基于可信执行环境的密码模块技术研究</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/Y 5009-2024</td> 
-   <td class="xl66">区块链隐私保护机制中的范围证明算法和环签名算法研究</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/Y 5010-2024</td> 
-   <td class="xl66">秘密分享技术研究</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/Y 5011-2024</td> 
-   <td class="xl66">车联网密码应用标准体系研究</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/Y 5012-2024</td> 
-   <td class="xl66">北斗短报文密码技术应用研究</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/Y 5013-2024</td> 
-   <td class="xl66">电子合同服务平台密码应用技术研究</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/Y 5014-2024</td> 
-   <td class="xl66">涉及身份管理的个人信息保护技术研究</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/Y 5015-2024</td> 
-   <td class="xl66">政务云密码应用安全性测评研究</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">GM/Y 5016-2024</td> 
-   <td class="xl66">车载SoC密码模块保护轮廓与测评要求研究</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 18238.1-2000</td> 
-   <td class="xl66">信息技术 安全技术 散列函数 第1部分：概述</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 18238.2-2002</td> 
-   <td class="xl66">信息技术 安全技术 散列函数 第2部分：采用n位块密码的散列函数</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 18238.3-2002</td> 
-   <td class="xl66">信息技术 安全技术 散列函数 第3部分：专用散列函数</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 16264.8-2005</td> 
-   <td class="xl66">信息技术 开放系统互连 目录 第8部分：公钥和属性证书框架</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 19771-2005</td> 
-   <td class="xl66">信息技术 安全技术 公钥基础设施 PKI组件最小互操作规范</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 19713-2005</td> 
-   <td class="xl66">信息技术 安全技术 公钥基础设施 在线证书状态协议</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 19714-2005</td> 
-   <td class="xl66">信息技术 安全技术 公钥基础设施 证书管理协议</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 17902.1-2023</td> 
-   <td class="xl66">信息技术 安全技术 带附录的数字签名 第1部分：概述</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 17902.2-2005</td> 
-   <td class="xl66">信息技术 安全技术 带附录的数字签名 第2部分：基于身份的机制</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 17902.3-2005</td> 
-   <td class="xl66">信息技术 安全技术 带附录的数字签名 第3部分：基于证书的机制</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 20520-2006</td> 
-   <td class="xl66">信息安全技术 公钥基础设施 时间戳规范</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 21054-2023</td> 
-   <td class="xl66">信息安全技术 公钥基础设施 PKI系统安全测评方法</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 21053-2023</td> 
-   <td class="xl66">信息安全技术 公钥基础设施 PKI系统安全技术要求</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 17903.1-2008</td> 
-   <td class="xl66">信息技术 安全技术 抗抵赖 第1部分: 概述</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 17903.2-2021</td> 
-   <td class="xl66">信息技术 安全技术 抗抵赖 第2部分: 采用对称技术的机制</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 17903.3-2008</td> 
-   <td class="xl66">信息技术 安全技术 抗抵赖 第3部分: 采用非对称技术的机制</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 17964-2021</td> 
-   <td class="xl66">信息安全技术 分组密码算法的工作模式</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 25064-2010</td> 
-   <td class="xl66">信息安全技术 公钥基础设施 电子签名格式规范</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 25065-2010</td> 
-   <td class="xl66">信息安全技术 公钥基础设施 签名生成应用程序的安全要求</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 26855-2011</td> 
-   <td class="xl66">信息安全技术 公钥基础设施 证书策略与认证业务声明框架</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 28456-2012</td> 
-   <td class="xl66">IPsec协议应用测试规范</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 28457-2012</td> 
-   <td class="xl66">SSL协议应用测试规范</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 29241-2012</td> 
-   <td class="xl66">信息安全技术 公钥基础设施 PKI互操作性评估准则</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 29243-2012</td> 
-   <td class="xl66">信息安全技术 数字证书代理认证路径构造和代理验证规范</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 29767-2013</td> 
-   <td class="xl66">信息安全技术 公钥基础设施 桥CA体系证书分级规范</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 30275-2013</td> 
-   <td class="xl66">信息安全技术 鉴别与授权 认证中间件框架与接口规范</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 31503-2015</td> 
-   <td class="xl66">信息安全技术 电子文档加密与签名消息语法</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 31508-2015</td> 
-   <td class="xl66">信息安全技术 公钥基础设施 数字证书策略分类分级规范</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 32213-2015</td> 
-   <td class="xl66">信息安全技术 公钥基础设施 远程口令鉴别与密钥建立规范</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 22186-2016</td> 
-   <td class="xl66">信息安全技术 具有中央处理器的IC卡芯片安全技术要求</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 15843.1-2017</td> 
-   <td class="xl66">信息技术 安全技术 实体鉴别 第1部分：总则</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 15843.2-2017</td> 
-   <td class="xl66">信息技术 安全技术 实体鉴别 第2部分：采用对称加密算法的机制</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 15843.3-2023</td> 
-   <td class="xl66">信息技术 安全技术 实体鉴别 第3部分: 采用数字签名技术的机制</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 15843.4-2008</td> 
-   <td class="xl66">信息技术 安全技术 实体鉴别 第4部分: 采用密码校验函数的机制</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 15843.5-2005</td> 
-   <td class="xl66">信息技术 安全技术 实体鉴别 第5部分：使用零知识技术的机制</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 15843.6-2018</td> 
-   <td class="xl66">信息技术 安全技术 实体鉴别 第6部分：采用人工数据传递的机制</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 34953.1-2017</td> 
-   <td class="xl66">信息技术 安全技术 匿名实体鉴别 第1部分：总则</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 34953.2-2018</td> 
-   <td class="xl66">信息技术 安全技术 匿名实体鉴别 第2部分：基于群组公钥签名的机制</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 34953.4-2020</td> 
-   <td class="xl66">信息技术 安全技术 匿名实体鉴别 第4部分：基于弱秘密的机制</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 35285-2017</td> 
-   <td class="xl66">信息安全技术 公钥基础设施 基于数字证书的可靠电子签名生成及验证技术要求</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 15851.3-2018</td> 
-   <td class="xl66">信息技术 安全技术 带消息恢复的数字签名方案 第3部分：基于离散对数的机制</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 36624-2018</td> 
-   <td class="xl66">信息技术 安全技术 可鉴别的加密机制</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 36631-2018</td> 
-   <td class="xl66">信息安全技术 时间戳策略和时间戳业务操作规则</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 36644-2018</td> 
-   <td class="xl66">信息安全技术 数字签名应用安全证明获取方法</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 15852.1-2020</td> 
-   <td class="xl66">信息技术 安全技术 消息鉴别码 第1部分：采用分组密码的机制</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 15852.2-2012</td> 
-   <td class="xl66">信息技术 安全技术 消息鉴别码 第2部分：采用专用杂凑函数的机制</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 15852.3-2019</td> 
-   <td class="xl66">信息技术 安全技术 消息鉴别码 第3部分：采用泛杂凑函数的机制</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 17901.1-2020</td> 
-   <td class="xl66">信息技术 安全技术 密钥管理 第1部分：框架</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 17901.3-2021</td> 
-   <td class="xl66">信息技术 安全技术 密钥管理 第3 部分：采用非对称技术的机制</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 25061-2020</td> 
-   <td class="xl66">信息安全技术 XML数字签名语法与处理规范</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 38636-2020</td> 
-   <td class="xl66">信息安全技术 传输层密码协议（TLCP）</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 38647.1-2020</td> 
-   <td class="xl66">信息技术 安全技术 匿名数字签名 第1部分：总则</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 38647.2-2020</td> 
-   <td class="xl66">信息技术 安全技术 匿名数字签名 第2部分：采用群组公钥的机制</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 17903.2-2021</td> 
-   <td class="xl66">信息技术 安全技术 抗抵赖 第2 部分：采用对称技术的机制</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 17964-2021</td> 
-   <td class="xl66">分组密码算法的工作模式</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 30272-2021</td> 
-   <td class="xl66">信息安全技术 公钥基础设施 标准符合性测评</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 21053-2023</td> 
-   <td class="xl66">信息安全技术 公钥基础设施 PKI系统安全技术要求</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 21054-2023</td> 
-   <td class="xl66">信息安全技术 公钥基础设施 PKI系统安全测评方法</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 32922-2023</td> 
-   <td class="xl66">信息安全技术 IPSec VPN 安全接入基本要求与实施指南</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 42564-2023</td> 
-   <td class="xl66">信息安全技术 边缘计算安全技术要求</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 42570-2023</td> 
-   <td class="xl66">信息安全技术 区块链技术安全框架</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 42571-2023</td> 
-   <td class="xl66">信息安全技术 区块链信息服务安全规范</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
-  <tr > 
-   <td class="xl66">GB/T 43207-2023</td> 
-   <td class="xl66">信息安全技术 信息系统密码应用设计指南</td> 
-   <td class="xl66">　</td> 
-   <td class="xl66">　</td> 
-  </tr> 
- </tbody>
-</table>
-
----
-
-## 自动化同步与文档站部署
-
-### 1. 一键同步密标委最新标准
-
-```bash
-# 拉取 gmbz.org.cn 最新标准元数据，自动下载缺失 PDF、按类型归类并将被替代旧版移入废止目录
-python3 scripts/sync_gmbz_pdfs.py
+  A["GM/T 密码行业标准 (160份)\n国家密码管理局首发新技术规范"]:::gmt -->|工程成熟后升级转化| B["GB/T 密码国家标准 (93份)\n国家市场监管总局 / 国家标准委发布"]:::gbt
+  C["GM/Y 研究报告与指南 (16份)\n含 GM/Y 5001-2025 密码标准使用指南"]:::gmy --> D["选型主线一：密码算法与产品研发\nSM2 / SM3 / SM4 / SM9 / ZUC + SDF·SKF接口"]:::track
+  C --> E["选型主线二：商密应用安全性评估 (密评)\nGB/T 39786 + GM/T 0115 + GM/T 0028"]:::track
+  B --> D
+  B --> E
 ```
 
-### 2. 构建轻量索引与同步零成本私有 S3（缤纷云 S4 + EdgeOne 私有回源加速）
+## 七大馆藏分类目录（共 311 份 · 10,942 页）
 
-为解决源站小带宽直传 PDF 卡顿、国内对象存储公网流量计费以及旧版近 1GB 全页切图无法复制/批注的问题，`bz.gmkit.cn` 采用 **轻量封面构建 + 缤纷云 S4 私有桶（50GB 免费额度）+ 腾讯云 EdgeOne AWS Signature V4 只读私有回源加速（`https://s3-bz.gmkit.cn`，365 天不可变边缘缓存与 `HTTP 206` 分片加载）+ PDF.js 在线持久化批注与带批注 PDF 导出** 架构（同时兼容 Cloudflare R2 / MinIO / AWS S3）：
+| 分类标识 | 仓库目录 | 收录范围与标准性质 | 页数规模 | 在线分类检索 |
+| :--- | :--- | :--- | :---: | :---: |
+| ![GB/T 国家标准 93 份](https://img.shields.io/badge/GB%2FT%20%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86-93%20%E4%BB%BD-1d5bbf?style=flat-square) | [`GBT 密码国家标准/`](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86) | 国家市场监督管理总局与国家标准委发布的商用密码与信息安全国家标准（多由成熟行标升级转化） | `3,135 页` | [在线浏览 ↗](https://bz.gmkit.cn/?tab=library&cat=gbt) |
+| ![GM/T 现行行标 160 份](https://img.shields.io/badge/GM%2FT%20%E7%8E%B0%E8%A1%8C%E8%A1%8C%E6%A0%87-160%20%E4%BB%BD-0d7a5f?style=flat-square) | [`GMT 密码行业标准（现行）/`](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89) | 国家密码管理局发布的现行有效密码行业标准，覆盖核心算法、设备接口、证书、协议与密评 | `5,282 页` | [在线浏览 ↗](https://bz.gmkit.cn/?tab=library&cat=gmt) |
+| ![GM/Y 研究报告 16 份](https://img.shields.io/badge/GM%2FY%20%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A-16%20%E4%BB%BD-0e6f8c?style=flat-square) | [`GMY 密码行业研究报告/`](./GMY%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A) | 密码行业标准化研究报告与《密码标准使用指南》（含 2025 最新版指南与 14 份前沿密码报告） | `1,201 页` | [在线浏览 ↗](https://bz.gmkit.cn/?tab=library&cat=gmy) |
+| ![GM/Z 指导文件 1 份](https://img.shields.io/badge/GM%2FZ%20%E6%8C%87%E5%AF%BC%E6%96%87%E4%BB%B6-1%20%E4%BB%BD-4346a3?style=flat-square) | [`GMZ 密码行业指导性标准/`](./GMZ%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%8C%87%E5%AF%BC%E6%80%A7%E6%A0%87%E5%87%86) | 密码行业标准化指导性技术文件（《GM/Z 4001-2013 密码术语》） | `26 页` | [在线浏览 ↗](https://bz.gmkit.cn/?tab=library&cat=gmz) |
+| ![历史废止归档 19 份](https://img.shields.io/badge/%E5%8E%86%E5%8F%B2%E5%BA%9F%E6%AD%A2%E5%BD%92%E6%A1%A3-19%20%E4%BB%BD-a8580e?style=flat-square) | [`GMT 密码行业标准（废止）/`](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E5%BA%9F%E6%AD%A2%EF%BC%89) | 已被 2023—2025 新版标准修订替代的历史行业标准原件，供存量系统兼容与历史条文对照 | `708 页` | [在线浏览 ↗](https://bz.gmkit.cn/?tab=library&cat=gmt-deprecated) |
+| ![英文译本 EN 15 份](https://img.shields.io/badge/%E8%8B%B1%E6%96%87%E8%AF%91%E6%9C%AC%20EN-15%20%E4%BB%BD-3e4c63?style=flat-square) | [`英文标准/`](./%E8%8B%B1%E6%96%87%E6%A0%87%E5%87%86) | SM2、SM3、SM4、SM9 与 ZUC 祖冲之等核心商用密码算法英文版标准文本 | `319 页` | [在线浏览 ↗](https://bz.gmkit.cn/?tab=library&cat=english) |
+| ![公开草案 DOC 7 份](https://img.shields.io/badge/%E5%85%AC%E5%BC%80%E8%8D%89%E6%A1%88%20DOC-7%20%E4%BB%BD-6b3fa0?style=flat-square) | [`公开文档/`](./%E5%85%AC%E5%BC%80%E6%96%87%E6%A1%A3) | 公开发布的密码算法描述、ZUC-256 算法草案及配套密码工程技术资料 | `271 页` | [在线浏览 ↗](https://bz.gmkit.cn/?tab=library&cat=public) |
+
+## 核心国密算法与密评必读速查
+
+### 1. 五大国密核心算法（SM 系列 & 祖冲之 ZUC）
+
+| 算法标识 | 算法定位 | 国家标准（GB/T） | 密码行业标准（GM/T） | 配套使用 / 消息语法规范 |
+| :--- | :--- | :--- | :--- | :--- |
+| ![SM2](https://img.shields.io/badge/SM2-椭圆曲线公钥-0d7a5f?style=flat-square) | 256 位非对称签名、密钥交换与公钥加密 | [`GB/T 32918.1-2016`](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_32918.1-2016_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_SM2%E6%A4%AD%E5%9C%86%E6%9B%B2%E7%BA%BF%E5%85%AC%E9%92%A5%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E7%AC%AC1%E9%83%A8%E5%88%86_%E6%80%BB%E5%88%99) ~ [`32918.5`](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_32918.5-2017_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_SM2%E6%A4%AD%E5%9C%86%E6%9B%B2%E7%BA%BF%E5%85%AC%E9%92%A5%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E7%AC%AC5%E9%83%A8%E5%88%86_%E5%8F%82%E6%95%B0%E5%AE%9A%E4%B9%89) | [`GM/T 0003.1-2012`](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0003.1-2012_SM2_%E6%A4%AD%E5%9C%86%E6%9B%B2%E7%BA%BF%E5%85%AC%E9%92%A5%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E7%AC%AC1%E9%83%A8%E5%88%86_%E6%80%BB%E5%88%99) ~ [`0003.5`](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0003.5-2012_SM2_%E6%A4%AD%E5%9C%86%E6%9B%B2%E7%BA%BF%E5%85%AC%E9%92%A5%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E7%AC%AC5%E9%83%A8%E5%88%86_%E5%8F%82%E6%95%B0%E5%AE%9A%E4%B9%89) | [`GM/T 0009-2023`](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0009-2023_SM2%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E4%BD%BF%E7%94%A8%E8%A7%84%E8%8C%83) · [`GM/T 0010-2023`](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0010-2023_SM2%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E5%8A%A0%E5%AF%86%E7%AD%BE%E5%90%8D%E6%B6%88%E6%81%AF%E8%AF%AD%E6%B3%95%E8%A7%84%E8%8C%83) · [`GM/T 0015-2023`](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0015-2023_%E6%95%B0%E5%AD%97%E8%AF%81%E4%B9%A6%E6%A0%BC%E5%BC%8F) |
+| ![SM3](https://img.shields.io/badge/SM3-密码杂凑算法-1d5bbf?style=flat-square) | 256 位消息摘要与完整性校验 | [`GB/T 32905-2016`](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_32905-2016_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_SM3%E5%AF%86%E7%A0%81%E6%9D%82%E5%87%91%E7%AE%97%E6%B3%95) | [`GM/T 0004-2012`](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0004-2012_SM3_%E5%AF%86%E7%A0%81%E6%9D%82%E5%87%91%E7%AE%97%E6%B3%95) | HMAC 机制参见 [`GB/T 15852.2-2012`](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_15852.2-2012%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF_%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E6%B6%88%E6%81%AF%E9%89%B4%E5%88%AB%E7%A0%81_%E7%AC%AC2%E9%83%A8%E5%88%86_%E9%87%87%E7%94%A8%E4%B8%93%E7%94%A8%E6%9D%82%E5%87%91%E5%87%BD%E6%95%B0%E7%9A%84%E6%9C%BA%E5%88%B6) |
+| ![SM4](https://img.shields.io/badge/SM4-对称分组密码-4346a3?style=flat-square) | 128 位分组加密（CBC/CTR/GCM 等） | [`GB/T 32907-2016`](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_32907-2016_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_SM4%E5%88%86%E7%BB%84%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95) | [`GM/T 0002-2012`](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0002-2012_SM4%E5%88%86%E7%BB%84%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95) | 工作模式参见 [`GB/T 17964-2021`](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_17964-2021_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%E5%88%86%E7%BB%84%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E7%9A%84%E5%B7%A5%E4%BD%9C%E6%A8%A1%E5%BC%8F) |
+| ![SM9](https://img.shields.io/badge/SM9-标识密码%202025-6b3fa0?style=flat-square) | 免数字证书的基于身份公钥密码算法 | [`GB/T 38635.1-2020`](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_38635.1-2020%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_SM9%E6%A0%87%E8%AF%86%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95_%E7%AC%AC1%E9%83%A8%E5%88%86_%E6%80%BB%E5%88%99) ~ [`38635.2`](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_38635.2-2020%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_SM9%E6%A0%87%E8%AF%86%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95_%E7%AC%AC2%E9%83%A8%E5%88%86_%E7%AE%97%E6%B3%95) | **[`GM/T 0044.1-2025`](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0044.1-2025_SM9%E6%A0%87%E8%AF%86%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95_%E7%AC%AC1%E9%83%A8%E5%88%86_%E6%80%BB%E5%88%99) ~ [`0044.4-2025`](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0044.4-2025_SM9%E6%A0%87%E8%AF%86%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95_%E7%AC%AC4%E9%83%A8%E5%88%86_%E5%AF%86%E9%92%A5%E5%B0%81%E8%A3%85%E6%9C%BA%E5%88%B6%E5%92%8C%E5%85%AC%E9%92%A5%E5%8A%A0%E5%AF%86%E7%AE%97%E6%B3%95)** | 参数与使用参见 [`GM/T 0044.5-2016`](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0044.5-2016_SM9_%E6%A0%87%E8%AF%86%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95_%E7%AC%AC5%E9%83%A8%E5%88%86_%E5%8F%82%E6%95%B0%E5%AE%9A%E4%B9%89) · [`GM/T 0080-2020`](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0080-2020_SM9%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E4%BD%BF%E7%94%A8%E8%A7%84%E8%8C%83) |
+| ![ZUC](https://img.shields.io/badge/ZUC-祖冲之序列密码-0e6f8c?style=flat-square) | 4G/5G 通信流密码与鉴别式加密 | [`GB/T 33133.1-2016`](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_33133.1-2016_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E7%A5%96%E5%86%B2%E4%B9%8B%E5%BA%8F%E5%88%97%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95_%E7%AC%AC1%E9%83%A8%E5%88%86_%E7%AE%97%E6%B3%95%E6%8F%8F%E8%BF%B0) ~ [`33133.3`](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_33133.3-2021_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%E7%A5%96%E5%86%B2%E4%B9%8B%E5%BA%8F%E5%88%97%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E7%AC%AC3%E9%83%A8%E5%88%86_%E5%AE%8C%E6%95%B4%E6%80%A7%E7%AE%97%E6%B3%95) | [`GM/T 0001.1-2012`](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0001.1-2012_%E7%A5%96%E5%86%B2%E4%B9%8B%E5%BA%8F%E5%88%97%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95_%E7%AC%AC1%E9%83%A8%E5%88%86_%E7%AE%97%E6%B3%95%E6%8F%8F%E8%BF%B0) ~ [`0001.3`](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0001.3-2012_%E7%A5%96%E5%86%B2%E4%B9%8B%E5%BA%8F%E5%88%97%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95_%E7%AC%AC3%E9%83%A8%E5%88%86_%E5%9F%BA%E4%BA%8E%E7%A5%96%E5%86%B2%E4%B9%8B%E7%AE%97%E6%B3%95%E7%9A%84%E5%AE%8C%E6%95%B4%E6%80%A7%E7%AE%97%E6%B3%95) | **2024 新增鉴别加密** [`GM/T 0001.4-2024`](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0001.4-2024_%E7%A5%96%E5%86%B2%E4%B9%8B%E5%BA%8F%E5%88%97%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95_%E7%AC%AC4%E9%83%A8%E5%88%86_%E9%89%B4%E5%88%AB%E5%BC%8F%E5%8A%A0%E5%AF%86%E6%9C%BA%E5%88%B6) |
+
+### 2. 2025 年度最新发布与修订标准（11 份全量同步）
+
+> [!IMPORTANT]
+> 新版标准对应的旧版文件（`GM/T 0031-2014`、`GM/T 0035.1~5-2014`、`GM/T 0044.1~4-2016`、`GM/Y 5001-2023`）及**国家密码管理局第 50 号公告**废止旧版已自动归档至 [`GMT 密码行业标准（废止）/`](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E5%BA%9F%E6%AD%A2%EF%BC%89)。
+
+| 状态标识 | 标准编号 | 标准名称 | 发布日期 | 实施日期 | 在线阅读 / 源码 |
+| :---: | :--- | :--- | :---: | :---: | :---: |
+| ![新版](https://img.shields.io/badge/2025-最新修订-0d7a5f?style=flat-square) | `GM/T 0031-2025` | **安全电子签章密码技术规范** | `2025-12-30` | `2026-07-01` | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0031-2025_%E5%AE%89%E5%85%A8%E7%94%B5%E5%AD%90%E7%AD%BE%E7%AB%A0%E5%AF%86%E7%A0%81%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83) · [PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200031-2025%20%E5%AE%89%E5%85%A8%E7%94%B5%E5%AD%90%E7%AD%BE%E7%AB%A0%E5%AF%86%E7%A0%81%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83.pdf) |
+| ![新版](https://img.shields.io/badge/2025-最新修订-0d7a5f?style=flat-square) | `GM/T 0035.1-2025` | **射频识别系统密码应用技术要求 第1部分:密码安全保护框架及安全级别** | `2025-12-30` | `2026-07-01` | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0035.1-2025_%E5%B0%84%E9%A2%91%E8%AF%86%E5%88%AB%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82_%E7%AC%AC1%E9%83%A8%E5%88%86_%E5%AF%86%E7%A0%81%E5%AE%89%E5%85%A8%E4%BF%9D%E6%8A%A4%E6%A1%86%E6%9E%B6%E5%8F%8A%E5%AE%89%E5%85%A8%E7%BA%A7%E5%88%AB) · [PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200035.1-2025%20%E5%B0%84%E9%A2%91%E8%AF%86%E5%88%AB%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82%20%E7%AC%AC1%E9%83%A8%E5%88%86%EF%BC%9A%E5%AF%86%E7%A0%81%E5%AE%89%E5%85%A8%E4%BF%9D%E6%8A%A4%E6%A1%86%E6%9E%B6%E5%8F%8A%E5%AE%89%E5%85%A8%E7%BA%A7%E5%88%AB.pdf) |
+| ![新版](https://img.shields.io/badge/2025-最新修订-0d7a5f?style=flat-square) | `GM/T 0035.2-2025` | **射频识别系统密码应用技术要求 第2部分:电子标签芯片密码应用技术要求** | `2025-12-30` | `2026-07-01` | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0035.2-2025_%E5%B0%84%E9%A2%91%E8%AF%86%E5%88%AB%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82_%E7%AC%AC2%E9%83%A8%E5%88%86_%E7%94%B5%E5%AD%90%E6%A0%87%E7%AD%BE%E8%8A%AF%E7%89%87%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82) · [PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200035.2-2025%20%E5%B0%84%E9%A2%91%E8%AF%86%E5%88%AB%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82%20%E7%AC%AC2%E9%83%A8%E5%88%86%EF%BC%9A%E7%94%B5%E5%AD%90%E6%A0%87%E7%AD%BE%E8%8A%AF%E7%89%87%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82.pdf) |
+| ![新版](https://img.shields.io/badge/2025-最新修订-0d7a5f?style=flat-square) | `GM/T 0035.3-2025` | **射频识别系统密码应用技术要求 第3部分:读写器密码应用技术要求** | `2025-12-30` | `2026-07-01` | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0035.3-2025_%E5%B0%84%E9%A2%91%E8%AF%86%E5%88%AB%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82_%E7%AC%AC3%E9%83%A8%E5%88%86_%E8%AF%BB%E5%86%99%E5%99%A8%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82) · [PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200035.3-2025%20%E5%B0%84%E9%A2%91%E8%AF%86%E5%88%AB%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82%20%E7%AC%AC3%E9%83%A8%E5%88%86%EF%BC%9A%E8%AF%BB%E5%86%99%E5%99%A8%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82.pdf) |
+| ![新版](https://img.shields.io/badge/2025-最新修订-0d7a5f?style=flat-square) | `GM/T 0035.4-2025` | **射频识别系统密码应用技术要求 第4部分:电子标签与读写器通信密码应用技术要求** | `2025-12-30` | `2026-07-01` | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0035.4-2025_%E5%B0%84%E9%A2%91%E8%AF%86%E5%88%AB%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82_%E7%AC%AC4%E9%83%A8%E5%88%86_%E7%94%B5%E5%AD%90%E6%A0%87%E7%AD%BE%E4%B8%8E%E8%AF%BB%E5%86%99%E5%99%A8%E9%80%9A%E4%BF%A1%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82) · [PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200035.4-2025%20%E5%B0%84%E9%A2%91%E8%AF%86%E5%88%AB%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82%20%E7%AC%AC4%E9%83%A8%E5%88%86%EF%BC%9A%E7%94%B5%E5%AD%90%E6%A0%87%E7%AD%BE%E4%B8%8E%E8%AF%BB%E5%86%99%E5%99%A8%E9%80%9A%E4%BF%A1%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82.pdf) |
+| ![新版](https://img.shields.io/badge/2025-最新修订-0d7a5f?style=flat-square) | `GM/T 0035.5-2025` | **射频识别系统密码应用技术要求 第5部分:密钥管理技术要求** | `2025-12-30` | `2026-07-01` | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0035.5-2025_%E5%B0%84%E9%A2%91%E8%AF%86%E5%88%AB%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82_%E7%AC%AC5%E9%83%A8%E5%88%86_%E5%AF%86%E9%92%A5%E7%AE%A1%E7%90%86%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82) · [PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200035.5-2025%20%E5%B0%84%E9%A2%91%E8%AF%86%E5%88%AB%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82%20%E7%AC%AC5%E9%83%A8%E5%88%86%EF%BC%9A%E5%AF%86%E9%92%A5%E7%AE%A1%E7%90%86%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82.pdf) |
+| ![新版](https://img.shields.io/badge/2025-最新修订-0d7a5f?style=flat-square) | `GM/T 0044.1-2025` | **SM9标识密码算法 第1部分:总则** | `2025-12-30` | `2026-07-01` | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0044.1-2025_SM9%E6%A0%87%E8%AF%86%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95_%E7%AC%AC1%E9%83%A8%E5%88%86_%E6%80%BB%E5%88%99) · [PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200044.1-2025%20SM9%E6%A0%87%E8%AF%86%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%20%E7%AC%AC1%E9%83%A8%E5%88%86%EF%BC%9A%E6%80%BB%E5%88%99.pdf) |
+| ![新版](https://img.shields.io/badge/2025-最新修订-0d7a5f?style=flat-square) | `GM/T 0044.2-2025` | **SM9标识密码算法 第2部分:数字签名算法** | `2025-12-30` | `2026-07-01` | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0044.2-2025_SM9%E6%A0%87%E8%AF%86%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95_%E7%AC%AC2%E9%83%A8%E5%88%86_%E6%95%B0%E5%AD%97%E7%AD%BE%E5%90%8D%E7%AE%97%E6%B3%95) · [PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200044.2-2025%20SM9%E6%A0%87%E8%AF%86%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%20%E7%AC%AC2%E9%83%A8%E5%88%86%EF%BC%9A%E6%95%B0%E5%AD%97%E7%AD%BE%E5%90%8D%E7%AE%97%E6%B3%95.pdf) |
+| ![新版](https://img.shields.io/badge/2025-最新修订-0d7a5f?style=flat-square) | `GM/T 0044.3-2025` | **SM9标识密码算法 第3部分:密钥交换协议** | `2025-12-30` | `2026-07-01` | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0044.3-2025_SM9%E6%A0%87%E8%AF%86%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95_%E7%AC%AC3%E9%83%A8%E5%88%86_%E5%AF%86%E9%92%A5%E4%BA%A4%E6%8D%A2%E5%8D%8F%E8%AE%AE) · [PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200044.3-2025%20SM9%E6%A0%87%E8%AF%86%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%20%E7%AC%AC3%E9%83%A8%E5%88%86%EF%BC%9A%E5%AF%86%E9%92%A5%E4%BA%A4%E6%8D%A2%E5%8D%8F%E8%AE%AE.pdf) |
+| ![新版](https://img.shields.io/badge/2025-最新修订-0d7a5f?style=flat-square) | `GM/T 0044.4-2025` | **SM9标识密码算法 第4部分:密钥封装机制和公钥加密算法** | `2025-12-30` | `2026-07-01` | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0044.4-2025_SM9%E6%A0%87%E8%AF%86%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95_%E7%AC%AC4%E9%83%A8%E5%88%86_%E5%AF%86%E9%92%A5%E5%B0%81%E8%A3%85%E6%9C%BA%E5%88%B6%E5%92%8C%E5%85%AC%E9%92%A5%E5%8A%A0%E5%AF%86%E7%AE%97%E6%B3%95) · [PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200044.4-2025%20SM9%E6%A0%87%E8%AF%86%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%20%E7%AC%AC4%E9%83%A8%E5%88%86%EF%BC%9A%E5%AF%86%E9%92%A5%E5%B0%81%E8%A3%85%E6%9C%BA%E5%88%B6%E5%92%8C%E5%85%AC%E9%92%A5%E5%8A%A0%E5%AF%86%E7%AE%97%E6%B3%95.pdf) |
+| ![指南](https://img.shields.io/badge/2025-使用指南-0e6f8c?style=flat-square) | `GM/Y 5001-2025` | **密码标准使用指南** | `2025-09-01` | `2025-09-01` | [在线阅读](https://bz.gmkit.cn/doc/GMY_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A_GMY_5001-2025_%E5%AF%86%E7%A0%81%E6%A0%87%E5%87%86%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97) · [PDF](./GMY%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A/GMY%205001-2025%20%E5%AF%86%E7%A0%81%E6%A0%87%E5%87%86%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97.pdf) |
+
+## 中国密码国家标准与行业标准对照表
+
+下表精选高频**国家标准（`GB/T`）与密码行业标准（`GM/T`）核心对照关系**（点击编号即可直达在线阅读；全部 **311 份**完整清单请展开下方七大分类目录）：
+
+| 领域标签 | 密码国家标准（GB/T） | 国家标准名称 | 密码行业标准（GM/T） | 行业标准名称 |
+| :--- | :--- | :--- | :--- | :--- |
+| ![领域 ZUC 祖冲之](https://img.shields.io/badge/%E9%A2%86%E5%9F%9F-ZUC%20%E7%A5%96%E5%86%B2%E4%B9%8B-134e4a?style=flat-square) | [GB/T 33133.1-2016](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_33133.1-2016_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E7%A5%96%E5%86%B2%E4%B9%8B%E5%BA%8F%E5%88%97%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95_%E7%AC%AC1%E9%83%A8%E5%88%86_%E7%AE%97%E6%B3%95%E6%8F%8F%E8%BF%B0) | 信息安全技术 祖冲之序列密码算法 第1部分_算法描述 | [GM/T 0001.1-2012](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0001.1-2012_%E7%A5%96%E5%86%B2%E4%B9%8B%E5%BA%8F%E5%88%97%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95_%E7%AC%AC1%E9%83%A8%E5%88%86_%E7%AE%97%E6%B3%95%E6%8F%8F%E8%BF%B0) | 祖冲之序列密码算法:第1部分:算法描述 |
+| ![领域 ZUC 机密性](https://img.shields.io/badge/%E9%A2%86%E5%9F%9F-ZUC%20%E6%9C%BA%E5%AF%86%E6%80%A7-134e4a?style=flat-square) | [GB/T 33133.2-2021](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_33133.2-2021_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%E7%A5%96%E5%86%B2%E4%B9%8B%E5%BA%8F%E5%88%97%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E7%AC%AC2%E9%83%A8%E5%88%86_%E4%BF%9D%E5%AF%86%E6%80%A7%E7%AE%97%E6%B3%95) | 信息安全技术祖冲之序列密码算法第2部分:保密性算法 | [GM/T 0001.2-2012](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0001.2-2012_%E7%A5%96%E5%86%B2%E4%B9%8B%E5%BA%8F%E5%88%97%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95_%E7%AC%AC2%E9%83%A8%E5%88%86_%E5%9F%BA%E4%BA%8E%E7%A5%96%E5%86%B2%E4%B9%8B%E7%AE%97%E6%B3%95%E7%9A%84%E6%9C%BA%E5%AF%86%E6%80%A7%E7%AE%97%E6%B3%95) | 祖冲之序列密码算法:第2部分:基于祖冲之算法的机密性算法 |
+| ![领域 ZUC 完整性](https://img.shields.io/badge/%E9%A2%86%E5%9F%9F-ZUC%20%E5%AE%8C%E6%95%B4%E6%80%A7-134e4a?style=flat-square) | [GB/T 33133.3-2021](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_33133.3-2021_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%E7%A5%96%E5%86%B2%E4%B9%8B%E5%BA%8F%E5%88%97%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E7%AC%AC3%E9%83%A8%E5%88%86_%E5%AE%8C%E6%95%B4%E6%80%A7%E7%AE%97%E6%B3%95) | 信息安全技术祖冲之序列密码算法第3部分:完整性算法 | [GM/T 0001.3-2012](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0001.3-2012_%E7%A5%96%E5%86%B2%E4%B9%8B%E5%BA%8F%E5%88%97%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95_%E7%AC%AC3%E9%83%A8%E5%88%86_%E5%9F%BA%E4%BA%8E%E7%A5%96%E5%86%B2%E4%B9%8B%E7%AE%97%E6%B3%95%E7%9A%84%E5%AE%8C%E6%95%B4%E6%80%A7%E7%AE%97%E6%B3%95) | 祖冲之序列密码算法:第3部分:基于祖冲之算法的完整性算法 |
+| ![领域 ZUC 鉴别加密](https://img.shields.io/badge/%E9%A2%86%E5%9F%9F-ZUC%20%E9%89%B4%E5%88%AB%E5%8A%A0%E5%AF%86-134e4a?style=flat-square) | — | — | [GM/T 0001.4-2024](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0001.4-2024_%E7%A5%96%E5%86%B2%E4%B9%8B%E5%BA%8F%E5%88%97%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95_%E7%AC%AC4%E9%83%A8%E5%88%86_%E9%89%B4%E5%88%AB%E5%BC%8F%E5%8A%A0%E5%AF%86%E6%9C%BA%E5%88%B6) | 祖冲之序列密码算法:第4部分:鉴别式加密机制 |
+| ![领域 SM4 分组密码](https://img.shields.io/badge/%E9%A2%86%E5%9F%9F-SM4%20%E5%88%86%E7%BB%84%E5%AF%86%E7%A0%81-4346a3?style=flat-square) | [GB/T 32907-2016](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_32907-2016_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_SM4%E5%88%86%E7%BB%84%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95) | 信息安全技术 SM4分组密码算法 | [GM/T 0002-2012](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0002-2012_SM4%E5%88%86%E7%BB%84%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95) | SM4分组密码算法 |
+| ![领域 SM2 总则](https://img.shields.io/badge/%E9%A2%86%E5%9F%9F-SM2%20%E6%80%BB%E5%88%99-0d7a5f?style=flat-square) | [GB/T 32918.1-2016](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_32918.1-2016_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_SM2%E6%A4%AD%E5%9C%86%E6%9B%B2%E7%BA%BF%E5%85%AC%E9%92%A5%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E7%AC%AC1%E9%83%A8%E5%88%86_%E6%80%BB%E5%88%99) | 信息安全技术 SM2椭圆曲线公钥密码算法第1部分: 总则 | [GM/T 0003.1-2012](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0003.1-2012_SM2_%E6%A4%AD%E5%9C%86%E6%9B%B2%E7%BA%BF%E5%85%AC%E9%92%A5%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E7%AC%AC1%E9%83%A8%E5%88%86_%E6%80%BB%E5%88%99) | SM2 椭圆曲线公钥密码算法第1部分:总则 |
+| ![领域 SM2 数字签名](https://img.shields.io/badge/%E9%A2%86%E5%9F%9F-SM2%20%E6%95%B0%E5%AD%97%E7%AD%BE%E5%90%8D-0d7a5f?style=flat-square) | [GB/T 32918.2-2016](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_32918.2-2016_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_SM2%E6%A4%AD%E5%9C%86%E6%9B%B2%E7%BA%BF%E5%85%AC%E9%92%A5%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E7%AC%AC2%E9%83%A8%E5%88%86_%E6%95%B0%E5%AD%97%E7%AD%BE%E5%90%8D%E7%AE%97%E6%B3%95) | 信息安全技术 SM2椭圆曲线公钥密码算法第2部分:数字签名算法 | [GM/T 0003.2-2012](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0003.2-2012_SM2_%E6%A4%AD%E5%9C%86%E6%9B%B2%E7%BA%BF%E5%85%AC%E9%92%A5%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E7%AC%AC2%E9%83%A8%E5%88%86_%E6%95%B0%E5%AD%97%E7%AD%BE%E5%90%8D%E7%AE%97%E6%B3%95) | SM2 椭圆曲线公钥密码算法第2部分:数字签名算法 |
+| ![领域 SM2 密钥交换](https://img.shields.io/badge/%E9%A2%86%E5%9F%9F-SM2%20%E5%AF%86%E9%92%A5%E4%BA%A4%E6%8D%A2-0d7a5f?style=flat-square) | [GB/T 32918.3-2016](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_32918.3-2016_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_SM2%E6%A4%AD%E5%9C%86%E6%9B%B2%E7%BA%BF%E5%85%AC%E9%92%A5%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E7%AC%AC3%E9%83%A8%E5%88%86_%E5%AF%86%E9%92%A5%E4%BA%A4%E6%8D%A2%E5%8D%8F%E8%AE%AE) | 信息安全技术 SM2椭圆曲线公钥密码算法第3部分:密钥交换协议 | [GM/T 0003.3-2012](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0003.3-2012_SM2_%E6%A4%AD%E5%9C%86%E6%9B%B2%E7%BA%BF%E5%85%AC%E9%92%A5%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E7%AC%AC3%E9%83%A8%E5%88%86_%E5%AF%86%E9%92%A5%E4%BA%A4%E6%8D%A2%E5%8D%8F%E8%AE%AE) | SM2 椭圆曲线公钥密码算法第3部分:密钥交换协议 |
+| ![领域 SM2 公钥加密](https://img.shields.io/badge/%E9%A2%86%E5%9F%9F-SM2%20%E5%85%AC%E9%92%A5%E5%8A%A0%E5%AF%86-0d7a5f?style=flat-square) | [GB/T 32918.4-2016](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_32918.4-2016_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_SM2%E6%A4%AD%E5%9C%86%E6%9B%B2%E7%BA%BF%E5%85%AC%E9%92%A5%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E7%AC%AC4%E9%83%A8%E5%88%86_%E5%85%AC%E9%92%A5%E5%8A%A0%E5%AF%86%E7%AE%97%E6%B3%95) | 信息安全技术 SM2椭圆曲线公钥密码算法第4部分:公钥加密算法 | [GM/T 0003.4-2012](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0003.4-2012_SM2_%E6%A4%AD%E5%9C%86%E6%9B%B2%E7%BA%BF%E5%85%AC%E9%92%A5%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E7%AC%AC4%E9%83%A8%E5%88%86_%E5%85%AC%E9%92%A5%E5%8A%A0%E5%AF%86%E7%AE%97%E6%B3%95) | SM2 椭圆曲线公钥密码算法第4部分:公钥加密算法 |
+| ![领域 SM2 曲线参数](https://img.shields.io/badge/%E9%A2%86%E5%9F%9F-SM2%20%E6%9B%B2%E7%BA%BF%E5%8F%82%E6%95%B0-0d7a5f?style=flat-square) | [GB/T 32918.5-2017](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_32918.5-2017_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_SM2%E6%A4%AD%E5%9C%86%E6%9B%B2%E7%BA%BF%E5%85%AC%E9%92%A5%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E7%AC%AC5%E9%83%A8%E5%88%86_%E5%8F%82%E6%95%B0%E5%AE%9A%E4%B9%89) | 信息安全技术 SM2椭圆曲线公钥密码算法第5部分:参数定义 | [GM/T 0003.5-2012](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0003.5-2012_SM2_%E6%A4%AD%E5%9C%86%E6%9B%B2%E7%BA%BF%E5%85%AC%E9%92%A5%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E7%AC%AC5%E9%83%A8%E5%88%86_%E5%8F%82%E6%95%B0%E5%AE%9A%E4%B9%89) | SM2 椭圆曲线公钥密码算法第5部分:参数定义 |
+| ![领域 SM3 杂凑算法](https://img.shields.io/badge/%E9%A2%86%E5%9F%9F-SM3%20%E6%9D%82%E5%87%91%E7%AE%97%E6%B3%95-1d5bbf?style=flat-square) | [GB/T 32905-2016](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_32905-2016_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_SM3%E5%AF%86%E7%A0%81%E6%9D%82%E5%87%91%E7%AE%97%E6%B3%95) | 信息安全技术 SM3密码杂凑算法 | [GM/T 0004-2012](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0004-2012_SM3_%E5%AF%86%E7%A0%81%E6%9D%82%E5%87%91%E7%AE%97%E6%B3%95) | SM3 密码杂凑算法 |
+| ![领域 随机性检测](https://img.shields.io/badge/%E9%A2%86%E5%9F%9F-%E9%9A%8F%E6%9C%BA%E6%80%A7%E6%A3%80%E6%B5%8B-0e6f8c?style=flat-square) | [GB/T 32915-2016](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_32915-2016_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E4%BA%8C%E5%85%83%E5%BA%8F%E5%88%97%E9%9A%8F%E6%9C%BA%E6%80%A7%E6%A3%80%E6%B5%8B%E6%96%B9%E6%B3%95) | 信息安全技术 二元序列随机性检测方法 | [GM/T 0005-2021](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0005-2021_%E9%9A%8F%E6%9C%BA%E6%80%A7%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83) | 随机性检测规范 |
+| ![领域 密码应用标识](https://img.shields.io/badge/%E9%A2%86%E5%9F%9F-%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%A0%87%E8%AF%86-0e6f8c?style=flat-square) | [GB/T 33560-2017](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_33560-2017_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%A0%87%E8%AF%86%E8%A7%84%E8%8C%83) | 信息安全技术 密码应用标识规范 | [GM/T 0006-2023](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0006-2023_%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%A0%87%E8%AF%86%E8%A7%84%E8%8C%83) | 密码应用标识规范 |
+| ![领域 SM2 使用规范](https://img.shields.io/badge/%E9%A2%86%E5%9F%9F-SM2%20%E4%BD%BF%E7%94%A8%E8%A7%84%E8%8C%83-0d7a5f?style=flat-square) | [GB/T 35276-2017](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_35276-2017_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_SM2%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E4%BD%BF%E7%94%A8%E8%A7%84%E8%8C%83) | 信息安全技术 SM2密码算法使用规范 | [GM/T 0009-2023](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0009-2023_SM2%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E4%BD%BF%E7%94%A8%E8%A7%84%E8%8C%83) | SM2密码算法使用规范 |
+| ![领域 SM2 消息语法](https://img.shields.io/badge/%E9%A2%86%E5%9F%9F-SM2%20%E6%B6%88%E6%81%AF%E8%AF%AD%E6%B3%95-0d7a5f?style=flat-square) | [GB/T 35275-2017](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_35275-2017_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_SM2%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E5%8A%A0%E5%AF%86%E7%AD%BE%E5%90%8D%E6%B6%88%E6%81%AF%E8%AF%AD%E6%B3%95%E8%A7%84%E8%8C%83) | 信息安全技术 SM2密码算法加密签名消息语法规范 | [GM/T 0010-2023](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0010-2023_SM2%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E5%8A%A0%E5%AF%86%E7%AD%BE%E5%90%8D%E6%B6%88%E6%81%AF%E8%AF%AD%E6%B3%95%E8%A7%84%E8%8C%83) | SM2密码算法加密签名消息语法规范 |
+| ![领域 可信密码平台](https://img.shields.io/badge/%E9%A2%86%E5%9F%9F-%E5%8F%AF%E4%BF%A1%E5%AF%86%E7%A0%81%E5%B9%B3%E5%8F%B0-3e4c63?style=flat-square) | [GB/T 29829-2022](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_29829-2022_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E5%8F%AF%E4%BF%A1%E8%AE%A1%E7%AE%97%E5%AF%86%E7%A0%81%E6%94%AF%E6%92%91%E5%B9%B3%E5%8F%B0%E5%8A%9F%E8%83%BD%E4%B8%8E%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83) | 信息安全技术 可信计算密码支撑平台功能与接口规范 | [GM/T 0011-2023](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0011-2023_%E5%8F%AF%E4%BF%A1%E8%AE%A1%E7%AE%97%E5%8F%AF%E4%BF%A1%E5%AF%86%E7%A0%81%E6%94%AF%E6%92%91%E5%B9%B3%E5%8F%B0%E5%8A%9F%E8%83%BD%E4%B8%8E%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83) | 可信计算可信密码支撑平台功能与接口规范 |
+| ![领域 SM2 证书格式](https://img.shields.io/badge/%E9%A2%86%E5%9F%9F-SM2%20%E8%AF%81%E4%B9%A6%E6%A0%BC%E5%BC%8F-1d5bbf?style=flat-square) | [GB/T 20518-2018](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_20518-2018_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E5%85%AC%E9%92%A5%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD_%E6%95%B0%E5%AD%97%E8%AF%81%E4%B9%A6%E6%A0%BC%E5%BC%8F) | 信息安全技术 公钥基础设施 数字证书格式 | [GM/T 0015-2023](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0015-2023_%E6%95%B0%E5%AD%97%E8%AF%81%E4%B9%A6%E6%A0%BC%E5%BC%8F) | 数字证书格式 |
+| ![领域 智能钥匙 SKF](https://img.shields.io/badge/%E9%A2%86%E5%9F%9F-%E6%99%BA%E8%83%BD%E9%92%A5%E5%8C%99%20SKF-0e6f8c?style=flat-square) | [GB/T 35291-2017](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_35291-2017_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E6%99%BA%E8%83%BD%E5%AF%86%E7%A0%81%E9%92%A5%E5%8C%99%E5%BA%94%E7%94%A8%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83) | 信息安全技术 智能密码钥匙应用接口规范 | [GM/T 0016-2023](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0016-2023_%E6%99%BA%E8%83%BD%E5%AF%86%E7%A0%81%E9%92%A5%E5%8C%99%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83) | 智能密码钥匙密码应用接口规范 |
+| ![领域 密码设备 SDF](https://img.shields.io/badge/%E9%A2%86%E5%9F%9F-%E5%AF%86%E7%A0%81%E8%AE%BE%E5%A4%87%20SDF-0e6f8c?style=flat-square) | [GB/T 36322-2018](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_36322-2018_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E5%AF%86%E7%A0%81%E8%AE%BE%E5%A4%87%E5%BA%94%E7%94%A8%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83) | 信息安全技术 密码设备应用接口规范 | [GM/T 0018-2023](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0018-2023_%E5%AF%86%E7%A0%81%E8%AE%BE%E5%A4%87%E5%BA%94%E7%94%A8%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83) | 密码设备应用接口规范 |
+| ![领域 动态口令应用](https://img.shields.io/badge/%E9%A2%86%E5%9F%9F-%E5%8A%A8%E6%80%81%E5%8F%A3%E4%BB%A4%E5%BA%94%E7%94%A8-3e4c63?style=flat-square) | [GB/T 38556-2020](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_38556-2020%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E5%8A%A8%E6%80%81%E5%8F%A3%E4%BB%A4%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83) | 信息安全技术 动态口令密码应用技术规范 | [GM/T 0021-2023](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0021-2023_%E5%8A%A8%E6%80%81%E5%8F%A3%E4%BB%A4%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83) | 动态口令密码应用技术规范 |
+| ![领域 IPSec VPN](https://img.shields.io/badge/%E9%A2%86%E5%9F%9F-IPSec%20VPN-4346a3?style=flat-square) | `GB/T 32922-2023` | — | [GM/T 0022-2023](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0022-2023_IPSec_VPN%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83) | IPSec VPN技术规范 |
+| ![领域 SSL / TLCP](https://img.shields.io/badge/%E9%A2%86%E5%9F%9F-SSL%20%2F%20TLCP-4346a3?style=flat-square) | [GB/T 38636-2020](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_38636-2020_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E4%BC%A0%E8%BE%93%E5%B1%82%E5%AF%86%E7%A0%81%E5%8D%8F%E8%AE%AE_TLCP) | 信息安全技术 传输层密码协议(TLCP) | [GM/T 0024-2023](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0024-2023_SSL_VPN%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83) | SSL VPN技术规范 |
+| ![领域 密码模块要求](https://img.shields.io/badge/%E9%A2%86%E5%9F%9F-%E5%AF%86%E7%A0%81%E6%A8%A1%E5%9D%97%E8%A6%81%E6%B1%82-a8580e?style=flat-square) | [GB/T 37092-2018](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_37092-2018%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E5%AF%86%E7%A0%81%E6%A8%A1%E5%9D%97%E5%AE%89%E5%85%A8%E8%A6%81%E6%B1%82) | 信息安全技术 密码模块安全要求 | [GM/T 0028-2024](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0028-2024_%E5%AF%86%E7%A0%81%E6%A8%A1%E5%9D%97%E5%AE%89%E5%85%A8%E8%A6%81%E6%B1%82) | 密码模块安全要求 |
+| ![领域 签验服务器](https://img.shields.io/badge/%E9%A2%86%E5%9F%9F-%E7%AD%BE%E9%AA%8C%E6%9C%8D%E5%8A%A1%E5%99%A8-3e4c63?style=flat-square) | [GB/T 38629-2020](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_38629-2020_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E7%AD%BE%E5%90%8D%E9%AA%8C%E7%AD%BE%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83) | 信息安全技术 签名验签服务器技术规范 | [GM/T 0029-2014](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0029-2014_%E7%AD%BE%E5%90%8D%E9%AA%8C%E7%AD%BE%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83) | 签名验签服务器技术规范 |
+| ![领域 安全电子签章](https://img.shields.io/badge/%E9%A2%86%E5%9F%9F-%E5%AE%89%E5%85%A8%E7%94%B5%E5%AD%90%E7%AD%BE%E7%AB%A0-a8580e?style=flat-square) | [GB/T 38540-2020](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_38540-2020%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E5%AE%89%E5%85%A8%E7%94%B5%E5%AD%90%E7%AD%BE%E7%AB%A0%E5%AF%86%E7%A0%81%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83) | 信息安全技术 安全电子签章密码技术规范 | [GM/T 0031-2025](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0031-2025_%E5%AE%89%E5%85%A8%E7%94%B5%E5%AD%90%E7%AD%BE%E7%AB%A0%E5%AF%86%E7%A0%81%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83) | 安全电子签章密码技术规范 |
+| ![领域 CA 认证系统](https://img.shields.io/badge/%E9%A2%86%E5%9F%9F-CA%20%E8%AE%A4%E8%AF%81%E7%B3%BB%E7%BB%9F-1d5bbf?style=flat-square) | [GB/T 25056-2018](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_25056-2018_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E8%AF%81%E4%B9%A6%E8%AE%A4%E8%AF%81%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%8F%8A%E5%85%B6%E7%9B%B8%E5%85%B3%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83) | 信息安全技术 证书认证系统密码及其相关安全技术规范 | [GM/T 0034-2014](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0034-2014_%E5%9F%BA%E4%BA%8ESM2%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E7%9A%84%E8%AF%81%E4%B9%A6%E8%AE%A4%E8%AF%81%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%8F%8A%E5%85%B6%E7%9B%B8%E5%85%B3%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83) | 基于SM2密码算法的证书认证系统密码及其相关安全技术规范 |
+| ![领域 RFID 密码框架](https://img.shields.io/badge/%E9%A2%86%E5%9F%9F-RFID%20%E5%AF%86%E7%A0%81%E6%A1%86%E6%9E%B6-a8580e?style=flat-square) | [GB/T 37033.1-2018](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_37033.1-2018%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E5%B0%84%E9%A2%91%E8%AF%86%E5%88%AB%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82_%E7%AC%AC1%E9%83%A8%E5%88%86_%E5%AF%86%E7%A0%81%E5%AE%89%E5%85%A8%E4%BF%9D%E6%8A%A4%E6%A1%86%E6%9E%B6%E5%8F%8A%E5%AE%89%E5%85%A8%E7%BA%A7%E5%88%AB) | 信息安全技术 射频识别系统密码应用技术要求 第1部分:密码安全保护框架及安全级别 | [GM/T 0035.1-2025](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0035.1-2025_%E5%B0%84%E9%A2%91%E8%AF%86%E5%88%AB%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82_%E7%AC%AC1%E9%83%A8%E5%88%86_%E5%AF%86%E7%A0%81%E5%AE%89%E5%85%A8%E4%BF%9D%E6%8A%A4%E6%A1%86%E6%9E%B6%E5%8F%8A%E5%AE%89%E5%85%A8%E7%BA%A7%E5%88%AB) | 射频识别系统密码应用技术要求 第1部分:密码安全保护框架及安全级别 |
+| ![领域 密码模块检测](https://img.shields.io/badge/%E9%A2%86%E5%9F%9F-%E5%AF%86%E7%A0%81%E6%A8%A1%E5%9D%97%E6%A3%80%E6%B5%8B-a8580e?style=flat-square) | [GB/T 38625-2020](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_38625-2020_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%E5%AF%86%E7%A0%81%E6%A8%A1%E5%9D%97%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E8%A6%81%E6%B1%82) | 信息安全技术密码模块安全检测要求 | [GM/T 0039-2024](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0039-2024_%E5%AF%86%E7%A0%81%E6%A8%A1%E5%9D%97%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E8%A6%81%E6%B1%82) | 密码模块安全检测要求 |
+| ![领域 SM9 标识总则](https://img.shields.io/badge/%E9%A2%86%E5%9F%9F-SM9%20%E6%A0%87%E8%AF%86%E6%80%BB%E5%88%99-6b3fa0?style=flat-square) | [GB/T 38635.1-2020](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_38635.1-2020%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_SM9%E6%A0%87%E8%AF%86%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95_%E7%AC%AC1%E9%83%A8%E5%88%86_%E6%80%BB%E5%88%99) | 信息安全技术 SM9标识密码算法 第1部分:总则 | [GM/T 0044.1-2025](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0044.1-2025_SM9%E6%A0%87%E8%AF%86%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95_%E7%AC%AC1%E9%83%A8%E5%88%86_%E6%80%BB%E5%88%99) | SM9标识密码算法 第1部分:总则 |
+| ![领域 SM9 算法实现](https://img.shields.io/badge/%E9%A2%86%E5%9F%9F-SM9%20%E7%AE%97%E6%B3%95%E5%AE%9E%E7%8E%B0-6b3fa0?style=flat-square) | [GB/T 38635.2-2020](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_38635.2-2020%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_SM9%E6%A0%87%E8%AF%86%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95_%E7%AC%AC2%E9%83%A8%E5%88%86_%E7%AE%97%E6%B3%95) | 信息安全技术 SM9标识密码算法 第2部分:算法 | [GM/T 0044.2-2025](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0044.2-2025_SM9%E6%A0%87%E8%AF%86%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95_%E7%AC%AC2%E9%83%A8%E5%88%86_%E6%95%B0%E5%AD%97%E7%AD%BE%E5%90%8D%E7%AE%97%E6%B3%95) | SM9标识密码算法 第2部分:数字签名算法 |
+| ![领域 密评基本要求](https://img.shields.io/badge/%E9%A2%86%E5%9F%9F-%E5%AF%86%E8%AF%84%E5%9F%BA%E6%9C%AC%E8%A6%81%E6%B1%82-a8580e?style=flat-square) | [GB/T 39786-2021](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_39786-2021_%E4%BF%A1%E6%81%AF%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E5%9F%BA%E6%9C%AC%E8%A6%81%E6%B1%82) | 信息系统密码应用基本要求 | [GM/T 0115-2021](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0115-2021_%E4%BF%A1%E6%81%AF%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%B5%8B%E8%AF%84%E8%A6%81%E6%B1%82) | 信息系统密码应用测评要求 |
+| ![领域 密评设计实施](https://img.shields.io/badge/%E9%A2%86%E5%9F%9F-%E5%AF%86%E8%AF%84%E8%AE%BE%E8%AE%A1%E5%AE%9E%E6%96%BD-a8580e?style=flat-square) | [GB/T 43207-2023](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_43207-2023_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E4%BF%A1%E6%81%AF%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E6%8C%87%E5%8D%97) | 信息安全技术 信息系统密码应用设计指南 | [GM/T 0132-2023](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0132-2023_%E4%BF%A1%E6%81%AF%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E5%AE%9E%E6%96%BD%E6%8C%87%E5%8D%97) | 信息系统密码应用实施指南 |
+
+## 全库馆藏完整目录（311 份分类折叠索引）
+
+点击下方任意分类标题即可展开该类别全部标准列表，每条均提供 **在线分片阅读** 与 **仓库 PDF 原文件** 双入口：
+
+<details>
+<summary><strong>GB/T 国家标准（共 93 份）</strong> — 国家市场监督管理总局与国家标准委发布的商用密码与信息安全国家标准（多由成熟行标升级转化）</summary>
+
+| 标准编号 | 标准名称 | 发布 / 年份 | 页数 | 查阅入口 |
+| :--- | :--- | :---: | :---: | :---: |
+| `GB/T 15843.1-2017` | 信息技术 安全技术 实体鉴别 第1部分:总则 | `2017` | 15 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_15843.1-2017_%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF_%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E5%AE%9E%E4%BD%93%E9%89%B4%E5%88%AB_%E7%AC%AC1%E9%83%A8%E5%88%86_%E6%80%BB%E5%88%99) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2015843.1-2017%20%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF%20%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E5%AE%9E%E4%BD%93%E9%89%B4%E5%88%AB%20%E7%AC%AC1%E9%83%A8%E5%88%86%EF%BC%9A%E6%80%BB%E5%88%99.pdf) |
+| `GB/T 15843.2-2017` | 信息技术 安全技术 实体鉴别 第2部分:采用对称加密算法的机制 | `2017` | 18 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_15843.2-2017_%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF_%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E5%AE%9E%E4%BD%93%E9%89%B4%E5%88%AB_%E7%AC%AC2%E9%83%A8%E5%88%86_%E9%87%87%E7%94%A8%E5%AF%B9%E7%A7%B0%E5%8A%A0%E5%AF%86%E7%AE%97%E6%B3%95%E7%9A%84%E6%9C%BA%E5%88%B6) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2015843.2-2017%20%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF%20%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E5%AE%9E%E4%BD%93%E9%89%B4%E5%88%AB%20%E7%AC%AC2%E9%83%A8%E5%88%86%EF%BC%9A%E9%87%87%E7%94%A8%E5%AF%B9%E7%A7%B0%E5%8A%A0%E5%AF%86%E7%AE%97%E6%B3%95%E7%9A%84%E6%9C%BA%E5%88%B6.pdf) |
+| `GB/T 15843.3-2023` | 信息技术 安全技术 实体鉴别 第3部分:采用数字签名技术的机制 | `2023` | 25 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_15843.3-2023_%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF_%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E5%AE%9E%E4%BD%93%E9%89%B4%E5%88%AB_%E7%AC%AC3%E9%83%A8%E5%88%86_%E9%87%87%E7%94%A8%E6%95%B0%E5%AD%97%E7%AD%BE%E5%90%8D%E6%8A%80%E6%9C%AF%E7%9A%84%E6%9C%BA%E5%88%B6) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2015843.3-2023%20%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF%20%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E5%AE%9E%E4%BD%93%E9%89%B4%E5%88%AB%20%E7%AC%AC3%E9%83%A8%E5%88%86%EF%BC%9A%E9%87%87%E7%94%A8%E6%95%B0%E5%AD%97%E7%AD%BE%E5%90%8D%E6%8A%80%E6%9C%AF%E7%9A%84%E6%9C%BA%E5%88%B6.pdf) |
+| `GB/T 15843.4-2008` | 信息技术 安全技术 实体鉴别 第4部分:采用密码校验函数的机制 | `2008` | 9 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_15843.4-2008_%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF_%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E5%AE%9E%E4%BD%93%E9%89%B4%E5%88%AB_%E7%AC%AC4%E9%83%A8%E5%88%86_%E9%87%87%E7%94%A8%E5%AF%86%E7%A0%81%E6%A0%A1%E9%AA%8C%E5%87%BD%E6%95%B0%E7%9A%84%E6%9C%BA%E5%88%B6) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2015843.4-2008%20%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF%20%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E5%AE%9E%E4%BD%93%E9%89%B4%E5%88%AB%20%E7%AC%AC4%E9%83%A8%E5%88%86%EF%BC%9A%E9%87%87%E7%94%A8%E5%AF%86%E7%A0%81%E6%A0%A1%E9%AA%8C%E5%87%BD%E6%95%B0%E7%9A%84%E6%9C%BA%E5%88%B6.pdf) |
+| `GB/T 15843.5-2005` | 信息技术 安全技术 实体鉴别 第5部分:使用零知识技术的机制 | `2005` | 40 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_15843.5-2005_%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF_%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E5%AE%9E%E4%BD%93%E9%89%B4%E5%88%AB_%E7%AC%AC5%E9%83%A8%E5%88%86_%E4%BD%BF%E7%94%A8%E9%9B%B6%E7%9F%A5%E8%AF%86%E6%8A%80%E6%9C%AF%E7%9A%84%E6%9C%BA%E5%88%B6) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2015843.5-2005%20%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF%20%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E5%AE%9E%E4%BD%93%E9%89%B4%E5%88%AB%20%E7%AC%AC5%E9%83%A8%E5%88%86%EF%BC%9A%E4%BD%BF%E7%94%A8%E9%9B%B6%E7%9F%A5%E8%AF%86%E6%8A%80%E6%9C%AF%E7%9A%84%E6%9C%BA%E5%88%B6.pdf) |
+| `GB/T 15843.6-2018` | 信息技术 安全技术 实体鉴别 第6部分:采用人工数据传递的机制 | `2018` | 36 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_15843.6-2018_%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF_%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E5%AE%9E%E4%BD%93%E9%89%B4%E5%88%AB_%E7%AC%AC6%E9%83%A8%E5%88%86_%E9%87%87%E7%94%A8%E4%BA%BA%E5%B7%A5%E6%95%B0%E6%8D%AE%E4%BC%A0%E9%80%92%E7%9A%84%E6%9C%BA%E5%88%B6) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2015843.6-2018%20%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF%20%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E5%AE%9E%E4%BD%93%E9%89%B4%E5%88%AB%20%E7%AC%AC6%E9%83%A8%E5%88%86%EF%BC%9A%E9%87%87%E7%94%A8%E4%BA%BA%E5%B7%A5%E6%95%B0%E6%8D%AE%E4%BC%A0%E9%80%92%E7%9A%84%E6%9C%BA%E5%88%B6.pdf) |
+| `GB/T 15851.3-2018` | 信息技术安全技术带消息恢复的数字签名方案 第3部分:基于离散对数的机制 | `2018` | 53 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_15851.3-2018_%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%E5%B8%A6%E6%B6%88%E6%81%AF%E6%81%A2%E5%A4%8D%E7%9A%84%E6%95%B0%E5%AD%97%E7%AD%BE%E5%90%8D%E6%96%B9%E6%A1%88_%E7%AC%AC3%E9%83%A8%E5%88%86_%E5%9F%BA%E4%BA%8E%E7%A6%BB%E6%95%A3%E5%AF%B9%E6%95%B0%E7%9A%84%E6%9C%BA%E5%88%B6) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2015851.3-2018%20%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%E5%B8%A6%E6%B6%88%E6%81%AF%E6%81%A2%E5%A4%8D%E7%9A%84%E6%95%B0%E5%AD%97%E7%AD%BE%E5%90%8D%E6%96%B9%E6%A1%88%20%20%E7%AC%AC3%E9%83%A8%E5%88%86%EF%BC%9A%E5%9F%BA%E4%BA%8E%E7%A6%BB%E6%95%A3%E5%AF%B9%E6%95%B0%E7%9A%84%E6%9C%BA%E5%88%B6.pdf) |
+| `GB/T 15852.1-2020` | 信息技术 安全技术 消息鉴别码 第1部分:采用分组密码的机制 | `2020` | 42 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_15852.1-2020%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF_%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E6%B6%88%E6%81%AF%E9%89%B4%E5%88%AB%E7%A0%81_%E7%AC%AC1%E9%83%A8%E5%88%86_%E9%87%87%E7%94%A8%E5%88%86%E7%BB%84%E5%AF%86%E7%A0%81%E7%9A%84%E6%9C%BA%E5%88%B6) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2015852.1-2020%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF%20%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E6%B6%88%E6%81%AF%E9%89%B4%E5%88%AB%E7%A0%81%20%E7%AC%AC1%E9%83%A8%E5%88%86%EF%BC%9A%E9%87%87%E7%94%A8%E5%88%86%E7%BB%84%E5%AF%86%E7%A0%81%E7%9A%84%E6%9C%BA%E5%88%B6.pdf) |
+| `GB/T 15852.2-2012` | 信息技术 安全技术 消息鉴别码 第2部分:采用专用杂凑函数的机制 | `2012` | 26 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_15852.2-2012%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF_%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E6%B6%88%E6%81%AF%E9%89%B4%E5%88%AB%E7%A0%81_%E7%AC%AC2%E9%83%A8%E5%88%86_%E9%87%87%E7%94%A8%E4%B8%93%E7%94%A8%E6%9D%82%E5%87%91%E5%87%BD%E6%95%B0%E7%9A%84%E6%9C%BA%E5%88%B6) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2015852.2-2012%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF%20%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E6%B6%88%E6%81%AF%E9%89%B4%E5%88%AB%E7%A0%81%20%E7%AC%AC2%E9%83%A8%E5%88%86%EF%BC%9A%E9%87%87%E7%94%A8%E4%B8%93%E7%94%A8%E6%9D%82%E5%87%91%E5%87%BD%E6%95%B0%E7%9A%84%E6%9C%BA%E5%88%B6.pdf) |
+| `GB/T 15852.3-2019` | 信息技术 安全技术 消息鉴别码 第3部分:采用泛杂凑函数的机制 | `2019` | 24 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_15852.3-2019%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF_%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E6%B6%88%E6%81%AF%E9%89%B4%E5%88%AB%E7%A0%81_%E7%AC%AC3%E9%83%A8%E5%88%86_%E9%87%87%E7%94%A8%E6%B3%9B%E6%9D%82%E5%87%91%E5%87%BD%E6%95%B0%E7%9A%84%E6%9C%BA%E5%88%B6) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2015852.3-2019%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF%20%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E6%B6%88%E6%81%AF%E9%89%B4%E5%88%AB%E7%A0%81%20%E7%AC%AC3%E9%83%A8%E5%88%86%EF%BC%9A%E9%87%87%E7%94%A8%E6%B3%9B%E6%9D%82%E5%87%91%E5%87%BD%E6%95%B0%E7%9A%84%E6%9C%BA%E5%88%B6.pdf) |
+| `GB/T 17901.1-2020` | 信息技术 安全技术 密钥管理 第1部分:框架 | `2020` | 23 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_17901.1-2020_%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF_%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E5%AF%86%E9%92%A5%E7%AE%A1%E7%90%86_%E7%AC%AC1%E9%83%A8%E5%88%86_%E6%A1%86%E6%9E%B6) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2017901.1-2020%20%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF%20%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E5%AF%86%E9%92%A5%E7%AE%A1%E7%90%86%20%E7%AC%AC1%E9%83%A8%E5%88%86%EF%BC%9A%E6%A1%86%E6%9E%B6.pdf) |
+| `GB/T 17901.3-2021` | 信息技术 安全技术 密钥管理第 3 部分采用非对称技术的机制 | `2021` | 45 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_17901.3-2021_%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF_%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E5%AF%86%E9%92%A5%E7%AE%A1%E7%90%86%E7%AC%AC_3_%E9%83%A8%E5%88%86%E9%87%87%E7%94%A8%E9%9D%9E%E5%AF%B9%E7%A7%B0%E6%8A%80%E6%9C%AF%E7%9A%84%E6%9C%BA%E5%88%B6) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2017901.3-2021%20%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF%20%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E5%AF%86%E9%92%A5%E7%AE%A1%E7%90%86%E7%AC%AC%203%20%E9%83%A8%E5%88%86%E9%87%87%E7%94%A8%E9%9D%9E%E5%AF%B9%E7%A7%B0%E6%8A%80%E6%9C%AF%E7%9A%84%E6%9C%BA%E5%88%B6.pdf) |
+| `GB/T 17902.1-2023` | 信息技术 安全技术 带附录的数字签名 第1部分 概述 | `2023` | 15 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_17902.1-2023_%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF_%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E5%B8%A6%E9%99%84%E5%BD%95%E7%9A%84%E6%95%B0%E5%AD%97%E7%AD%BE%E5%90%8D_%E7%AC%AC1%E9%83%A8%E5%88%86_%E6%A6%82%E8%BF%B0) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2017902.1-2023%20%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF%20%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E5%B8%A6%E9%99%84%E5%BD%95%E7%9A%84%E6%95%B0%E5%AD%97%E7%AD%BE%E5%90%8D%20%E7%AC%AC1%E9%83%A8%E5%88%86%20%E6%A6%82%E8%BF%B0.pdf) |
+| `GB/T 17903.1-2008` | 信息技术 安全技术 抗抵赖 第1部分:概述 | `2008` | 18 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_17903.1-2008_%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF_%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E6%8A%97%E6%8A%B5%E8%B5%96_%E7%AC%AC1%E9%83%A8%E5%88%86_%E6%A6%82%E8%BF%B0) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2017903.1-2008%20%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF%20%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E6%8A%97%E6%8A%B5%E8%B5%96%20%E7%AC%AC1%E9%83%A8%E5%88%86%EF%BC%9A%E6%A6%82%E8%BF%B0.pdf) |
+| `GB/T 17903.2-2021` | 信息技术 安全技术 抗抵赖 第2部分:采用对称技术的机制 | `2021` | 19 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_17903.2-2021_%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF_%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E6%8A%97%E6%8A%B5%E8%B5%96_%E7%AC%AC2%E9%83%A8%E5%88%86_%E9%87%87%E7%94%A8%E5%AF%B9%E7%A7%B0%E6%8A%80%E6%9C%AF%E7%9A%84%E6%9C%BA%E5%88%B6) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2017903.2-2021%20%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF%20%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E6%8A%97%E6%8A%B5%E8%B5%96%20%E7%AC%AC2%E9%83%A8%E5%88%86%EF%BC%9A%E9%87%87%E7%94%A8%E5%AF%B9%E7%A7%B0%E6%8A%80%E6%9C%AF%E7%9A%84%E6%9C%BA%E5%88%B6.pdf) |
+| `GB/T 17903.3-2008` | 信息技术 安全技术 抗抵赖 第3部分:采用非对称技术的机制 标准 | `2008` | 13 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_17903.3-2008_%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF_%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E6%8A%97%E6%8A%B5%E8%B5%96_%E7%AC%AC3%E9%83%A8%E5%88%86_%E9%87%87%E7%94%A8%E9%9D%9E%E5%AF%B9%E7%A7%B0%E6%8A%80%E6%9C%AF%E7%9A%84%E6%9C%BA%E5%88%B6_%E6%A0%87%E5%87%86) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2017903.3-2008%20%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF%20%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E6%8A%97%E6%8A%B5%E8%B5%96%20%E7%AC%AC3%E9%83%A8%E5%88%86%EF%BC%9A%E9%87%87%E7%94%A8%E9%9D%9E%E5%AF%B9%E7%A7%B0%E6%8A%80%E6%9C%AF%E7%9A%84%E6%9C%BA%E5%88%B6%20%E6%A0%87%E5%87%86.pdf) |
+| `GB/T 17964-2021` | 信息安全技术分组密码算法的工作模式 | `2021` | 41 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_17964-2021_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%E5%88%86%E7%BB%84%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E7%9A%84%E5%B7%A5%E4%BD%9C%E6%A8%A1%E5%BC%8F) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2017964-2021%20%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%E5%88%86%E7%BB%84%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E7%9A%84%E5%B7%A5%E4%BD%9C%E6%A8%A1%E5%BC%8F.pdf) |
+| `GB/T 18238.1-2000` | 信息技术 安全技术 散列函数 第1部分-概述 | `2000` | 7 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_18238.1-2000_%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF_%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E6%95%A3%E5%88%97%E5%87%BD%E6%95%B0_%E7%AC%AC1%E9%83%A8%E5%88%86-%E6%A6%82%E8%BF%B0) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2018238.1-2000%20%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF%20%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E6%95%A3%E5%88%97%E5%87%BD%E6%95%B0%20%E7%AC%AC1%E9%83%A8%E5%88%86-%E6%A6%82%E8%BF%B0.pdf) |
+| `GB/T 18238.2-2002` | 信息技术 安全技术 散列函数 第2部分-采用n位块密码的散列函数 | `2002` | 19 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_18238.2-2002_%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF_%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E6%95%A3%E5%88%97%E5%87%BD%E6%95%B0_%E7%AC%AC2%E9%83%A8%E5%88%86-%E9%87%87%E7%94%A8n%E4%BD%8D%E5%9D%97%E5%AF%86%E7%A0%81%E7%9A%84%E6%95%A3%E5%88%97%E5%87%BD%E6%95%B0) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2018238.2-2002%20%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF%20%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E6%95%A3%E5%88%97%E5%87%BD%E6%95%B0%20%E7%AC%AC2%E9%83%A8%E5%88%86-%E9%87%87%E7%94%A8n%E4%BD%8D%E5%9D%97%E5%AF%86%E7%A0%81%E7%9A%84%E6%95%A3%E5%88%97%E5%87%BD%E6%95%B0.pdf) |
+| `GB/T 18238.3-2002` | 信息技术 安全技术 散列函数 第3部分-专用散列函数 | `2002` | 52 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_18238.3-2002_%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF_%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E6%95%A3%E5%88%97%E5%87%BD%E6%95%B0_%E7%AC%AC3%E9%83%A8%E5%88%86-%E4%B8%93%E7%94%A8%E6%95%A3%E5%88%97%E5%87%BD%E6%95%B0) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2018238.3-2002%20%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF%20%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E6%95%A3%E5%88%97%E5%87%BD%E6%95%B0%20%E7%AC%AC3%E9%83%A8%E5%88%86-%E4%B8%93%E7%94%A8%E6%95%A3%E5%88%97%E5%87%BD%E6%95%B0.pdf) |
+| `GB/T 19713-2005` | 信息技术 安全技术 公钥基础设施在线证书状态协议 | `2005` | 16 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_19713-2005_%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF_%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E5%85%AC%E9%92%A5%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD%E5%9C%A8%E7%BA%BF%E8%AF%81%E4%B9%A6%E7%8A%B6%E6%80%81%E5%8D%8F%E8%AE%AE) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2019713-2005%20%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF%20%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E5%85%AC%E9%92%A5%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD%E5%9C%A8%E7%BA%BF%E8%AF%81%E4%B9%A6%E7%8A%B6%E6%80%81%E5%8D%8F%E8%AE%AE.pdf) |
+| `GB/T 19714-2005` | 信息技术 安全技术 公钥基础设施证书管理协议 | `2005` | 62 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_19714-2005_%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF_%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E5%85%AC%E9%92%A5%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD%E8%AF%81%E4%B9%A6%E7%AE%A1%E7%90%86%E5%8D%8F%E8%AE%AE) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2019714-2005%20%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF%20%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E5%85%AC%E9%92%A5%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD%E8%AF%81%E4%B9%A6%E7%AE%A1%E7%90%86%E5%8D%8F%E8%AE%AE.pdf) |
+| `GB/T 19771-2005` | 信息技术 安全技术 公钥基础设施 PKI 组件最小互操作规范 | `2005` | 74 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_19771-2005_%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF_%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E5%85%AC%E9%92%A5%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD_PKI_%E7%BB%84%E4%BB%B6%E6%9C%80%E5%B0%8F%E4%BA%92%E6%93%8D%E4%BD%9C%E8%A7%84%E8%8C%83) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2019771-2005%20%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF%20%20%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%20%E5%85%AC%E9%92%A5%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD%20%20PKI%20%20%E7%BB%84%E4%BB%B6%E6%9C%80%E5%B0%8F%E4%BA%92%E6%93%8D%E4%BD%9C%E8%A7%84%E8%8C%83.pdf) |
+| `GB/T 20518-2018` | 信息安全技术 公钥基础设施 数字证书格式 | `2018` | 56 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_20518-2018_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E5%85%AC%E9%92%A5%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD_%E6%95%B0%E5%AD%97%E8%AF%81%E4%B9%A6%E6%A0%BC%E5%BC%8F) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2020518-2018%20%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E5%85%AC%E9%92%A5%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD%20%E6%95%B0%E5%AD%97%E8%AF%81%E4%B9%A6%E6%A0%BC%E5%BC%8F.pdf) |
+| `GB/T 20520-2006` | 信息安全技术 公钥基础设施 时间戳规范 | `2006` | 17 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_20520-2006_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E5%85%AC%E9%92%A5%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD_%E6%97%B6%E9%97%B4%E6%88%B3%E8%A7%84%E8%8C%83) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2020520-2006%20%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%20%E5%85%AC%E9%92%A5%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD%20%20%E6%97%B6%E9%97%B4%E6%88%B3%E8%A7%84%E8%8C%83.pdf) |
+| `GB/T 21053-2023` | 信息安全技术 公钥基础设施 PKI系统安全技术要求 | `2023` | 22 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_21053-2023_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E5%85%AC%E9%92%A5%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD_PKI%E7%B3%BB%E7%BB%9F%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2021053-2023%20%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E5%85%AC%E9%92%A5%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD%20PKI%E7%B3%BB%E7%BB%9F%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82.pdf) |
+| `GB/T 21054-2023` | 信息安全技术 公钥基础设施 PKI系统安全测评方法 | `2023` | 31 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_21054-2023_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E5%85%AC%E9%92%A5%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD_PKI%E7%B3%BB%E7%BB%9F%E5%AE%89%E5%85%A8%E6%B5%8B%E8%AF%84%E6%96%B9%E6%B3%95) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2021054-2023%20%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%E3%80%80%E5%85%AC%E9%92%A5%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD%E3%80%80PKI%E7%B3%BB%E7%BB%9F%E5%AE%89%E5%85%A8%E6%B5%8B%E8%AF%84%E6%96%B9%E6%B3%95.pdf) |
+| `GB/T 21082.4-2007` | 银行业务 密钥管理(零售)第4部分-使用公开密钥密码的密钥管理技术 | `2007` | 21 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_21082.4-2007_%E9%93%B6%E8%A1%8C%E4%B8%9A%E5%8A%A1_%E5%AF%86%E9%92%A5%E7%AE%A1%E7%90%86_%E9%9B%B6%E5%94%AE_%E7%AC%AC4%E9%83%A8%E5%88%86-%E4%BD%BF%E7%94%A8%E5%85%AC%E5%BC%80%E5%AF%86%E9%92%A5%E5%AF%86%E7%A0%81%E7%9A%84%E5%AF%86%E9%92%A5%E7%AE%A1%E7%90%86%E6%8A%80%E6%9C%AF) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2021082.4-2007%20%E9%93%B6%E8%A1%8C%E4%B8%9A%E5%8A%A1%20%E5%AF%86%E9%92%A5%E7%AE%A1%E7%90%86%28%E9%9B%B6%E5%94%AE%29%E7%AC%AC4%E9%83%A8%E5%88%86-%E4%BD%BF%E7%94%A8%E5%85%AC%E5%BC%80%E5%AF%86%E9%92%A5%E5%AF%86%E7%A0%81%E7%9A%84%E5%AF%86%E9%92%A5%E7%AE%A1%E7%90%86%E6%8A%80%E6%9C%AF.pdf) |
+| `GB/T 25056-2018` | 信息安全技术 证书认证系统密码及其相关安全技术规范 | `2018` | 37 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_25056-2018_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E8%AF%81%E4%B9%A6%E8%AE%A4%E8%AF%81%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%8F%8A%E5%85%B6%E7%9B%B8%E5%85%B3%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2025056-2018%20%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E8%AF%81%E4%B9%A6%E8%AE%A4%E8%AF%81%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%8F%8A%E5%85%B6%E7%9B%B8%E5%85%B3%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83.pdf) |
+| `GB/T 25061-2020` | 信息安全技术 XML数字签名语法与处理规范 | `2020` | 62 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_25061-2020_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_XML%E6%95%B0%E5%AD%97%E7%AD%BE%E5%90%8D%E8%AF%AD%E6%B3%95%E4%B8%8E%E5%A4%84%E7%90%86%E8%A7%84%E8%8C%83) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2025061-2020%20%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20XML%E6%95%B0%E5%AD%97%E7%AD%BE%E5%90%8D%E8%AF%AD%E6%B3%95%E4%B8%8E%E5%A4%84%E7%90%86%E8%A7%84%E8%8C%83.pdf) |
+| `GB/T 25064-2010` | 信息安全技术 公钥基础设施 电子签名格式规范 | `2010` | 43 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_25064-2010_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E5%85%AC%E9%92%A5%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD_%E7%94%B5%E5%AD%90%E7%AD%BE%E5%90%8D%E6%A0%BC%E5%BC%8F%E8%A7%84%E8%8C%83) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2025064-2010%20%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%20%E5%85%AC%E9%92%A5%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD%20%20%E7%94%B5%E5%AD%90%E7%AD%BE%E5%90%8D%E6%A0%BC%E5%BC%8F%E8%A7%84%E8%8C%83.pdf) |
+| `GB/T 25065-2010` | 信息安全技术 公钥基础设施 签名生成应用程序的安全要求 | `2010` | 40 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_25065-2010_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E5%85%AC%E9%92%A5%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD_%E7%AD%BE%E5%90%8D%E7%94%9F%E6%88%90%E5%BA%94%E7%94%A8%E7%A8%8B%E5%BA%8F%E7%9A%84%E5%AE%89%E5%85%A8%E8%A6%81%E6%B1%82) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2025065-2010%20%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%20%E5%85%AC%E9%92%A5%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD%20%20%E7%AD%BE%E5%90%8D%E7%94%9F%E6%88%90%E5%BA%94%E7%94%A8%E7%A8%8B%E5%BA%8F%E7%9A%84%E5%AE%89%E5%85%A8%E8%A6%81%E6%B1%82.pdf) |
+| `GB/T 26855-2011` | 信息安全技术 公钥基础设施 证书策略与认证业务声明框架-国家标准、国标规范 | `2011` | 16 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_26855-2011_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E5%85%AC%E9%92%A5%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD_%E8%AF%81%E4%B9%A6%E7%AD%96%E7%95%A5%E4%B8%8E%E8%AE%A4%E8%AF%81%E4%B8%9A%E5%8A%A1%E5%A3%B0%E6%98%8E%E6%A1%86%E6%9E%B6-%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_%E5%9B%BD%E6%A0%87%E8%A7%84%E8%8C%83) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2026855-2011%20%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E5%85%AC%E9%92%A5%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD%20%E8%AF%81%E4%B9%A6%E7%AD%96%E7%95%A5%E4%B8%8E%E8%AE%A4%E8%AF%81%E4%B8%9A%E5%8A%A1%E5%A3%B0%E6%98%8E%E6%A1%86%E6%9E%B6-%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86%E3%80%81%E5%9B%BD%E6%A0%87%E8%A7%84%E8%8C%83.pdf) |
+| `GB/T 27909.2-2011` | 银行业务 密钥管理(零售) 第2部分 对称密码及其密钥管理和生命周期 | `2011` | 22 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_27909.2-2011_%E9%93%B6%E8%A1%8C%E4%B8%9A%E5%8A%A1_%E5%AF%86%E9%92%A5%E7%AE%A1%E7%90%86_%E9%9B%B6%E5%94%AE_%E7%AC%AC2%E9%83%A8%E5%88%86_%E5%AF%B9%E7%A7%B0%E5%AF%86%E7%A0%81%E5%8F%8A%E5%85%B6%E5%AF%86%E9%92%A5%E7%AE%A1%E7%90%86%E5%92%8C%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2027909.2-2011%20%E9%93%B6%E8%A1%8C%E4%B8%9A%E5%8A%A1%20%E5%AF%86%E9%92%A5%E7%AE%A1%E7%90%86%EF%BC%88%E9%9B%B6%E5%94%AE%EF%BC%89%20%E7%AC%AC2%E9%83%A8%E5%88%86%20%E5%AF%B9%E7%A7%B0%E5%AF%86%E7%A0%81%E5%8F%8A%E5%85%B6%E5%AF%86%E9%92%A5%E7%AE%A1%E7%90%86%E5%92%8C%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F.pdf) |
+| `GB/T 27909.3-2011` | 银行业务 密钥管理(零售) 第3部分 非对称密码系统及其密钥管理和生命周期 | `2011` | 21 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_27909.3-2011_%E9%93%B6%E8%A1%8C%E4%B8%9A%E5%8A%A1_%E5%AF%86%E9%92%A5%E7%AE%A1%E7%90%86_%E9%9B%B6%E5%94%AE_%E7%AC%AC3%E9%83%A8%E5%88%86_%E9%9D%9E%E5%AF%B9%E7%A7%B0%E5%AF%86%E7%A0%81%E7%B3%BB%E7%BB%9F%E5%8F%8A%E5%85%B6%E5%AF%86%E9%92%A5%E7%AE%A1%E7%90%86%E5%92%8C%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2027909.3-2011%20%E9%93%B6%E8%A1%8C%E4%B8%9A%E5%8A%A1%20%E5%AF%86%E9%92%A5%E7%AE%A1%E7%90%86%EF%BC%88%E9%9B%B6%E5%94%AE%EF%BC%89%20%E7%AC%AC3%E9%83%A8%E5%88%86%20%E9%9D%9E%E5%AF%B9%E7%A7%B0%E5%AF%86%E7%A0%81%E7%B3%BB%E7%BB%9F%E5%8F%8A%E5%85%B6%E5%AF%86%E9%92%A5%E7%AE%A1%E7%90%86%E5%92%8C%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F%20.pdf) |
+| `GB/T 28447-2012` | 信息安全技术 电子认证服务机构运营管理规范 | `2012` | 28 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_28447-2012_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E7%94%B5%E5%AD%90%E8%AE%A4%E8%AF%81%E6%9C%8D%E5%8A%A1%E6%9C%BA%E6%9E%84%E8%BF%90%E8%90%A5%E7%AE%A1%E7%90%86%E8%A7%84%E8%8C%83) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2028447-2012%20%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E7%94%B5%E5%AD%90%E8%AE%A4%E8%AF%81%E6%9C%8D%E5%8A%A1%E6%9C%BA%E6%9E%84%E8%BF%90%E8%90%A5%E7%AE%A1%E7%90%86%E8%A7%84%E8%8C%83.pdf) |
+| `GB/T 29241-2012` | 信息安全技术 公钥基础设施 PKI互操作性评估准则 | `2012` | 73 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_29241-2012_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E5%85%AC%E9%92%A5%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD_PKI%E4%BA%92%E6%93%8D%E4%BD%9C%E6%80%A7%E8%AF%84%E4%BC%B0%E5%87%86%E5%88%99) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2029241-2012%20%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%20%E5%85%AC%E9%92%A5%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD%20%20PKI%E4%BA%92%E6%93%8D%E4%BD%9C%E6%80%A7%E8%AF%84%E4%BC%B0%E5%87%86%E5%88%99.pdf) |
+| `GB/T 29243-2012` | 信息安全技术 数字证书代理认证路径构造和代理验证规范 | `2012` | 37 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_29243-2012_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E6%95%B0%E5%AD%97%E8%AF%81%E4%B9%A6%E4%BB%A3%E7%90%86%E8%AE%A4%E8%AF%81%E8%B7%AF%E5%BE%84%E6%9E%84%E9%80%A0%E5%92%8C%E4%BB%A3%E7%90%86%E9%AA%8C%E8%AF%81%E8%A7%84%E8%8C%83) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2029243-2012%20%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%20%E6%95%B0%E5%AD%97%E8%AF%81%E4%B9%A6%E4%BB%A3%E7%90%86%E8%AE%A4%E8%AF%81%E8%B7%AF%E5%BE%84%E6%9E%84%E9%80%A0%E5%92%8C%E4%BB%A3%E7%90%86%E9%AA%8C%E8%AF%81%E8%A7%84%E8%8C%83.pdf) |
+| `GB/T 29767-2013` | 信息安全技术 公钥基础设施 桥CA体系证书分级规范 | `2013` | 22 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_29767-2013_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E5%85%AC%E9%92%A5%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD_%E6%A1%A5CA%E4%BD%93%E7%B3%BB%E8%AF%81%E4%B9%A6%E5%88%86%E7%BA%A7%E8%A7%84%E8%8C%83) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2029767-2013%20%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E5%85%AC%E9%92%A5%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD%20%E6%A1%A5CA%E4%BD%93%E7%B3%BB%E8%AF%81%E4%B9%A6%E5%88%86%E7%BA%A7%E8%A7%84%E8%8C%83.pdf) |
+| `GB/T 29829-2022` | 信息安全技术 可信计算密码支撑平台功能与接口规范 | `2022` | 258 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_29829-2022_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E5%8F%AF%E4%BF%A1%E8%AE%A1%E7%AE%97%E5%AF%86%E7%A0%81%E6%94%AF%E6%92%91%E5%B9%B3%E5%8F%B0%E5%8A%9F%E8%83%BD%E4%B8%8E%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2029829-2022%20%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E5%8F%AF%E4%BF%A1%E8%AE%A1%E7%AE%97%E5%AF%86%E7%A0%81%E6%94%AF%E6%92%91%E5%B9%B3%E5%8F%B0%E5%8A%9F%E8%83%BD%E4%B8%8E%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83.pdf) |
+| `GB/T 30272-2021` | 信息安全技术 公钥基础设施 标准符合性测评 | `2021` | 44 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_30272-2021_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E5%85%AC%E9%92%A5%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD_%E6%A0%87%E5%87%86%E7%AC%A6%E5%90%88%E6%80%A7%E6%B5%8B%E8%AF%84) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2030272-2021%20%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E5%85%AC%E9%92%A5%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD%20%E6%A0%87%E5%87%86%E7%AC%A6%E5%90%88%E6%80%A7%E6%B5%8B%E8%AF%84.pdf) |
+| `GB/T 31503-2015` | 信息安全技术电子文档加密与签名消息语法 | `2015` | 38 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_31503-2015_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%E7%94%B5%E5%AD%90%E6%96%87%E6%A1%A3%E5%8A%A0%E5%AF%86%E4%B8%8E%E7%AD%BE%E5%90%8D%E6%B6%88%E6%81%AF%E8%AF%AD%E6%B3%95) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2031503-2015%20%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%E7%94%B5%E5%AD%90%E6%96%87%E6%A1%A3%E5%8A%A0%E5%AF%86%E4%B8%8E%E7%AD%BE%E5%90%8D%E6%B6%88%E6%81%AF%E8%AF%AD%E6%B3%95.pdf) |
+| `GB/T 31508-2015` | 信息安全技术 公钥基础设施数字证书策略分类分级规范 | `2015` | 48 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_31508-2015_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E5%85%AC%E9%92%A5%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD%E6%95%B0%E5%AD%97%E8%AF%81%E4%B9%A6%E7%AD%96%E7%95%A5%E5%88%86%E7%B1%BB%E5%88%86%E7%BA%A7%E8%A7%84%E8%8C%83) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2031508-2015%20%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E5%85%AC%E9%92%A5%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD%E6%95%B0%E5%AD%97%E8%AF%81%E4%B9%A6%E7%AD%96%E7%95%A5%E5%88%86%E7%B1%BB%E5%88%86%E7%BA%A7%E8%A7%84%E8%8C%83.pdf) |
+| `GB/T 32213-2015` | 信息安全技术 公钥基础设施 远程口令鉴别与密钥建立规范 | `2015` | 40 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_32213-2015_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E5%85%AC%E9%92%A5%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD_%E8%BF%9C%E7%A8%8B%E5%8F%A3%E4%BB%A4%E9%89%B4%E5%88%AB%E4%B8%8E%E5%AF%86%E9%92%A5%E5%BB%BA%E7%AB%8B%E8%A7%84%E8%8C%83) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2032213-2015%20%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%20%E5%85%AC%E9%92%A5%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD%20%20%E8%BF%9C%E7%A8%8B%E5%8F%A3%E4%BB%A4%E9%89%B4%E5%88%AB%E4%B8%8E%E5%AF%86%E9%92%A5%E5%BB%BA%E7%AB%8B%E8%A7%84%E8%8C%83.pdf) |
+| `GB/T 32905-2016` | 信息安全技术 SM3密码杂凑算法 | `2016` | 16 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_32905-2016_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_SM3%E5%AF%86%E7%A0%81%E6%9D%82%E5%87%91%E7%AE%97%E6%B3%95) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2032905-2016%20%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20SM3%E5%AF%86%E7%A0%81%E6%9D%82%E5%87%91%E7%AE%97%E6%B3%95.pdf) |
+| `GB/T 32907-2016` | 信息安全技术 SM4分组密码算法 | `2016` | 9 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_32907-2016_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_SM4%E5%88%86%E7%BB%84%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2032907-2016%20%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20SM4%E5%88%86%E7%BB%84%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95.pdf) |
+| `GB/T 32915-2016` | 信息安全技术 二元序列随机性检测方法 | `2016` | 23 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_32915-2016_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E4%BA%8C%E5%85%83%E5%BA%8F%E5%88%97%E9%9A%8F%E6%9C%BA%E6%80%A7%E6%A3%80%E6%B5%8B%E6%96%B9%E6%B3%95) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2032915-2016%20%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E4%BA%8C%E5%85%83%E5%BA%8F%E5%88%97%E9%9A%8F%E6%9C%BA%E6%80%A7%E6%A3%80%E6%B5%8B%E6%96%B9%E6%B3%95.pdf) |
+| `GB/T 32918.1-2016` | 信息安全技术 SM2椭圆曲线公钥密码算法第1部分: 总则 | `2016` | 46 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_32918.1-2016_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_SM2%E6%A4%AD%E5%9C%86%E6%9B%B2%E7%BA%BF%E5%85%AC%E9%92%A5%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E7%AC%AC1%E9%83%A8%E5%88%86_%E6%80%BB%E5%88%99) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2032918.1-2016%20%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20SM2%E6%A4%AD%E5%9C%86%E6%9B%B2%E7%BA%BF%E5%85%AC%E9%92%A5%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E7%AC%AC1%E9%83%A8%E5%88%86%EF%BC%9A%20%E6%80%BB%E5%88%99.pdf) |
+| `GB/T 32918.2-2016` | 信息安全技术 SM2椭圆曲线公钥密码算法第2部分:数字签名算法 | `2016` | 16 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_32918.2-2016_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_SM2%E6%A4%AD%E5%9C%86%E6%9B%B2%E7%BA%BF%E5%85%AC%E9%92%A5%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E7%AC%AC2%E9%83%A8%E5%88%86_%E6%95%B0%E5%AD%97%E7%AD%BE%E5%90%8D%E7%AE%97%E6%B3%95) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2032918.2-2016%20%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20SM2%E6%A4%AD%E5%9C%86%E6%9B%B2%E7%BA%BF%E5%85%AC%E9%92%A5%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E7%AC%AC2%E9%83%A8%E5%88%86%EF%BC%9A%E6%95%B0%E5%AD%97%E7%AD%BE%E5%90%8D%E7%AE%97%E6%B3%95.pdf) |
+| `GB/T 32918.3-2016` | 信息安全技术 SM2椭圆曲线公钥密码算法第3部分:密钥交换协议 | `2016` | 18 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_32918.3-2016_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_SM2%E6%A4%AD%E5%9C%86%E6%9B%B2%E7%BA%BF%E5%85%AC%E9%92%A5%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E7%AC%AC3%E9%83%A8%E5%88%86_%E5%AF%86%E9%92%A5%E4%BA%A4%E6%8D%A2%E5%8D%8F%E8%AE%AE) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2032918.3-2016%20%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20SM2%E6%A4%AD%E5%9C%86%E6%9B%B2%E7%BA%BF%E5%85%AC%E9%92%A5%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E7%AC%AC3%E9%83%A8%E5%88%86%EF%BC%9A%E5%AF%86%E9%92%A5%E4%BA%A4%E6%8D%A2%E5%8D%8F%E8%AE%AE.pdf) |
+| `GB/T 32918.4-2016` | 信息安全技术 SM2椭圆曲线公钥密码算法第4部分:公钥加密算法 | `2016` | 17 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_32918.4-2016_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_SM2%E6%A4%AD%E5%9C%86%E6%9B%B2%E7%BA%BF%E5%85%AC%E9%92%A5%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E7%AC%AC4%E9%83%A8%E5%88%86_%E5%85%AC%E9%92%A5%E5%8A%A0%E5%AF%86%E7%AE%97%E6%B3%95) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2032918.4-2016%20%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20SM2%E6%A4%AD%E5%9C%86%E6%9B%B2%E7%BA%BF%E5%85%AC%E9%92%A5%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E7%AC%AC4%E9%83%A8%E5%88%86%EF%BC%9A%E5%85%AC%E9%92%A5%E5%8A%A0%E5%AF%86%E7%AE%97%E6%B3%95.pdf) |
+| `GB/T 32918.5-2017` | 信息安全技术 SM2椭圆曲线公钥密码算法第5部分:参数定义 | `2017` | 16 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_32918.5-2017_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_SM2%E6%A4%AD%E5%9C%86%E6%9B%B2%E7%BA%BF%E5%85%AC%E9%92%A5%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E7%AC%AC5%E9%83%A8%E5%88%86_%E5%8F%82%E6%95%B0%E5%AE%9A%E4%B9%89) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2032918.5-2017%20%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20SM2%E6%A4%AD%E5%9C%86%E6%9B%B2%E7%BA%BF%E5%85%AC%E9%92%A5%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E7%AC%AC5%E9%83%A8%E5%88%86%EF%BC%9A%E5%8F%82%E6%95%B0%E5%AE%9A%E4%B9%89.pdf) |
+| `GB/T 33133.1-2016` | 信息安全技术 祖冲之序列密码算法 第1部分_算法描述 | `2016` | 17 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_33133.1-2016_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E7%A5%96%E5%86%B2%E4%B9%8B%E5%BA%8F%E5%88%97%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95_%E7%AC%AC1%E9%83%A8%E5%88%86_%E7%AE%97%E6%B3%95%E6%8F%8F%E8%BF%B0) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2033133.1-2016%20%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E7%A5%96%E5%86%B2%E4%B9%8B%E5%BA%8F%E5%88%97%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%20%E7%AC%AC1%E9%83%A8%E5%88%86_%E7%AE%97%E6%B3%95%E6%8F%8F%E8%BF%B0.pdf) |
+| `GB/T 33133.2-2021` | 信息安全技术祖冲之序列密码算法第2部分:保密性算法 | `2021` | 11 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_33133.2-2021_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%E7%A5%96%E5%86%B2%E4%B9%8B%E5%BA%8F%E5%88%97%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E7%AC%AC2%E9%83%A8%E5%88%86_%E4%BF%9D%E5%AF%86%E6%80%A7%E7%AE%97%E6%B3%95) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2033133.2-2021%20%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%E7%A5%96%E5%86%B2%E4%B9%8B%E5%BA%8F%E5%88%97%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E7%AC%AC2%E9%83%A8%E5%88%86%EF%BC%9A%E4%BF%9D%E5%AF%86%E6%80%A7%E7%AE%97%E6%B3%95.pdf) |
+| `GB/T 33133.3-2021` | 信息安全技术祖冲之序列密码算法第3部分:完整性算法 | `2021` | 11 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_33133.3-2021_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%E7%A5%96%E5%86%B2%E4%B9%8B%E5%BA%8F%E5%88%97%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E7%AC%AC3%E9%83%A8%E5%88%86_%E5%AE%8C%E6%95%B4%E6%80%A7%E7%AE%97%E6%B3%95) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2033133.3-2021%20%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%E7%A5%96%E5%86%B2%E4%B9%8B%E5%BA%8F%E5%88%97%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E7%AC%AC3%E9%83%A8%E5%88%86%EF%BC%9A%E5%AE%8C%E6%95%B4%E6%80%A7%E7%AE%97%E6%B3%95.pdf) |
+| `GB/T 33560-2017` | 信息安全技术 密码应用标识规范 | `2017` | 23 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_33560-2017_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%A0%87%E8%AF%86%E8%A7%84%E8%8C%83) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2033560-2017%20%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%A0%87%E8%AF%86%E8%A7%84%E8%8C%83.pdf) |
+| `GB/T 34953.1-2017` | 信息技术 安全技术 匿名实体鉴别 第1部分:总则 | `2017` | 10 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_34953.1-2017_%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF_%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E5%8C%BF%E5%90%8D%E5%AE%9E%E4%BD%93%E9%89%B4%E5%88%AB_%E7%AC%AC1%E9%83%A8%E5%88%86_%E6%80%BB%E5%88%99) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2034953.1-2017%20%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF%20%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E5%8C%BF%E5%90%8D%E5%AE%9E%E4%BD%93%E9%89%B4%E5%88%AB%20%E7%AC%AC1%E9%83%A8%E5%88%86%EF%BC%9A%E6%80%BB%E5%88%99.pdf) |
+| `GB/T 34953.2-2018` | 信息技术 安全技术 匿名实体鉴别 第2部分:基于群组公钥签名的机制 | `2018` | 48 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_34953.2-2018_%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF_%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E5%8C%BF%E5%90%8D%E5%AE%9E%E4%BD%93%E9%89%B4%E5%88%AB_%E7%AC%AC2%E9%83%A8%E5%88%86_%E5%9F%BA%E4%BA%8E%E7%BE%A4%E7%BB%84%E5%85%AC%E9%92%A5%E7%AD%BE%E5%90%8D%E7%9A%84%E6%9C%BA%E5%88%B6) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2034953.2-2018%20%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF%20%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E5%8C%BF%E5%90%8D%E5%AE%9E%E4%BD%93%E9%89%B4%E5%88%AB%20%E7%AC%AC2%E9%83%A8%E5%88%86%EF%BC%9A%E5%9F%BA%E4%BA%8E%E7%BE%A4%E7%BB%84%E5%85%AC%E9%92%A5%E7%AD%BE%E5%90%8D%E7%9A%84%E6%9C%BA%E5%88%B6.pdf) |
+| `GB/T 34953.4-2020` | 信息技术 安全技术 匿名实体鉴别 第4部分:基于弱秘密的机制 | `2020` | 18 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_34953.4-2020_%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF_%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E5%8C%BF%E5%90%8D%E5%AE%9E%E4%BD%93%E9%89%B4%E5%88%AB_%E7%AC%AC4%E9%83%A8%E5%88%86_%E5%9F%BA%E4%BA%8E%E5%BC%B1%E7%A7%98%E5%AF%86%E7%9A%84%E6%9C%BA%E5%88%B6) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2034953.4-2020%20%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF%20%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E5%8C%BF%E5%90%8D%E5%AE%9E%E4%BD%93%E9%89%B4%E5%88%AB%20%E7%AC%AC4%E9%83%A8%E5%88%86%EF%BC%9A%E5%9F%BA%E4%BA%8E%E5%BC%B1%E7%A7%98%E5%AF%86%E7%9A%84%E6%9C%BA%E5%88%B6.pdf) |
+| `GB/T 35275-2017` | 信息安全技术 SM2密码算法加密签名消息语法规范 | `2017` | 12 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_35275-2017_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_SM2%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E5%8A%A0%E5%AF%86%E7%AD%BE%E5%90%8D%E6%B6%88%E6%81%AF%E8%AF%AD%E6%B3%95%E8%A7%84%E8%8C%83) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2035275-2017%20%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20SM2%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E5%8A%A0%E5%AF%86%E7%AD%BE%E5%90%8D%E6%B6%88%E6%81%AF%E8%AF%AD%E6%B3%95%E8%A7%84%E8%8C%83.pdf) |
+| `GB/T 35276-2017` | 信息安全技术 SM2密码算法使用规范 | `2017` | 11 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_35276-2017_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_SM2%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E4%BD%BF%E7%94%A8%E8%A7%84%E8%8C%83) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2035276-2017%20%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20SM2%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E4%BD%BF%E7%94%A8%E8%A7%84%E8%8C%83.pdf) |
+| `GB/T 35285-2017` | 信息安全技术 公钥基础设施基于数字证书的可靠电子签名生成及验证技技术要求 | `2017` | 14 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_35285-2017_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E5%85%AC%E9%92%A5%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD%E5%9F%BA%E4%BA%8E%E6%95%B0%E5%AD%97%E8%AF%81%E4%B9%A6%E7%9A%84%E5%8F%AF%E9%9D%A0%E7%94%B5%E5%AD%90%E7%AD%BE%E5%90%8D%E7%94%9F%E6%88%90%E5%8F%8A%E9%AA%8C%E8%AF%81%E6%8A%80%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2035285-2017%20%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E5%85%AC%E9%92%A5%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD%E5%9F%BA%E4%BA%8E%E6%95%B0%E5%AD%97%E8%AF%81%E4%B9%A6%E7%9A%84%E5%8F%AF%E9%9D%A0%E7%94%B5%E5%AD%90%E7%AD%BE%E5%90%8D%E7%94%9F%E6%88%90%E5%8F%8A%E9%AA%8C%E8%AF%81%E6%8A%80%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82.pdf) |
+| `GB/T 35291-2017` | 信息安全技术 智能密码钥匙应用接口规范 | `2017` | 52 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_35291-2017_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E6%99%BA%E8%83%BD%E5%AF%86%E7%A0%81%E9%92%A5%E5%8C%99%E5%BA%94%E7%94%A8%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2035291-2017%20%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E6%99%BA%E8%83%BD%E5%AF%86%E7%A0%81%E9%92%A5%E5%8C%99%E5%BA%94%E7%94%A8%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83.pdf) |
+| `GB/T 36322-2018` | 信息安全技术 密码设备应用接口规范 | `2018` | 43 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_36322-2018_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E5%AF%86%E7%A0%81%E8%AE%BE%E5%A4%87%E5%BA%94%E7%94%A8%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2036322-2018%20%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E5%AF%86%E7%A0%81%E8%AE%BE%E5%A4%87%E5%BA%94%E7%94%A8%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83.pdf) |
+| `GB/T 36624-2018` | 信息技术 安全技术 可鉴别的加密机制 | `2018` | 23 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_36624-2018_%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF_%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E5%8F%AF%E9%89%B4%E5%88%AB%E7%9A%84%E5%8A%A0%E5%AF%86%E6%9C%BA%E5%88%B6) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2036624-2018%20%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF%20%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E5%8F%AF%E9%89%B4%E5%88%AB%E7%9A%84%E5%8A%A0%E5%AF%86%E6%9C%BA%E5%88%B6.pdf) |
+| `GB/T 36631-2018` | 信息安全技术 时间戳策略和时间戳业务操作规则 | `2018` | 10 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_36631-2018_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E6%97%B6%E9%97%B4%E6%88%B3%E7%AD%96%E7%95%A5%E5%92%8C%E6%97%B6%E9%97%B4%E6%88%B3%E4%B8%9A%E5%8A%A1%E6%93%8D%E4%BD%9C%E8%A7%84%E5%88%99) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2036631-2018%20%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E6%97%B6%E9%97%B4%E6%88%B3%E7%AD%96%E7%95%A5%E5%92%8C%E6%97%B6%E9%97%B4%E6%88%B3%E4%B8%9A%E5%8A%A1%E6%93%8D%E4%BD%9C%E8%A7%84%E5%88%99.pdf) |
+| `GB/T 36644-2018` | 信息安全技术 数字签名应用安全证明获取方法 | `2018` | 29 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_36644-2018_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E6%95%B0%E5%AD%97%E7%AD%BE%E5%90%8D%E5%BA%94%E7%94%A8%E5%AE%89%E5%85%A8%E8%AF%81%E6%98%8E%E8%8E%B7%E5%8F%96%E6%96%B9%E6%B3%95) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2036644-2018%20%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E6%95%B0%E5%AD%97%E7%AD%BE%E5%90%8D%E5%BA%94%E7%94%A8%E5%AE%89%E5%85%A8%E8%AF%81%E6%98%8E%E8%8E%B7%E5%8F%96%E6%96%B9%E6%B3%95.pdf) |
+| `GB/T 37033.1-2018` | 信息安全技术 射频识别系统密码应用技术要求 第1部分:密码安全保护框架及安全级别 | `2018` | 19 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_37033.1-2018%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E5%B0%84%E9%A2%91%E8%AF%86%E5%88%AB%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82_%E7%AC%AC1%E9%83%A8%E5%88%86_%E5%AF%86%E7%A0%81%E5%AE%89%E5%85%A8%E4%BF%9D%E6%8A%A4%E6%A1%86%E6%9E%B6%E5%8F%8A%E5%AE%89%E5%85%A8%E7%BA%A7%E5%88%AB) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2037033.1-2018%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E5%B0%84%E9%A2%91%E8%AF%86%E5%88%AB%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82%20%E7%AC%AC1%E9%83%A8%E5%88%86%EF%BC%9A%E5%AF%86%E7%A0%81%E5%AE%89%E5%85%A8%E4%BF%9D%E6%8A%A4%E6%A1%86%E6%9E%B6%E5%8F%8A%E5%AE%89%E5%85%A8%E7%BA%A7%E5%88%AB.pdf) |
+| `GB/T 37033.2-2018` | 信息安全技术 射频识别系统密码应用技术要求 第2部分:电子标签与读写器及其通信密码应用技术要求 | `2018` | 35 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_37033.2-2018%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E5%B0%84%E9%A2%91%E8%AF%86%E5%88%AB%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82_%E7%AC%AC2%E9%83%A8%E5%88%86_%E7%94%B5%E5%AD%90%E6%A0%87%E7%AD%BE%E4%B8%8E%E8%AF%BB%E5%86%99%E5%99%A8%E5%8F%8A%E5%85%B6%E9%80%9A%E4%BF%A1%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2037033.2-2018%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E5%B0%84%E9%A2%91%E8%AF%86%E5%88%AB%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82%20%E7%AC%AC2%E9%83%A8%E5%88%86%EF%BC%9A%E7%94%B5%E5%AD%90%E6%A0%87%E7%AD%BE%E4%B8%8E%E8%AF%BB%E5%86%99%E5%99%A8%E5%8F%8A%E5%85%B6%E9%80%9A%E4%BF%A1%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82.pdf) |
+| `GB/T 37033.3-2018` | 信息安全技术 射频识别系统密码应用技术要求 第3部分:密钥管理技术要求 | `2018` | 15 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_37033.3-2018%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E5%B0%84%E9%A2%91%E8%AF%86%E5%88%AB%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82_%E7%AC%AC3%E9%83%A8%E5%88%86_%E5%AF%86%E9%92%A5%E7%AE%A1%E7%90%86%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2037033.3-2018%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E5%B0%84%E9%A2%91%E8%AF%86%E5%88%AB%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82%20%E7%AC%AC3%E9%83%A8%E5%88%86%EF%BC%9A%E5%AF%86%E9%92%A5%E7%AE%A1%E7%90%86%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82.pdf) |
+| `GB/T 37092-2018` | 信息安全技术 密码模块安全要求 | `2018` | 51 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_37092-2018%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E5%AF%86%E7%A0%81%E6%A8%A1%E5%9D%97%E5%AE%89%E5%85%A8%E8%A6%81%E6%B1%82) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2037092-2018%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E5%AF%86%E7%A0%81%E6%A8%A1%E5%9D%97%E5%AE%89%E5%85%A8%E8%A6%81%E6%B1%82.pdf) |
+| `GB/T 38540-2020` | 信息安全技术 安全电子签章密码技术规范 | `2020` | 12 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_38540-2020%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E5%AE%89%E5%85%A8%E7%94%B5%E5%AD%90%E7%AD%BE%E7%AB%A0%E5%AF%86%E7%A0%81%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2038540-2020%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E5%AE%89%E5%85%A8%E7%94%B5%E5%AD%90%E7%AD%BE%E7%AB%A0%E5%AF%86%E7%A0%81%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83.pdf) |
+| `GB/T 38541-2020` | 信息安全技术 电子文件密码应用指南 | `2020` | 16 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_38541-2020%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E7%94%B5%E5%AD%90%E6%96%87%E4%BB%B6%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8C%87%E5%8D%97) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2038541-2020%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E7%94%B5%E5%AD%90%E6%96%87%E4%BB%B6%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8C%87%E5%8D%97.pdf) |
+| `GB/T 38556-2020` | 信息安全技术 动态口令密码应用技术规范 | `2020` | 47 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_38556-2020%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E5%8A%A8%E6%80%81%E5%8F%A3%E4%BB%A4%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2038556-2020%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E5%8A%A8%E6%80%81%E5%8F%A3%E4%BB%A4%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83.pdf) |
+| `GB/T 38625-2020` | 信息安全技术密码模块安全检测要求 | `2020` | 147 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_38625-2020_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%E5%AF%86%E7%A0%81%E6%A8%A1%E5%9D%97%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E8%A6%81%E6%B1%82) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2038625-2020%20%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%E5%AF%86%E7%A0%81%E6%A8%A1%E5%9D%97%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E8%A6%81%E6%B1%82.pdf) |
+| `GB/T 38626-2020` | 信息安全技术智能联网设备口令保护指南 | `2020` | 9 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_38626-2020%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%E6%99%BA%E8%83%BD%E8%81%94%E7%BD%91%E8%AE%BE%E5%A4%87%E5%8F%A3%E4%BB%A4%E4%BF%9D%E6%8A%A4%E6%8C%87%E5%8D%97) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2038626-2020%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%E6%99%BA%E8%83%BD%E8%81%94%E7%BD%91%E8%AE%BE%E5%A4%87%E5%8F%A3%E4%BB%A4%E4%BF%9D%E6%8A%A4%E6%8C%87%E5%8D%97%C2%8D%C2%97.pdf) |
+| `GB/T 38629-2020` | 信息安全技术 签名验签服务器技术规范 | `2020` | 25 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_38629-2020_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E7%AD%BE%E5%90%8D%E9%AA%8C%E7%AD%BE%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2038629-2020%20%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E7%AD%BE%E5%90%8D%E9%AA%8C%E7%AD%BE%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83.pdf) |
+| `GB/T 38635.1-2020` | 信息安全技术 SM9标识密码算法 第1部分:总则 | `2020` | 43 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_38635.1-2020%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_SM9%E6%A0%87%E8%AF%86%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95_%E7%AC%AC1%E9%83%A8%E5%88%86_%E6%80%BB%E5%88%99) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2038635.1-2020%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20SM9%E6%A0%87%E8%AF%86%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%20%E7%AC%AC1%E9%83%A8%E5%88%86%EF%BC%9A%E6%80%BB%E5%88%99.pdf) |
+| `GB/T 38635.2-2020` | 信息安全技术 SM9标识密码算法 第2部分:算法 | `2020` | 41 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_38635.2-2020%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_SM9%E6%A0%87%E8%AF%86%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95_%E7%AC%AC2%E9%83%A8%E5%88%86_%E7%AE%97%E6%B3%95) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2038635.2-2020%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20SM9%E6%A0%87%E8%AF%86%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%20%E7%AC%AC2%E9%83%A8%E5%88%86%EF%BC%9A%E7%AE%97%E6%B3%95.pdf) |
+| `GB/T 38636-2020` | 信息安全技术 传输层密码协议(TLCP) | `2020` | 34 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_38636-2020_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E4%BC%A0%E8%BE%93%E5%B1%82%E5%AF%86%E7%A0%81%E5%8D%8F%E8%AE%AE_TLCP) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2038636-2020%20%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E4%BC%A0%E8%BE%93%E5%B1%82%E5%AF%86%E7%A0%81%E5%8D%8F%E8%AE%AE%28TLCP%29.pdf) |
+| `GB/T 38647.1-2020` | 信息技术 安全技术 匿名数字签名 第1部分:总则 | `2020` | 24 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_38647.1-2020_%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF_%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E5%8C%BF%E5%90%8D%E6%95%B0%E5%AD%97%E7%AD%BE%E5%90%8D_%E7%AC%AC1%E9%83%A8%E5%88%86_%E6%80%BB%E5%88%99) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2038647.1-2020%20%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF%20%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E5%8C%BF%E5%90%8D%E6%95%B0%E5%AD%97%E7%AD%BE%E5%90%8D%20%E7%AC%AC1%E9%83%A8%E5%88%86%EF%BC%9A%E6%80%BB%E5%88%99.pdf) |
+| `GB/T 38647.2-2020` | 信息技术 安全技术 匿名数字签名 第2部分:采用群组公钥的机制 | `2020` | 105 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_38647.2-2020_%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF_%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E5%8C%BF%E5%90%8D%E6%95%B0%E5%AD%97%E7%AD%BE%E5%90%8D_%E7%AC%AC2%E9%83%A8%E5%88%86_%E9%87%87%E7%94%A8%E7%BE%A4%E7%BB%84%E5%85%AC%E9%92%A5%E7%9A%84%E6%9C%BA%E5%88%B6) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2038647.2-2020%20%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF%20%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E5%8C%BF%E5%90%8D%E6%95%B0%E5%AD%97%E7%AD%BE%E5%90%8D%20%E7%AC%AC2%E9%83%A8%E5%88%86%EF%BC%9A%E9%87%87%E7%94%A8%E7%BE%A4%E7%BB%84%E5%85%AC%E9%92%A5%E7%9A%84%E6%9C%BA%E5%88%B6.pdf) |
+| `GB/T 39786-2021` | 信息系统密码应用基本要求 | `2021` | 20 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_39786-2021_%E4%BF%A1%E6%81%AF%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E5%9F%BA%E6%9C%AC%E8%A6%81%E6%B1%82) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2039786-2021%20%E4%BF%A1%E6%81%AF%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E5%9F%BA%E6%9C%AC%E8%A6%81%E6%B1%82.pdf) |
+| `GB/T 40018-2021` | 信息安全技术基于多信道的证书申请和应用协议 | `2021` | 24 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_40018-2021_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%E5%9F%BA%E4%BA%8E%E5%A4%9A%E4%BF%A1%E9%81%93%E7%9A%84%E8%AF%81%E4%B9%A6%E7%94%B3%E8%AF%B7%E5%92%8C%E5%BA%94%E7%94%A8%E5%8D%8F%E8%AE%AE) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2040018-2021%20%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%E5%9F%BA%E4%BA%8E%E5%A4%9A%E4%BF%A1%E9%81%93%E7%9A%84%E8%AF%81%E4%B9%A6%E7%94%B3%E8%AF%B7%E5%92%8C%E5%BA%94%E7%94%A8%E5%8D%8F%E8%AE%AE.pdf) |
+| `GB/T 40650-2021` | 信息安全技术 可信计算规范 可信平台控制模块 | `2021` | 13 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_40650-2021_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E5%8F%AF%E4%BF%A1%E8%AE%A1%E7%AE%97%E8%A7%84%E8%8C%83_%E5%8F%AF%E4%BF%A1%E5%B9%B3%E5%8F%B0%E6%8E%A7%E5%88%B6%E6%A8%A1%E5%9D%97) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2040650-2021%20%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E5%8F%AF%E4%BF%A1%E8%AE%A1%E7%AE%97%E8%A7%84%E8%8C%83%20%E5%8F%AF%E4%BF%A1%E5%B9%B3%E5%8F%B0%E6%8E%A7%E5%88%B6%E6%A8%A1%E5%9D%97.pdf) |
+| `GB/T 41388-2022` | 信息安全技术 可信执行环境 基本安全规范 | `2022` | 25 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_41388-2022_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E5%8F%AF%E4%BF%A1%E6%89%A7%E8%A1%8C%E7%8E%AF%E5%A2%83_%E5%9F%BA%E6%9C%AC%E5%AE%89%E5%85%A8%E8%A7%84%E8%8C%83) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2041388-2022%20%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E5%8F%AF%E4%BF%A1%E6%89%A7%E8%A1%8C%E7%8E%AF%E5%A2%83%20%E5%9F%BA%E6%9C%AC%E5%AE%89%E5%85%A8%E8%A7%84%E8%8C%83.pdf) |
+| `GB/T 41389-2022` | 信息安全技术 SM9密码算法使用规范 | `2022` | 21 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_41389-2022_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_SM9%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E4%BD%BF%E7%94%A8%E8%A7%84%E8%8C%83) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2041389-2022%20%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20SM9%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E4%BD%BF%E7%94%A8%E8%A7%84%E8%8C%83.pdf) |
+| `GB/T 42570-2023` | 信息安全技术 区块链技术安全框架 | `2023` | 25 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_42570-2023_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E5%8C%BA%E5%9D%97%E9%93%BE%E6%8A%80%E6%9C%AF%E5%AE%89%E5%85%A8%E6%A1%86%E6%9E%B6) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2042570-2023%20%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E5%8C%BA%E5%9D%97%E9%93%BE%E6%8A%80%E6%9C%AF%E5%AE%89%E5%85%A8%E6%A1%86%E6%9E%B6.pdf) |
+| `GB/T 42571-2023` | 信息安全技术 区块链信息服务安全规范 | `2023` | 36 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_42571-2023_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E5%8C%BA%E5%9D%97%E9%93%BE%E4%BF%A1%E6%81%AF%E6%9C%8D%E5%8A%A1%E5%AE%89%E5%85%A8%E8%A7%84%E8%8C%83) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2042571-2023%20%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E5%8C%BA%E5%9D%97%E9%93%BE%E4%BF%A1%E6%81%AF%E6%9C%8D%E5%8A%A1%E5%AE%89%E5%85%A8%E8%A7%84%E8%8C%83.pdf) |
+| `GB/T 42589-2023` | 信息安全技术 电子凭据服务安全规范 | `2023` | 31 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_42589-2023_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E7%94%B5%E5%AD%90%E5%87%AD%E6%8D%AE%E6%9C%8D%E5%8A%A1%E5%AE%89%E5%85%A8%E8%A7%84%E8%8C%83) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2042589-2023%20%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E7%94%B5%E5%AD%90%E5%87%AD%E6%8D%AE%E6%9C%8D%E5%8A%A1%E5%AE%89%E5%85%A8%E8%A7%84%E8%8C%83.pdf) |
+| `GB/T 43206-2023` | 信息安全技术 信息系统密码应用测评要求 | `2023` | 44 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_43206-2023_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E4%BF%A1%E6%81%AF%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%B5%8B%E8%AF%84%E8%A6%81%E6%B1%82) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2043206-2023%20%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E4%BF%A1%E6%81%AF%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%B5%8B%E8%AF%84%E8%A6%81%E6%B1%82.pdf) |
+| `GB/T 43207-2023` | 信息安全技术 信息系统密码应用设计指南 | `2023` | 17 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_43207-2023_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E4%BF%A1%E6%81%AF%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E6%8C%87%E5%8D%97) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2043207-2023%20%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E4%BF%A1%E6%81%AF%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E8%AE%BE%E8%AE%A1%E6%8C%87%E5%8D%97.pdf) |
+| `GB/T 43578-2023` | 信息安全技术 通用密码服务接口规范 | `2023` | 95 页 | [在线阅读](https://bz.gmkit.cn/doc/GBT_%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86_GBT_43578-2023_%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF_%E9%80%9A%E7%94%A8%E5%AF%86%E7%A0%81%E6%9C%8D%E5%8A%A1%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83) · [仓库 PDF](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86/GBT%2043578-2023%20%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%20%E9%80%9A%E7%94%A8%E5%AF%86%E7%A0%81%E6%9C%8D%E5%8A%A1%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83.pdf) |
+
+</details>
+
+<details>
+<summary><strong>GM/T 现行行标（共 160 份）</strong> — 国家密码管理局发布的现行有效密码行业标准，覆盖核心算法、设备接口、证书、协议与密评</summary>
+
+| 标准编号 | 标准名称 | 发布 / 年份 | 页数 | 查阅入口 |
+| :--- | :--- | :---: | :---: | :---: |
+| `GM/T 0001.1-2012` | 祖冲之序列密码算法:第1部分:算法描述 | `2012-03-21` | 17 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0001.1-2012_%E7%A5%96%E5%86%B2%E4%B9%8B%E5%BA%8F%E5%88%97%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95_%E7%AC%AC1%E9%83%A8%E5%88%86_%E7%AE%97%E6%B3%95%E6%8F%8F%E8%BF%B0) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200001.1-2012%20%E7%A5%96%E5%86%B2%E4%B9%8B%E5%BA%8F%E5%88%97%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%EF%BC%9A%E7%AC%AC1%E9%83%A8%E5%88%86%EF%BC%9A%E7%AE%97%E6%B3%95%E6%8F%8F%E8%BF%B0.pdf) |
+| `GM/T 0001.2-2012` | 祖冲之序列密码算法:第2部分:基于祖冲之算法的机密性算法 | `2012-03-21` | 10 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0001.2-2012_%E7%A5%96%E5%86%B2%E4%B9%8B%E5%BA%8F%E5%88%97%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95_%E7%AC%AC2%E9%83%A8%E5%88%86_%E5%9F%BA%E4%BA%8E%E7%A5%96%E5%86%B2%E4%B9%8B%E7%AE%97%E6%B3%95%E7%9A%84%E6%9C%BA%E5%AF%86%E6%80%A7%E7%AE%97%E6%B3%95) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200001.2-2012%20%E7%A5%96%E5%86%B2%E4%B9%8B%E5%BA%8F%E5%88%97%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%EF%BC%9A%E7%AC%AC2%E9%83%A8%E5%88%86%EF%BC%9A%E5%9F%BA%E4%BA%8E%E7%A5%96%E5%86%B2%E4%B9%8B%E7%AE%97%E6%B3%95%E7%9A%84%E6%9C%BA%E5%AF%86%E6%80%A7%E7%AE%97%E6%B3%95.pdf) |
+| `GM/T 0001.3-2012` | 祖冲之序列密码算法:第3部分:基于祖冲之算法的完整性算法 | `2012-03-21` | 10 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0001.3-2012_%E7%A5%96%E5%86%B2%E4%B9%8B%E5%BA%8F%E5%88%97%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95_%E7%AC%AC3%E9%83%A8%E5%88%86_%E5%9F%BA%E4%BA%8E%E7%A5%96%E5%86%B2%E4%B9%8B%E7%AE%97%E6%B3%95%E7%9A%84%E5%AE%8C%E6%95%B4%E6%80%A7%E7%AE%97%E6%B3%95) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200001.3-2012%20%E7%A5%96%E5%86%B2%E4%B9%8B%E5%BA%8F%E5%88%97%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%EF%BC%9A%E7%AC%AC3%E9%83%A8%E5%88%86%EF%BC%9A%E5%9F%BA%E4%BA%8E%E7%A5%96%E5%86%B2%E4%B9%8B%E7%AE%97%E6%B3%95%E7%9A%84%E5%AE%8C%E6%95%B4%E6%80%A7%E7%AE%97%E6%B3%95.pdf) |
+| `GM/T 0001.4-2024` | 祖冲之序列密码算法:第4部分:鉴别式加密机制 | `2024-12-27` | 20 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0001.4-2024_%E7%A5%96%E5%86%B2%E4%B9%8B%E5%BA%8F%E5%88%97%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95_%E7%AC%AC4%E9%83%A8%E5%88%86_%E9%89%B4%E5%88%AB%E5%BC%8F%E5%8A%A0%E5%AF%86%E6%9C%BA%E5%88%B6) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200001.4-2024%20%E7%A5%96%E5%86%B2%E4%B9%8B%E5%BA%8F%E5%88%97%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%EF%BC%9A%E7%AC%AC4%E9%83%A8%E5%88%86%EF%BC%9A%E9%89%B4%E5%88%AB%E5%BC%8F%E5%8A%A0%E5%AF%86%E6%9C%BA%E5%88%B6.pdf) |
+| `GM/T 0002-2012` | SM4分组密码算法 | `2012-03-21` | 9 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0002-2012_SM4%E5%88%86%E7%BB%84%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200002-2012%20SM4%E5%88%86%E7%BB%84%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95.pdf) |
+| `GM/T 0003.1-2012` | SM2 椭圆曲线公钥密码算法第1部分:总则 | `2012-03-21` | 47 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0003.1-2012_SM2_%E6%A4%AD%E5%9C%86%E6%9B%B2%E7%BA%BF%E5%85%AC%E9%92%A5%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E7%AC%AC1%E9%83%A8%E5%88%86_%E6%80%BB%E5%88%99) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200003.1-2012%20SM2%20%E6%A4%AD%E5%9C%86%E6%9B%B2%E7%BA%BF%E5%85%AC%E9%92%A5%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E7%AC%AC1%E9%83%A8%E5%88%86%EF%BC%9A%E6%80%BB%E5%88%99.pdf) |
+| `GM/T 0003.2-2012` | SM2 椭圆曲线公钥密码算法第2部分:数字签名算法 | `2012-03-21` | 13 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0003.2-2012_SM2_%E6%A4%AD%E5%9C%86%E6%9B%B2%E7%BA%BF%E5%85%AC%E9%92%A5%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E7%AC%AC2%E9%83%A8%E5%88%86_%E6%95%B0%E5%AD%97%E7%AD%BE%E5%90%8D%E7%AE%97%E6%B3%95) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200003.2-2012%20SM2%20%E6%A4%AD%E5%9C%86%E6%9B%B2%E7%BA%BF%E5%85%AC%E9%92%A5%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E7%AC%AC2%E9%83%A8%E5%88%86%EF%BC%9A%E6%95%B0%E5%AD%97%E7%AD%BE%E5%90%8D%E7%AE%97%E6%B3%95.pdf) |
+| `GM/T 0003.3-2012` | SM2 椭圆曲线公钥密码算法第3部分:密钥交换协议 | `2012-03-21` | 17 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0003.3-2012_SM2_%E6%A4%AD%E5%9C%86%E6%9B%B2%E7%BA%BF%E5%85%AC%E9%92%A5%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E7%AC%AC3%E9%83%A8%E5%88%86_%E5%AF%86%E9%92%A5%E4%BA%A4%E6%8D%A2%E5%8D%8F%E8%AE%AE) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200003.3-2012%20SM2%20%E6%A4%AD%E5%9C%86%E6%9B%B2%E7%BA%BF%E5%85%AC%E9%92%A5%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E7%AC%AC3%E9%83%A8%E5%88%86%EF%BC%9A%E5%AF%86%E9%92%A5%E4%BA%A4%E6%8D%A2%E5%8D%8F%E8%AE%AE.pdf) |
+| `GM/T 0003.4-2012` | SM2 椭圆曲线公钥密码算法第4部分:公钥加密算法 | `2012-03-21` | 16 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0003.4-2012_SM2_%E6%A4%AD%E5%9C%86%E6%9B%B2%E7%BA%BF%E5%85%AC%E9%92%A5%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E7%AC%AC4%E9%83%A8%E5%88%86_%E5%85%AC%E9%92%A5%E5%8A%A0%E5%AF%86%E7%AE%97%E6%B3%95) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200003.4-2012%20SM2%20%E6%A4%AD%E5%9C%86%E6%9B%B2%E7%BA%BF%E5%85%AC%E9%92%A5%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E7%AC%AC4%E9%83%A8%E5%88%86%EF%BC%9A%E5%85%AC%E9%92%A5%E5%8A%A0%E5%AF%86%E7%AE%97%E6%B3%95.pdf) |
+| `GM/T 0003.5-2012` | SM2 椭圆曲线公钥密码算法第5部分:参数定义 | `2012-03-21` | 13 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0003.5-2012_SM2_%E6%A4%AD%E5%9C%86%E6%9B%B2%E7%BA%BF%E5%85%AC%E9%92%A5%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E7%AC%AC5%E9%83%A8%E5%88%86_%E5%8F%82%E6%95%B0%E5%AE%9A%E4%B9%89) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200003.5-2012%20SM2%20%E6%A4%AD%E5%9C%86%E6%9B%B2%E7%BA%BF%E5%85%AC%E9%92%A5%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E7%AC%AC5%E9%83%A8%E5%88%86%EF%BC%9A%E5%8F%82%E6%95%B0%E5%AE%9A%E4%B9%89.pdf) |
+| `GM/T 0004-2012` | SM3 密码杂凑算法 | `2012-03-21` | 16 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0004-2012_SM3_%E5%AF%86%E7%A0%81%E6%9D%82%E5%87%91%E7%AE%97%E6%B3%95) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200004-2012%20SM3%20%E5%AF%86%E7%A0%81%E6%9D%82%E5%87%91%E7%AE%97%E6%B3%95.pdf) |
+| `GM/T 0005-2021` | 随机性检测规范 | `2021-10-18` | 29 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0005-2021_%E9%9A%8F%E6%9C%BA%E6%80%A7%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200005-2021%20%E9%9A%8F%E6%9C%BA%E6%80%A7%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0006-2023` | 密码应用标识规范 | `2023-12-04` | 26 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0006-2023_%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%A0%87%E8%AF%86%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200006-2023%20%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%A0%87%E8%AF%86%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0008-2012` | 安全芯片密码检测准则 | `2012-11-22` | 23 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0008-2012_%E5%AE%89%E5%85%A8%E8%8A%AF%E7%89%87%E5%AF%86%E7%A0%81%E6%A3%80%E6%B5%8B%E5%87%86%E5%88%99) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200008-2012%20%E5%AE%89%E5%85%A8%E8%8A%AF%E7%89%87%E5%AF%86%E7%A0%81%E6%A3%80%E6%B5%8B%E5%87%86%E5%88%99.pdf) |
+| `GM/T 0009-2023` | SM2密码算法使用规范 | `2023-12-04` | 14 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0009-2023_SM2%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E4%BD%BF%E7%94%A8%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200009-2023%20SM2%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E4%BD%BF%E7%94%A8%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0010-2023` | SM2密码算法加密签名消息语法规范 | `2023-12-04` | 30 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0010-2023_SM2%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E5%8A%A0%E5%AF%86%E7%AD%BE%E5%90%8D%E6%B6%88%E6%81%AF%E8%AF%AD%E6%B3%95%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200010-2023%20SM2%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E5%8A%A0%E5%AF%86%E7%AD%BE%E5%90%8D%E6%B6%88%E6%81%AF%E8%AF%AD%E6%B3%95%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0011-2023` | 可信计算可信密码支撑平台功能与接口规范 | `2023-12-04` | 170 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0011-2023_%E5%8F%AF%E4%BF%A1%E8%AE%A1%E7%AE%97%E5%8F%AF%E4%BF%A1%E5%AF%86%E7%A0%81%E6%94%AF%E6%92%91%E5%B9%B3%E5%8F%B0%E5%8A%9F%E8%83%BD%E4%B8%8E%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200011-2023%20%E5%8F%AF%E4%BF%A1%E8%AE%A1%E7%AE%97%E5%8F%AF%E4%BF%A1%E5%AF%86%E7%A0%81%E6%94%AF%E6%92%91%E5%B9%B3%E5%8F%B0%E5%8A%9F%E8%83%BD%E4%B8%8E%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0012-2020` | 可信计算 可信密码模块接口规范 | `2020-12-28` | 137 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0012-2020_%E5%8F%AF%E4%BF%A1%E8%AE%A1%E7%AE%97_%E5%8F%AF%E4%BF%A1%E5%AF%86%E7%A0%81%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200012-2020%20%E5%8F%AF%E4%BF%A1%E8%AE%A1%E7%AE%97%20%E5%8F%AF%E4%BF%A1%E5%AF%86%E7%A0%81%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0013-2021` | 可信计算 可信密码模块接口符合性 测试规范 | `2021-10-18` | 109 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0013-2021_%E5%8F%AF%E4%BF%A1%E8%AE%A1%E7%AE%97_%E5%8F%AF%E4%BF%A1%E5%AF%86%E7%A0%81%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E7%AC%A6%E5%90%88%E6%80%A7_%E6%B5%8B%E8%AF%95%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200013-2021%20%E5%8F%AF%E4%BF%A1%E8%AE%A1%E7%AE%97%20%E5%8F%AF%E4%BF%A1%E5%AF%86%E7%A0%81%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E7%AC%A6%E5%90%88%E6%80%A7%20%E6%B5%8B%E8%AF%95%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0014-2023` | 数字证书认证系统密码协议规范 | `2023-12-04` | 54 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0014-2023_%E6%95%B0%E5%AD%97%E8%AF%81%E4%B9%A6%E8%AE%A4%E8%AF%81%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%8D%8F%E8%AE%AE%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200014-2023%20%E6%95%B0%E5%AD%97%E8%AF%81%E4%B9%A6%E8%AE%A4%E8%AF%81%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%8D%8F%E8%AE%AE%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0015-2023` | 数字证书格式 | `2023-12-04` | 56 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0015-2023_%E6%95%B0%E5%AD%97%E8%AF%81%E4%B9%A6%E6%A0%BC%E5%BC%8F) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200015-2023%20%E6%95%B0%E5%AD%97%E8%AF%81%E4%B9%A6%E6%A0%BC%E5%BC%8F.pdf) |
+| `GM/T 0016-2023` | 智能密码钥匙密码应用接口规范 | `2023-12-04` | 82 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0016-2023_%E6%99%BA%E8%83%BD%E5%AF%86%E7%A0%81%E9%92%A5%E5%8C%99%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200016-2023%20%E6%99%BA%E8%83%BD%E5%AF%86%E7%A0%81%E9%92%A5%E5%8C%99%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0017-2023` | 智能密码钥匙密码应用接口数据格式规范 | `2023-12-04` | 230 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0017-2023_%E6%99%BA%E8%83%BD%E5%AF%86%E7%A0%81%E9%92%A5%E5%8C%99%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8E%A5%E5%8F%A3%E6%95%B0%E6%8D%AE%E6%A0%BC%E5%BC%8F%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200017-2023%20%E6%99%BA%E8%83%BD%E5%AF%86%E7%A0%81%E9%92%A5%E5%8C%99%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8E%A5%E5%8F%A3%E6%95%B0%E6%8D%AE%E6%A0%BC%E5%BC%8F%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0018-2023` | 密码设备应用接口规范 | `2023-12-04` | 86 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0018-2023_%E5%AF%86%E7%A0%81%E8%AE%BE%E5%A4%87%E5%BA%94%E7%94%A8%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200018-2023%20%E5%AF%86%E7%A0%81%E8%AE%BE%E5%A4%87%E5%BA%94%E7%94%A8%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0019-2023` | 通用密码服务接口规范 | `2023-12-04` | 90 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0019-2023_%E9%80%9A%E7%94%A8%E5%AF%86%E7%A0%81%E6%9C%8D%E5%8A%A1%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200019-2023%20%E9%80%9A%E7%94%A8%E5%AF%86%E7%A0%81%E6%9C%8D%E5%8A%A1%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0020-2023` | 证书应用综合服务接口规范 | `2023-12-04` | 62 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0020-2023_%E8%AF%81%E4%B9%A6%E5%BA%94%E7%94%A8%E7%BB%BC%E5%90%88%E6%9C%8D%E5%8A%A1%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200020-2023%20%E8%AF%81%E4%B9%A6%E5%BA%94%E7%94%A8%E7%BB%BC%E5%90%88%E6%9C%8D%E5%8A%A1%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0021-2023` | 动态口令密码应用技术规范 | `2023-12-04` | 30 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0021-2023_%E5%8A%A8%E6%80%81%E5%8F%A3%E4%BB%A4%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200021-2023%20%E5%8A%A8%E6%80%81%E5%8F%A3%E4%BB%A4%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0022-2023` | IPSec VPN技术规范 | `2023-12-04` | 58 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0022-2023_IPSec_VPN%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200022-2023%20IPSec%20VPN%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0023-2023` | IPSec VPN网关产品规范 | `2023-12-04` | 18 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0023-2023_IPSec_VPN%E7%BD%91%E5%85%B3%E4%BA%A7%E5%93%81%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200023-2023%20IPSec%20VPN%E7%BD%91%E5%85%B3%E4%BA%A7%E5%93%81%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0024-2023` | SSL VPN技术规范 | `2023-12-04` | 42 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0024-2023_SSL_VPN%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200024-2023%20SSL%20VPN%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0025-2023` | SSL VPN网关产品规范 | `2023-12-04` | 18 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0025-2023_SSL_VPN%E7%BD%91%E5%85%B3%E4%BA%A7%E5%93%81%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200025-2023%20SSL%20VPN%E7%BD%91%E5%85%B3%E4%BA%A7%E5%93%81%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0026-2023` | 安全认证网关产品规范 | `2023-12-04` | 22 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0026-2023_%E5%AE%89%E5%85%A8%E8%AE%A4%E8%AF%81%E7%BD%91%E5%85%B3%E4%BA%A7%E5%93%81%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200026-2023%20%E5%AE%89%E5%85%A8%E8%AE%A4%E8%AF%81%E7%BD%91%E5%85%B3%E4%BA%A7%E5%93%81%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0027-2014` | 智能密码钥匙技术规范 | `2014-02-13` | 16 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0027-2014_%E6%99%BA%E8%83%BD%E5%AF%86%E7%A0%81%E9%92%A5%E5%8C%99%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200027-2014%20%E6%99%BA%E8%83%BD%E5%AF%86%E7%A0%81%E9%92%A5%E5%8C%99%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0028-2024` | 密码模块安全要求 | `2024-12-27` | 60 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0028-2024_%E5%AF%86%E7%A0%81%E6%A8%A1%E5%9D%97%E5%AE%89%E5%85%A8%E8%A6%81%E6%B1%82) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200028-2024%20%E5%AF%86%E7%A0%81%E6%A8%A1%E5%9D%97%E5%AE%89%E5%85%A8%E8%A6%81%E6%B1%82.pdf) |
+| `GM/T 0029-2014` | 签名验签服务器技术规范 | `2014-02-13` | 34 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0029-2014_%E7%AD%BE%E5%90%8D%E9%AA%8C%E7%AD%BE%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200029-2014%20%E7%AD%BE%E5%90%8D%E9%AA%8C%E7%AD%BE%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0030-2014` | 服务器密码机技术规范 | `2014-02-13` | 16 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0030-2014_%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%AF%86%E7%A0%81%E6%9C%BA%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200030-2014%20%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%AF%86%E7%A0%81%E6%9C%BA%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0031-2025` | 安全电子签章密码技术规范 | `2025-12-30` | 15 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0031-2025_%E5%AE%89%E5%85%A8%E7%94%B5%E5%AD%90%E7%AD%BE%E7%AB%A0%E5%AF%86%E7%A0%81%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200031-2025%20%E5%AE%89%E5%85%A8%E7%94%B5%E5%AD%90%E7%AD%BE%E7%AB%A0%E5%AF%86%E7%A0%81%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0032-2014` | 基于角色的授权与访问控制技术规范 | `2014-02-13` | 26 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0032-2014_%E5%9F%BA%E4%BA%8E%E8%A7%92%E8%89%B2%E7%9A%84%E6%8E%88%E6%9D%83%E4%B8%8E%E8%AE%BF%E9%97%AE%E6%8E%A7%E5%88%B6%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200032-2014%20%E5%9F%BA%E4%BA%8E%E8%A7%92%E8%89%B2%E7%9A%84%E6%8E%88%E6%9D%83%E4%B8%8E%E8%AE%BF%E9%97%AE%E6%8E%A7%E5%88%B6%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0033-2023` | 时间戳接口规范 | `2023-12-04` | 26 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0033-2023_%E6%97%B6%E9%97%B4%E6%88%B3%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200033-2023%20%E6%97%B6%E9%97%B4%E6%88%B3%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0034-2014` | 基于SM2密码算法的证书认证系统密码及其相关安全技术规范 | `2014-02-13` | 38 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0034-2014_%E5%9F%BA%E4%BA%8ESM2%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E7%9A%84%E8%AF%81%E4%B9%A6%E8%AE%A4%E8%AF%81%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%8F%8A%E5%85%B6%E7%9B%B8%E5%85%B3%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200034-2014%20%E5%9F%BA%E4%BA%8ESM%EF%BC%92%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E7%9A%84%E8%AF%81%E4%B9%A6%E8%AE%A4%E8%AF%81%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%8F%8A%E5%85%B6%E7%9B%B8%E5%85%B3%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0035.1-2025` | 射频识别系统密码应用技术要求 第1部分:密码安全保护框架及安全级别 | `2025-12-30` | 21 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0035.1-2025_%E5%B0%84%E9%A2%91%E8%AF%86%E5%88%AB%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82_%E7%AC%AC1%E9%83%A8%E5%88%86_%E5%AF%86%E7%A0%81%E5%AE%89%E5%85%A8%E4%BF%9D%E6%8A%A4%E6%A1%86%E6%9E%B6%E5%8F%8A%E5%AE%89%E5%85%A8%E7%BA%A7%E5%88%AB) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200035.1-2025%20%E5%B0%84%E9%A2%91%E8%AF%86%E5%88%AB%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82%20%E7%AC%AC1%E9%83%A8%E5%88%86%EF%BC%9A%E5%AF%86%E7%A0%81%E5%AE%89%E5%85%A8%E4%BF%9D%E6%8A%A4%E6%A1%86%E6%9E%B6%E5%8F%8A%E5%AE%89%E5%85%A8%E7%BA%A7%E5%88%AB.pdf) |
+| `GM/T 0035.2-2025` | 射频识别系统密码应用技术要求 第2部分:电子标签芯片密码应用技术要求 | `2025-12-30` | 16 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0035.2-2025_%E5%B0%84%E9%A2%91%E8%AF%86%E5%88%AB%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82_%E7%AC%AC2%E9%83%A8%E5%88%86_%E7%94%B5%E5%AD%90%E6%A0%87%E7%AD%BE%E8%8A%AF%E7%89%87%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200035.2-2025%20%E5%B0%84%E9%A2%91%E8%AF%86%E5%88%AB%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82%20%E7%AC%AC2%E9%83%A8%E5%88%86%EF%BC%9A%E7%94%B5%E5%AD%90%E6%A0%87%E7%AD%BE%E8%8A%AF%E7%89%87%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82.pdf) |
+| `GM/T 0035.3-2025` | 射频识别系统密码应用技术要求 第3部分:读写器密码应用技术要求 | `2025-12-30` | 18 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0035.3-2025_%E5%B0%84%E9%A2%91%E8%AF%86%E5%88%AB%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82_%E7%AC%AC3%E9%83%A8%E5%88%86_%E8%AF%BB%E5%86%99%E5%99%A8%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200035.3-2025%20%E5%B0%84%E9%A2%91%E8%AF%86%E5%88%AB%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82%20%E7%AC%AC3%E9%83%A8%E5%88%86%EF%BC%9A%E8%AF%BB%E5%86%99%E5%99%A8%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82.pdf) |
+| `GM/T 0035.4-2025` | 射频识别系统密码应用技术要求 第4部分:电子标签与读写器通信密码应用技术要求 | `2025-12-30` | 15 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0035.4-2025_%E5%B0%84%E9%A2%91%E8%AF%86%E5%88%AB%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82_%E7%AC%AC4%E9%83%A8%E5%88%86_%E7%94%B5%E5%AD%90%E6%A0%87%E7%AD%BE%E4%B8%8E%E8%AF%BB%E5%86%99%E5%99%A8%E9%80%9A%E4%BF%A1%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200035.4-2025%20%E5%B0%84%E9%A2%91%E8%AF%86%E5%88%AB%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82%20%E7%AC%AC4%E9%83%A8%E5%88%86%EF%BC%9A%E7%94%B5%E5%AD%90%E6%A0%87%E7%AD%BE%E4%B8%8E%E8%AF%BB%E5%86%99%E5%99%A8%E9%80%9A%E4%BF%A1%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82.pdf) |
+| `GM/T 0035.5-2025` | 射频识别系统密码应用技术要求 第5部分:密钥管理技术要求 | `2025-12-30` | 16 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0035.5-2025_%E5%B0%84%E9%A2%91%E8%AF%86%E5%88%AB%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82_%E7%AC%AC5%E9%83%A8%E5%88%86_%E5%AF%86%E9%92%A5%E7%AE%A1%E7%90%86%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200035.5-2025%20%E5%B0%84%E9%A2%91%E8%AF%86%E5%88%AB%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82%20%E7%AC%AC5%E9%83%A8%E5%88%86%EF%BC%9A%E5%AF%86%E9%92%A5%E7%AE%A1%E7%90%86%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82.pdf) |
+| `GM/T 0036-2014` | 采用非接触卡的门禁系统密码应用技术指南 | `2014-02-13` | 15 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0036-2014_%E9%87%87%E7%94%A8%E9%9D%9E%E6%8E%A5%E8%A7%A6%E5%8D%A1%E7%9A%84%E9%97%A8%E7%A6%81%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E6%8C%87%E5%8D%97) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200036-2014%20%E9%87%87%E7%94%A8%E9%9D%9E%E6%8E%A5%E8%A7%A6%E5%8D%A1%E7%9A%84%E9%97%A8%E7%A6%81%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E6%8C%87%E5%8D%97.pdf) |
+| `GM/T 0037-2014` | 证书认证系统检测规范 | `2014-02-13` | 28 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0037-2014_%E8%AF%81%E4%B9%A6%E8%AE%A4%E8%AF%81%E7%B3%BB%E7%BB%9F%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200037-2014%20%E8%AF%81%E4%B9%A6%E8%AE%A4%E8%AF%81%E7%B3%BB%E7%BB%9F%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0038-2014` | 证书认证密钥管理系统检测规范 | `2014-02-13` | 21 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0038-2014_%E8%AF%81%E4%B9%A6%E8%AE%A4%E8%AF%81%E5%AF%86%E9%92%A5%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200038-2014%20%E8%AF%81%E4%B9%A6%E8%AE%A4%E8%AF%81%E5%AF%86%E9%92%A5%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0039-2024` | 密码模块安全检测要求 | `2024-12-27` | 140 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0039-2024_%E5%AF%86%E7%A0%81%E6%A8%A1%E5%9D%97%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E8%A6%81%E6%B1%82) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200039-2024%20%E5%AF%86%E7%A0%81%E6%A8%A1%E5%9D%97%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E8%A6%81%E6%B1%82.pdf) |
+| `GM/T 0040-2024` | 射频识别标签模块密码检测规范 | `2024-12-27` | 24 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0040-2024_%E5%B0%84%E9%A2%91%E8%AF%86%E5%88%AB%E6%A0%87%E7%AD%BE%E6%A8%A1%E5%9D%97%E5%AF%86%E7%A0%81%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200040-2024%20%E5%B0%84%E9%A2%91%E8%AF%86%E5%88%AB%E6%A0%87%E7%AD%BE%E6%A8%A1%E5%9D%97%E5%AF%86%E7%A0%81%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0041-2024` | 智能IC卡密码检测规范 | `2024-12-27` | 24 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0041-2024_%E6%99%BA%E8%83%BDIC%E5%8D%A1%E5%AF%86%E7%A0%81%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200041-2024%20%E6%99%BA%E8%83%BDIC%E5%8D%A1%E5%AF%86%E7%A0%81%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0042-2015` | 三元对等密码安全协议测试规范 | `2015-04-01` | 29 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0042-2015_%E4%B8%89%E5%85%83%E5%AF%B9%E7%AD%89%E5%AF%86%E7%A0%81%E5%AE%89%E5%85%A8%E5%8D%8F%E8%AE%AE%E6%B5%8B%E8%AF%95%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200042-2015%20%E4%B8%89%E5%85%83%E5%AF%B9%E7%AD%89%E5%AF%86%E7%A0%81%E5%AE%89%E5%85%A8%E5%8D%8F%E8%AE%AE%E6%B5%8B%E8%AF%95%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0043-2024` | 数字证书互操作检测规范 | `2024-12-27` | 16 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0043-2024_%E6%95%B0%E5%AD%97%E8%AF%81%E4%B9%A6%E4%BA%92%E6%93%8D%E4%BD%9C%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200043-2024%20%E6%95%B0%E5%AD%97%E8%AF%81%E4%B9%A6%E4%BA%92%E6%93%8D%E4%BD%9C%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0044.1-2025` | SM9标识密码算法 第1部分:总则 | `2025-12-30` | 40 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0044.1-2025_SM9%E6%A0%87%E8%AF%86%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95_%E7%AC%AC1%E9%83%A8%E5%88%86_%E6%80%BB%E5%88%99) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200044.1-2025%20SM9%E6%A0%87%E8%AF%86%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%20%E7%AC%AC1%E9%83%A8%E5%88%86%EF%BC%9A%E6%80%BB%E5%88%99.pdf) |
+| `GM/T 0044.2-2025` | SM9标识密码算法 第2部分:数字签名算法 | `2025-12-30` | 11 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0044.2-2025_SM9%E6%A0%87%E8%AF%86%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95_%E7%AC%AC2%E9%83%A8%E5%88%86_%E6%95%B0%E5%AD%97%E7%AD%BE%E5%90%8D%E7%AE%97%E6%B3%95) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200044.2-2025%20SM9%E6%A0%87%E8%AF%86%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%20%E7%AC%AC2%E9%83%A8%E5%88%86%EF%BC%9A%E6%95%B0%E5%AD%97%E7%AD%BE%E5%90%8D%E7%AE%97%E6%B3%95.pdf) |
+| `GM/T 0044.3-2025` | SM9标识密码算法 第3部分:密钥交换协议 | `2025-12-30` | 11 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0044.3-2025_SM9%E6%A0%87%E8%AF%86%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95_%E7%AC%AC3%E9%83%A8%E5%88%86_%E5%AF%86%E9%92%A5%E4%BA%A4%E6%8D%A2%E5%8D%8F%E8%AE%AE) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200044.3-2025%20SM9%E6%A0%87%E8%AF%86%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%20%E7%AC%AC3%E9%83%A8%E5%88%86%EF%BC%9A%E5%AF%86%E9%92%A5%E4%BA%A4%E6%8D%A2%E5%8D%8F%E8%AE%AE.pdf) |
+| `GM/T 0044.4-2025` | SM9标识密码算法 第4部分:密钥封装机制和公钥加密算法 | `2025-12-30` | 14 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0044.4-2025_SM9%E6%A0%87%E8%AF%86%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95_%E7%AC%AC4%E9%83%A8%E5%88%86_%E5%AF%86%E9%92%A5%E5%B0%81%E8%A3%85%E6%9C%BA%E5%88%B6%E5%92%8C%E5%85%AC%E9%92%A5%E5%8A%A0%E5%AF%86%E7%AE%97%E6%B3%95) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200044.4-2025%20SM9%E6%A0%87%E8%AF%86%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%20%E7%AC%AC4%E9%83%A8%E5%88%86%EF%BC%9A%E5%AF%86%E9%92%A5%E5%B0%81%E8%A3%85%E6%9C%BA%E5%88%B6%E5%92%8C%E5%85%AC%E9%92%A5%E5%8A%A0%E5%AF%86%E7%AE%97%E6%B3%95.pdf) |
+| `GM/T 0044.5-2016` | SM9 标识密码算法 第5部分:参数定义 | `2016` | 36 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0044.5-2016_SM9_%E6%A0%87%E8%AF%86%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95_%E7%AC%AC5%E9%83%A8%E5%88%86_%E5%8F%82%E6%95%B0%E5%AE%9A%E4%B9%89) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200044.5-2016%20SM9%20%E6%A0%87%E8%AF%86%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%20%E7%AC%AC5%E9%83%A8%E5%88%86%EF%BC%9A%E5%8F%82%E6%95%B0%E5%AE%9A%E4%B9%89.pdf) |
+| `GM/T 0045-2016` | 金融数据密码机技术规范 | `2016-03-28` | 41 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0045-2016_%E9%87%91%E8%9E%8D%E6%95%B0%E6%8D%AE%E5%AF%86%E7%A0%81%E6%9C%BA%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200045-2016%20%E9%87%91%E8%9E%8D%E6%95%B0%E6%8D%AE%E5%AF%86%E7%A0%81%E6%9C%BA%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0046-2024` | 金融数据密码机检测规范 | `2024-12-27` | 20 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0046-2024_%E9%87%91%E8%9E%8D%E6%95%B0%E6%8D%AE%E5%AF%86%E7%A0%81%E6%9C%BA%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200046-2024%20%E9%87%91%E8%9E%8D%E6%95%B0%E6%8D%AE%E5%AF%86%E7%A0%81%E6%9C%BA%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0047-2024` | 安全电子签章密码检测规范 | `2024-12-27` | 16 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0047-2024_%E5%AE%89%E5%85%A8%E7%94%B5%E5%AD%90%E7%AD%BE%E7%AB%A0%E5%AF%86%E7%A0%81%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200047-2024%20%E5%AE%89%E5%85%A8%E7%94%B5%E5%AD%90%E7%AD%BE%E7%AB%A0%E5%AF%86%E7%A0%81%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0048-2016` | 智能密码钥匙密码检测规范 | `2016-12-23` | 36 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0048-2016_%E6%99%BA%E8%83%BD%E5%AF%86%E7%A0%81%E9%92%A5%E5%8C%99%E5%AF%86%E7%A0%81%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200048-2016%20%E6%99%BA%E8%83%BD%E5%AF%86%E7%A0%81%E9%92%A5%E5%8C%99%E5%AF%86%E7%A0%81%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0049-2016` | 密码键盘密码检测规范 | `2016-12-23` | 25 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0049-2016_%E5%AF%86%E7%A0%81%E9%94%AE%E7%9B%98%E5%AF%86%E7%A0%81%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200049-2016%20%E5%AF%86%E7%A0%81%E9%94%AE%E7%9B%98%E5%AF%86%E7%A0%81%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0050-2016` | 密码设备管理 设备管理技术规范 | `2016-12-23` | 32 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0050-2016_%E5%AF%86%E7%A0%81%E8%AE%BE%E5%A4%87%E7%AE%A1%E7%90%86_%E8%AE%BE%E5%A4%87%E7%AE%A1%E7%90%86%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200050-2016%20%E5%AF%86%E7%A0%81%E8%AE%BE%E5%A4%87%E7%AE%A1%E7%90%86%20%E8%AE%BE%E5%A4%87%E7%AE%A1%E7%90%86%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0051-2016` | 密码设备管理 对称密钥管理技术规范 | `2016-12-23` | 26 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0051-2016_%E5%AF%86%E7%A0%81%E8%AE%BE%E5%A4%87%E7%AE%A1%E7%90%86_%E5%AF%B9%E7%A7%B0%E5%AF%86%E9%92%A5%E7%AE%A1%E7%90%86%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200051-2016%20%E5%AF%86%E7%A0%81%E8%AE%BE%E5%A4%87%E7%AE%A1%E7%90%86%20%E5%AF%B9%E7%A7%B0%E5%AF%86%E9%92%A5%E7%AE%A1%E7%90%86%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0052-2016` | 密码设备管理 VPN设备监察管理规范 | `2016-12-23` | 18 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0052-2016_%E5%AF%86%E7%A0%81%E8%AE%BE%E5%A4%87%E7%AE%A1%E7%90%86_VPN%E8%AE%BE%E5%A4%87%E7%9B%91%E5%AF%9F%E7%AE%A1%E7%90%86%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200052-2016%20%E5%AF%86%E7%A0%81%E8%AE%BE%E5%A4%87%E7%AE%A1%E7%90%86%20VPN%E8%AE%BE%E5%A4%87%E7%9B%91%E5%AF%9F%E7%AE%A1%E7%90%86%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0053-2016` | 密码设备管理 远程监控与合规性检验接口数据规范 | `2016-12-23` | 23 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0053-2016_%E5%AF%86%E7%A0%81%E8%AE%BE%E5%A4%87%E7%AE%A1%E7%90%86_%E8%BF%9C%E7%A8%8B%E7%9B%91%E6%8E%A7%E4%B8%8E%E5%90%88%E8%A7%84%E6%80%A7%E6%A3%80%E9%AA%8C%E6%8E%A5%E5%8F%A3%E6%95%B0%E6%8D%AE%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200053-2016%20%E5%AF%86%E7%A0%81%E8%AE%BE%E5%A4%87%E7%AE%A1%E7%90%86%20%E8%BF%9C%E7%A8%8B%E7%9B%91%E6%8E%A7%E4%B8%8E%E5%90%88%E8%A7%84%E6%80%A7%E6%A3%80%E9%AA%8C%E6%8E%A5%E5%8F%A3%E6%95%B0%E6%8D%AE%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0054-2018` | 信息系统密码应用基本要求 | `2018-02-08` | 27 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0054-2018_%E4%BF%A1%E6%81%AF%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E5%9F%BA%E6%9C%AC%E8%A6%81%E6%B1%82) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200054-2018%20%E4%BF%A1%E6%81%AF%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E5%9F%BA%E6%9C%AC%E8%A6%81%E6%B1%82.pdf) |
+| `GM/T 0055-2018` | 电子文件密码应用技术规范(报批稿) | `2018-05-02` | 55 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0055-2018_%E7%94%B5%E5%AD%90%E6%96%87%E4%BB%B6%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83_%E6%8A%A5%E6%89%B9%E7%A8%BF) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200055-2018%20%E7%94%B5%E5%AD%90%E6%96%87%E4%BB%B6%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83%EF%BC%88%E6%8A%A5%E6%89%B9%E7%A8%BF%EF%BC%89.pdf) |
+| `GM/T 0056-2018` | 多应用载体密码应用接口规范(报批稿) | `2018-05-02` | 42 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0056-2018_%E5%A4%9A%E5%BA%94%E7%94%A8%E8%BD%BD%E4%BD%93%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83_%E6%8A%A5%E6%89%B9%E7%A8%BF) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200056-2018%20%E5%A4%9A%E5%BA%94%E7%94%A8%E8%BD%BD%E4%BD%93%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83%EF%BC%88%E6%8A%A5%E6%89%B9%E7%A8%BF%EF%BC%89.pdf) |
+| `GM/T 0057-2018` | 基于IBC技术的身份鉴别规范(报批稿) | `2018-05-02` | 23 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0057-2018_%E5%9F%BA%E4%BA%8EIBC%E6%8A%80%E6%9C%AF%E7%9A%84%E8%BA%AB%E4%BB%BD%E9%89%B4%E5%88%AB%E8%A7%84%E8%8C%83_%E6%8A%A5%E6%89%B9%E7%A8%BF) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200057-2018%20%E5%9F%BA%E4%BA%8EIBC%E6%8A%80%E6%9C%AF%E7%9A%84%E8%BA%AB%E4%BB%BD%E9%89%B4%E5%88%AB%E8%A7%84%E8%8C%83%EF%BC%88%E6%8A%A5%E6%89%B9%E7%A8%BF%EF%BC%89.pdf) |
+| `GM/T 0058-2018` | 可信计算TCM服务模块接口规范(报批稿) | `2018-05-02` | 190 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0058-2018_%E5%8F%AF%E4%BF%A1%E8%AE%A1%E7%AE%97TCM%E6%9C%8D%E5%8A%A1%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83_%E6%8A%A5%E6%89%B9%E7%A8%BF) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200058-2018%20%E5%8F%AF%E4%BF%A1%E8%AE%A1%E7%AE%97TCM%E6%9C%8D%E5%8A%A1%E6%A8%A1%E5%9D%97%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83%EF%BC%88%E6%8A%A5%E6%89%B9%E7%A8%BF%EF%BC%89.pdf) |
+| `GM/T 0059-2018` | 服务器密码机检测规范(报批稿) | `2018-05-02` | 20 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0059-2018_%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%AF%86%E7%A0%81%E6%9C%BA%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83_%E6%8A%A5%E6%89%B9%E7%A8%BF) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200059-2018%20%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%AF%86%E7%A0%81%E6%9C%BA%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83%EF%BC%88%E6%8A%A5%E6%89%B9%E7%A8%BF%EF%BC%89.pdf) |
+| `GM/T 0060-2018` | 签名验服务器检测规范(报批稿) | `2018-05-02` | 19 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0060-2018_%E7%AD%BE%E5%90%8D%E9%AA%8C%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83_%E6%8A%A5%E6%89%B9%E7%A8%BF) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200060-2018%20%E7%AD%BE%E5%90%8D%E9%AA%8C%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83%EF%BC%88%E6%8A%A5%E6%89%B9%E7%A8%BF%EF%BC%89.pdf) |
+| `GM/T 0061-2018` | 动态口令密码应用检测规范(报批稿) | `2018-05-02` | 20 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0061-2018_%E5%8A%A8%E6%80%81%E5%8F%A3%E4%BB%A4%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83_%E6%8A%A5%E6%89%B9%E7%A8%BF) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200061-2018%20%E5%8A%A8%E6%80%81%E5%8F%A3%E4%BB%A4%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83%EF%BC%88%E6%8A%A5%E6%89%B9%E7%A8%BF%EF%BC%89.pdf) |
+| `GM/T 0062-2018` | 密码产品随机数检测要求(报批稿) | `2018-05-02` | 12 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0062-2018_%E5%AF%86%E7%A0%81%E4%BA%A7%E5%93%81%E9%9A%8F%E6%9C%BA%E6%95%B0%E6%A3%80%E6%B5%8B%E8%A6%81%E6%B1%82_%E6%8A%A5%E6%89%B9%E7%A8%BF) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200062-2018%20%E5%AF%86%E7%A0%81%E4%BA%A7%E5%93%81%E9%9A%8F%E6%9C%BA%E6%95%B0%E6%A3%80%E6%B5%8B%E8%A6%81%E6%B1%82%EF%BC%88%E6%8A%A5%E6%89%B9%E7%A8%BF%EF%BC%89.pdf) |
+| `GM/T 0063-2018` | 智能密码钥匙密码应用接口检测规范 | `2018-09-18` | 49 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0063-2018_%E6%99%BA%E8%83%BD%E5%AF%86%E7%A0%81%E9%92%A5%E5%8C%99%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8E%A5%E5%8F%A3%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200063-2018%20%E6%99%BA%E8%83%BD%E5%AF%86%E7%A0%81%E9%92%A5%E5%8C%99%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8E%A5%E5%8F%A3%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0064-2018` | 限域通信(RCC)密码检测要求 | `2018-09-18` | 12 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0064-2018_%E9%99%90%E5%9F%9F%E9%80%9A%E4%BF%A1_RCC_%E5%AF%86%E7%A0%81%E6%A3%80%E6%B5%8B%E8%A6%81%E6%B1%82) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200064-2018%20%E9%99%90%E5%9F%9F%E9%80%9A%E4%BF%A1%EF%BC%88RCC%EF%BC%89%E5%AF%86%E7%A0%81%E6%A3%80%E6%B5%8B%E8%A6%81%E6%B1%82.pdf) |
+| `GM/T 0065-2019` | 商用密码产品生产和保障能力建设规范 | `2019-07-12` | 13 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0065-2019_%E5%95%86%E7%94%A8%E5%AF%86%E7%A0%81%E4%BA%A7%E5%93%81%E7%94%9F%E4%BA%A7%E5%92%8C%E4%BF%9D%E9%9A%9C%E8%83%BD%E5%8A%9B%E5%BB%BA%E8%AE%BE%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200065-2019%20%E5%95%86%E7%94%A8%E5%AF%86%E7%A0%81%E4%BA%A7%E5%93%81%E7%94%9F%E4%BA%A7%E5%92%8C%E4%BF%9D%E9%9A%9C%E8%83%BD%E5%8A%9B%E5%BB%BA%E8%AE%BE%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0066-2019` | 商用密码产品生产和保障能力建设实施指南 | `2019-07-12` | 35 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0066-2019_%E5%95%86%E7%94%A8%E5%AF%86%E7%A0%81%E4%BA%A7%E5%93%81%E7%94%9F%E4%BA%A7%E5%92%8C%E4%BF%9D%E9%9A%9C%E8%83%BD%E5%8A%9B%E5%BB%BA%E8%AE%BE%E5%AE%9E%E6%96%BD%E6%8C%87%E5%8D%97) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200066-2019%20%E5%95%86%E7%94%A8%E5%AF%86%E7%A0%81%E4%BA%A7%E5%93%81%E7%94%9F%E4%BA%A7%E5%92%8C%E4%BF%9D%E9%9A%9C%E8%83%BD%E5%8A%9B%E5%BB%BA%E8%AE%BE%E5%AE%9E%E6%96%BD%E6%8C%87%E5%8D%97.pdf) |
+| `GM/T 0067-2019` | 基于数字证书的身份鉴别接口规范 | `2019-07-12` | 21 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0067-2019_%E5%9F%BA%E4%BA%8E%E6%95%B0%E5%AD%97%E8%AF%81%E4%B9%A6%E7%9A%84%E8%BA%AB%E4%BB%BD%E9%89%B4%E5%88%AB%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200067-2019%20%E5%9F%BA%E4%BA%8E%E6%95%B0%E5%AD%97%E8%AF%81%E4%B9%A6%E7%9A%84%E8%BA%AB%E4%BB%BD%E9%89%B4%E5%88%AB%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0068-2019` | 开放的第三方资源授权协议框架 | `2019-07-12` | 29 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0068-2019_%E5%BC%80%E6%94%BE%E7%9A%84%E7%AC%AC%E4%B8%89%E6%96%B9%E8%B5%84%E6%BA%90%E6%8E%88%E6%9D%83%E5%8D%8F%E8%AE%AE%E6%A1%86%E6%9E%B6) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200068-2019%20%E5%BC%80%E6%94%BE%E7%9A%84%E7%AC%AC%E4%B8%89%E6%96%B9%E8%B5%84%E6%BA%90%E6%8E%88%E6%9D%83%E5%8D%8F%E8%AE%AE%E6%A1%86%E6%9E%B6.pdf) |
+| `GM/T 0069-2019` | 开放的身份鉴别框架 | `2019-07-12` | 48 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0069-2019_%E5%BC%80%E6%94%BE%E7%9A%84%E8%BA%AB%E4%BB%BD%E9%89%B4%E5%88%AB%E6%A1%86%E6%9E%B6) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200069-2019%20%E5%BC%80%E6%94%BE%E7%9A%84%E8%BA%AB%E4%BB%BD%E9%89%B4%E5%88%AB%E6%A1%86%E6%9E%B6.pdf) |
+| `GM/T 0070-2019` | 电子保单密码应用技术要求 | `2019-07-12` | 10 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0070-2019_%E7%94%B5%E5%AD%90%E4%BF%9D%E5%8D%95%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200070-2019%20%E7%94%B5%E5%AD%90%E4%BF%9D%E5%8D%95%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82.pdf) |
+| `GM/T 0071-2019` | 电子文件密码应用指南 | `2019-07-12` | 16 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0071-2019_%E7%94%B5%E5%AD%90%E6%96%87%E4%BB%B6%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8C%87%E5%8D%97) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200071-2019%20%E7%94%B5%E5%AD%90%E6%96%87%E4%BB%B6%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8C%87%E5%8D%97.pdf) |
+| `GM/T 0072-2019` | 远程移动支付密码应用技术要求 | `2019-07-12` | 13 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0072-2019_%E8%BF%9C%E7%A8%8B%E7%A7%BB%E5%8A%A8%E6%94%AF%E4%BB%98%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200072-2019%20%E8%BF%9C%E7%A8%8B%E7%A7%BB%E5%8A%A8%E6%94%AF%E4%BB%98%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82.pdf) |
+| `GM/T 0073-2019` | 手机银行信息系统密码应用技术要求 | `2019-07-12` | 27 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0073-2019_%E6%89%8B%E6%9C%BA%E9%93%B6%E8%A1%8C%E4%BF%A1%E6%81%AF%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200073-2019%20%E6%89%8B%E6%9C%BA%E9%93%B6%E8%A1%8C%E4%BF%A1%E6%81%AF%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82.pdf) |
+| `GM/T 0074-2019` | 网上银行密码应用技术要求 | `2019-07-12` | 15 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0074-2019_%E7%BD%91%E4%B8%8A%E9%93%B6%E8%A1%8C%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200074-2019%20%E7%BD%91%E4%B8%8A%E9%93%B6%E8%A1%8C%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82.pdf) |
+| `GM/T 0075-2019` | 银行信贷信息系统密码应用技术要求 | `2019-07-12` | 31 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0075-2019_%E9%93%B6%E8%A1%8C%E4%BF%A1%E8%B4%B7%E4%BF%A1%E6%81%AF%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200075-2019%20%E9%93%B6%E8%A1%8C%E4%BF%A1%E8%B4%B7%E4%BF%A1%E6%81%AF%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82.pdf) |
+| `GM/T 0076-2019` | 银行卡信息系统密码应用技术要求 | `2019-07-12` | 46 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0076-2019_%E9%93%B6%E8%A1%8C%E5%8D%A1%E4%BF%A1%E6%81%AF%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200076-2019%20%E9%93%B6%E8%A1%8C%E5%8D%A1%E4%BF%A1%E6%81%AF%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82.pdf) |
+| `GM/T 0077-2019` | 银行核心信息系统密码应用技术要求 | `2019-07-12` | 34 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0077-2019_%E9%93%B6%E8%A1%8C%E6%A0%B8%E5%BF%83%E4%BF%A1%E6%81%AF%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200077-2019%20%E9%93%B6%E8%A1%8C%E6%A0%B8%E5%BF%83%E4%BF%A1%E6%81%AF%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82.pdf) |
+| `GM/T 0078-2020` | 密码随机数生成模块设计指南 | `2020-12-28` | 16 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0078-2020_%E5%AF%86%E7%A0%81%E9%9A%8F%E6%9C%BA%E6%95%B0%E7%94%9F%E6%88%90%E6%A8%A1%E5%9D%97%E8%AE%BE%E8%AE%A1%E6%8C%87%E5%8D%97) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200078-2020%20%E5%AF%86%E7%A0%81%E9%9A%8F%E6%9C%BA%E6%95%B0%E7%94%9F%E6%88%90%E6%A8%A1%E5%9D%97%E8%AE%BE%E8%AE%A1%E6%8C%87%E5%8D%97.pdf) |
+| `GM/T 0079-2020` | 可信计算平台直接匿名证明规范 | `2020-12-28` | 28 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0079-2020_%E5%8F%AF%E4%BF%A1%E8%AE%A1%E7%AE%97%E5%B9%B3%E5%8F%B0%E7%9B%B4%E6%8E%A5%E5%8C%BF%E5%90%8D%E8%AF%81%E6%98%8E%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200079-2020%20%E5%8F%AF%E4%BF%A1%E8%AE%A1%E7%AE%97%E5%B9%B3%E5%8F%B0%E7%9B%B4%E6%8E%A5%E5%8C%BF%E5%90%8D%E8%AF%81%E6%98%8E%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0080-2020` | SM9密码算法使用规范 | `2020-12-28` | 16 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0080-2020_SM9%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E4%BD%BF%E7%94%A8%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200080-2020%20SM9%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E4%BD%BF%E7%94%A8%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0081-2020` | SM9密码算法加密签名消息语法规范 | `2020-12-28` | 20 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0081-2020_SM9%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E5%8A%A0%E5%AF%86%E7%AD%BE%E5%90%8D%E6%B6%88%E6%81%AF%E8%AF%AD%E6%B3%95%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200081-2020%20SM9%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E5%8A%A0%E5%AF%86%E7%AD%BE%E5%90%8D%E6%B6%88%E6%81%AF%E8%AF%AD%E6%B3%95%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0082-2020` | 可信密码模块保护轮廓 | `2020-12-28` | 36 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0082-2020_%E5%8F%AF%E4%BF%A1%E5%AF%86%E7%A0%81%E6%A8%A1%E5%9D%97%E4%BF%9D%E6%8A%A4%E8%BD%AE%E5%BB%93) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200082-2020%20%E5%8F%AF%E4%BF%A1%E5%AF%86%E7%A0%81%E6%A8%A1%E5%9D%97%E4%BF%9D%E6%8A%A4%E8%BD%AE%E5%BB%93.pdf) |
+| `GM/T 0083-2020` | 密码模块非入侵式攻击缓解技术指南 | `2020-12-28` | 24 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0083-2020_%E5%AF%86%E7%A0%81%E6%A8%A1%E5%9D%97%E9%9D%9E%E5%85%A5%E4%BE%B5%E5%BC%8F%E6%94%BB%E5%87%BB%E7%BC%93%E8%A7%A3%E6%8A%80%E6%9C%AF%E6%8C%87%E5%8D%97) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200083-2020%20%E5%AF%86%E7%A0%81%E6%A8%A1%E5%9D%97%E9%9D%9E%E5%85%A5%E4%BE%B5%E5%BC%8F%E6%94%BB%E5%87%BB%E7%BC%93%E8%A7%A3%E6%8A%80%E6%9C%AF%E6%8C%87%E5%8D%97.pdf) |
+| `GM/T 0084-2020` | 密码模块物理攻击缓解技术指南 | `2020-12-28` | 20 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0084-2020_%E5%AF%86%E7%A0%81%E6%A8%A1%E5%9D%97%E7%89%A9%E7%90%86%E6%94%BB%E5%87%BB%E7%BC%93%E8%A7%A3%E6%8A%80%E6%9C%AF%E6%8C%87%E5%8D%97) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200084-2020%20%E5%AF%86%E7%A0%81%E6%A8%A1%E5%9D%97%E7%89%A9%E7%90%86%E6%94%BB%E5%87%BB%E7%BC%93%E8%A7%A3%E6%8A%80%E6%9C%AF%E6%8C%87%E5%8D%97.pdf) |
+| `GM/T 0085-2020` | 基于SM9标识密码算法的技术体系框架 | `2020-12-28` | 16 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0085-2020_%E5%9F%BA%E4%BA%8ESM9%E6%A0%87%E8%AF%86%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E7%9A%84%E6%8A%80%E6%9C%AF%E4%BD%93%E7%B3%BB%E6%A1%86%E6%9E%B6) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200085-2020%20%E5%9F%BA%E4%BA%8ESM9%E6%A0%87%E8%AF%86%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E7%9A%84%E6%8A%80%E6%9C%AF%E4%BD%93%E7%B3%BB%E6%A1%86%E6%9E%B6.pdf) |
+| `GM/T 0086-2020` | 基于SM9标识密码算法的密钥管理系统技术规范 | `2020-12-28` | 32 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0086-2020_%E5%9F%BA%E4%BA%8ESM9%E6%A0%87%E8%AF%86%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E7%9A%84%E5%AF%86%E9%92%A5%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200086-2020%20%E5%9F%BA%E4%BA%8ESM9%E6%A0%87%E8%AF%86%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E7%9A%84%E5%AF%86%E9%92%A5%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0087-2020` | 浏览器密码应用接口规范 | `2020-12-28` | 32 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0087-2020_%E6%B5%8F%E8%A7%88%E5%99%A8%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200087-2020%20%E6%B5%8F%E8%A7%88%E5%99%A8%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0088-2020` | 云服务器密码机管理接口规范 | `2020-12-28` | 32 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0088-2020_%E4%BA%91%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%AF%86%E7%A0%81%E6%9C%BA%E7%AE%A1%E7%90%86%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200088-2020%20%E4%BA%91%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%AF%86%E7%A0%81%E6%9C%BA%E7%AE%A1%E7%90%86%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0089-2020` | 简单证书注册协议规范 | `2020-12-28` | 24 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0089-2020_%E7%AE%80%E5%8D%95%E8%AF%81%E4%B9%A6%E6%B3%A8%E5%86%8C%E5%8D%8F%E8%AE%AE%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200089-2020%20%E7%AE%80%E5%8D%95%E8%AF%81%E4%B9%A6%E6%B3%A8%E5%86%8C%E5%8D%8F%E8%AE%AE%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0090-2020` | 标识密码应用标识格式规范 | `2020-12-28` | 8 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0090-2020_%E6%A0%87%E8%AF%86%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%A0%87%E8%AF%86%E6%A0%BC%E5%BC%8F%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200090-2020%20%E6%A0%87%E8%AF%86%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%A0%87%E8%AF%86%E6%A0%BC%E5%BC%8F%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0091-2020` | 基于口令的密钥派生规范 | `2020-12-28` | 20 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0091-2020_%E5%9F%BA%E4%BA%8E%E5%8F%A3%E4%BB%A4%E7%9A%84%E5%AF%86%E9%92%A5%E6%B4%BE%E7%94%9F%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200091-2020%20%E5%9F%BA%E4%BA%8E%E5%8F%A3%E4%BB%A4%E7%9A%84%E5%AF%86%E9%92%A5%E6%B4%BE%E7%94%9F%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0092-2020` | 基于SM2算法的证书申请语法规范 | `2020-12-28` | 12 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0092-2020_%E5%9F%BA%E4%BA%8ESM2%E7%AE%97%E6%B3%95%E7%9A%84%E8%AF%81%E4%B9%A6%E7%94%B3%E8%AF%B7%E8%AF%AD%E6%B3%95%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200092-2020%20%E5%9F%BA%E4%BA%8ESM2%E7%AE%97%E6%B3%95%E7%9A%84%E8%AF%81%E4%B9%A6%E7%94%B3%E8%AF%B7%E8%AF%AD%E6%B3%95%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0093-2020` | 证书与密钥交换格式规范 | `2020-12-28` | 24 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0093-2020_%E8%AF%81%E4%B9%A6%E4%B8%8E%E5%AF%86%E9%92%A5%E4%BA%A4%E6%8D%A2%E6%A0%BC%E5%BC%8F%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200093-2020%20%E8%AF%81%E4%B9%A6%E4%B8%8E%E5%AF%86%E9%92%A5%E4%BA%A4%E6%8D%A2%E6%A0%BC%E5%BC%8F%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0094-2020` | 公钥密码应用技术体系框架规范 | `2020-12-28` | 16 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0094-2020_%E5%85%AC%E9%92%A5%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E4%BD%93%E7%B3%BB%E6%A1%86%E6%9E%B6%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200094-2020%20%E5%85%AC%E9%92%A5%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E4%BD%93%E7%B3%BB%E6%A1%86%E6%9E%B6%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0095-2020` | 电子招投标密码应用技术要求 | `2020-12-28` | 20 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0095-2020_%E7%94%B5%E5%AD%90%E6%8B%9B%E6%8A%95%E6%A0%87%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200095-2020%20%E7%94%B5%E5%AD%90%E6%8B%9B%E6%8A%95%E6%A0%87%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82.pdf) |
+| `GM/T 0096-2020` | 射频识别防伪系统密码应用指南 | `2020-12-28` | 32 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0096-2020_%E5%B0%84%E9%A2%91%E8%AF%86%E5%88%AB%E9%98%B2%E4%BC%AA%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8C%87%E5%8D%97) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200096-2020%20%E5%B0%84%E9%A2%91%E8%AF%86%E5%88%AB%E9%98%B2%E4%BC%AA%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8C%87%E5%8D%97.pdf) |
+| `GM/T 0097-2020` | 射频识别电子标签统一名称解析服务安全技术规范 | `2020-12-28` | 24 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0097-2020_%E5%B0%84%E9%A2%91%E8%AF%86%E5%88%AB%E7%94%B5%E5%AD%90%E6%A0%87%E7%AD%BE%E7%BB%9F%E4%B8%80%E5%90%8D%E7%A7%B0%E8%A7%A3%E6%9E%90%E6%9C%8D%E5%8A%A1%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200097-2020%20%E5%B0%84%E9%A2%91%E8%AF%86%E5%88%AB%E7%94%B5%E5%AD%90%E6%A0%87%E7%AD%BE%E7%BB%9F%E4%B8%80%E5%90%8D%E7%A7%B0%E8%A7%A3%E6%9E%90%E6%9C%8D%E5%8A%A1%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0098-2020` | 基于IP网络的加密语音通信密码技术规范 | `2020-12-28` | 48 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0098-2020_%E5%9F%BA%E4%BA%8EIP%E7%BD%91%E7%BB%9C%E7%9A%84%E5%8A%A0%E5%AF%86%E8%AF%AD%E9%9F%B3%E9%80%9A%E4%BF%A1%E5%AF%86%E7%A0%81%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200098-2020%20%E5%9F%BA%E4%BA%8EIP%E7%BD%91%E7%BB%9C%E7%9A%84%E5%8A%A0%E5%AF%86%E8%AF%AD%E9%9F%B3%E9%80%9A%E4%BF%A1%E5%AF%86%E7%A0%81%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0099-2020` | 开放式版式文档密码应用技术规范 | `2020-12-28` | 28 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0099-2020_%E5%BC%80%E6%94%BE%E5%BC%8F%E7%89%88%E5%BC%8F%E6%96%87%E6%A1%A3%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200099-2020%20%E5%BC%80%E6%94%BE%E5%BC%8F%E7%89%88%E5%BC%8F%E6%96%87%E6%A1%A3%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0100-2020` | 人工确权型数字签名密码应用技术要求 | `2020-12-28` | 32 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0100-2020_%E4%BA%BA%E5%B7%A5%E7%A1%AE%E6%9D%83%E5%9E%8B%E6%95%B0%E5%AD%97%E7%AD%BE%E5%90%8D%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200100-2020%20%E4%BA%BA%E5%B7%A5%E7%A1%AE%E6%9D%83%E5%9E%8B%E6%95%B0%E5%AD%97%E7%AD%BE%E5%90%8D%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82.pdf) |
+| `GM/T 0101-2020` | 近场通信密码安全协议检测规范 | `2020-12-28` | 12 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0101-2020_%E8%BF%91%E5%9C%BA%E9%80%9A%E4%BF%A1%E5%AF%86%E7%A0%81%E5%AE%89%E5%85%A8%E5%8D%8F%E8%AE%AE%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200101-2020%20%E8%BF%91%E5%9C%BA%E9%80%9A%E4%BF%A1%E5%AF%86%E7%A0%81%E5%AE%89%E5%85%A8%E5%8D%8F%E8%AE%AE%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0102-2020` | 密码设备应用接口符合性检测规范 | `2020-12-28` | 56 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0102-2020_%E5%AF%86%E7%A0%81%E8%AE%BE%E5%A4%87%E5%BA%94%E7%94%A8%E6%8E%A5%E5%8F%A3%E7%AC%A6%E5%90%88%E6%80%A7%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200102-2020%20%E5%AF%86%E7%A0%81%E8%AE%BE%E5%A4%87%E5%BA%94%E7%94%A8%E6%8E%A5%E5%8F%A3%E7%AC%A6%E5%90%88%E6%80%A7%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0103-2021` | 随机数发生器总体框架 | `2021-10-18` | 9 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0103-2021_%E9%9A%8F%E6%9C%BA%E6%95%B0%E5%8F%91%E7%94%9F%E5%99%A8%E6%80%BB%E4%BD%93%E6%A1%86%E6%9E%B6) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200103-2021%20%E9%9A%8F%E6%9C%BA%E6%95%B0%E5%8F%91%E7%94%9F%E5%99%A8%E6%80%BB%E4%BD%93%E6%A1%86%E6%9E%B6.pdf) |
+| `GM/T 0104-2021` | 云服务器密码机技术规范 | `2021-10-18` | 23 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0104-2021_%E4%BA%91%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%AF%86%E7%A0%81%E6%9C%BA%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200104-2021%20%E4%BA%91%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%AF%86%E7%A0%81%E6%9C%BA%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0105-2021` | 软件随机数发生器设计指南 | `2021-10-18` | 33 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0105-2021_%E8%BD%AF%E4%BB%B6%E9%9A%8F%E6%9C%BA%E6%95%B0%E5%8F%91%E7%94%9F%E5%99%A8%E8%AE%BE%E8%AE%A1%E6%8C%87%E5%8D%97) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200105-2021%20%E8%BD%AF%E4%BB%B6%E9%9A%8F%E6%9C%BA%E6%95%B0%E5%8F%91%E7%94%9F%E5%99%A8%E8%AE%BE%E8%AE%A1%E6%8C%87%E5%8D%97.pdf) |
+| `GM/T 0106-2021` | 银行卡终端产品密码应用技术要求 | `2021-10-18` | 18 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0106-2021_%E9%93%B6%E8%A1%8C%E5%8D%A1%E7%BB%88%E7%AB%AF%E4%BA%A7%E5%93%81%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200106-2021%20%E9%93%B6%E8%A1%8C%E5%8D%A1%E7%BB%88%E7%AB%AF%E4%BA%A7%E5%93%81%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82.pdf) |
+| `GM/T 0107-2021` | 智能IC卡密钥管理系统基本技术要求 | `2021-10-18` | 17 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0107-2021_%E6%99%BA%E8%83%BDIC%E5%8D%A1%E5%AF%86%E9%92%A5%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F%E5%9F%BA%E6%9C%AC%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200107-2021%20%E6%99%BA%E8%83%BDIC%E5%8D%A1%E5%AF%86%E9%92%A5%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F%E5%9F%BA%E6%9C%AC%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82.pdf) |
+| `GM/T 0108-2021` | 诱骗态84量子密钥分配产品技术规范 | `2021-10-18` | 27 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0108-2021_%E8%AF%B1%E9%AA%97%E6%80%8184%E9%87%8F%E5%AD%90%E5%AF%86%E9%92%A5%E5%88%86%E9%85%8D%E4%BA%A7%E5%93%81%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200108-2021%20%E8%AF%B1%E9%AA%97%E6%80%8184%E9%87%8F%E5%AD%90%E5%AF%86%E9%92%A5%E5%88%86%E9%85%8D%E4%BA%A7%E5%93%81%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0109-2021` | 基于云计算的电子签名服务技术要求 | `2021-10-18` | 16 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0109-2021_%E5%9F%BA%E4%BA%8E%E4%BA%91%E8%AE%A1%E7%AE%97%E7%9A%84%E7%94%B5%E5%AD%90%E7%AD%BE%E5%90%8D%E6%9C%8D%E5%8A%A1%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200109-2021%20%E5%9F%BA%E4%BA%8E%E4%BA%91%E8%AE%A1%E7%AE%97%E7%9A%84%E7%94%B5%E5%AD%90%E7%AD%BE%E5%90%8D%E6%9C%8D%E5%8A%A1%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82.pdf) |
+| `GM/T 0110-2021` | 密钥管理互操作协议规范 | `2021-10-18` | 158 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0110-2021_%E5%AF%86%E9%92%A5%E7%AE%A1%E7%90%86%E4%BA%92%E6%93%8D%E4%BD%9C%E5%8D%8F%E8%AE%AE%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200110-2021%20%E5%AF%86%E9%92%A5%E7%AE%A1%E7%90%86%E4%BA%92%E6%93%8D%E4%BD%9C%E5%8D%8F%E8%AE%AE%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0111-2021` | 区块链密码应用技术要求 | `2021-10-18` | 13 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0111-2021_%E5%8C%BA%E5%9D%97%E9%93%BE%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200111-2021%20%E5%8C%BA%E5%9D%97%E9%93%BE%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82.pdf) |
+| `GM/T 0112-2021` | PDF 格式文档的密码应用技术要求 | `2021-10-18` | 14 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0112-2021_PDF_%E6%A0%BC%E5%BC%8F%E6%96%87%E6%A1%A3%E7%9A%84%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200112-2021%20PDF%20%E6%A0%BC%E5%BC%8F%E6%96%87%E6%A1%A3%E7%9A%84%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82.pdf) |
+| `GM/T 0113-2021` | 在线快捷身份鉴别协议 | `2021-10-18` | 39 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0113-2021_%E5%9C%A8%E7%BA%BF%E5%BF%AB%E6%8D%B7%E8%BA%AB%E4%BB%BD%E9%89%B4%E5%88%AB%E5%8D%8F%E8%AE%AE) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200113-2021%20%E5%9C%A8%E7%BA%BF%E5%BF%AB%E6%8D%B7%E8%BA%AB%E4%BB%BD%E9%89%B4%E5%88%AB%E5%8D%8F%E8%AE%AE.pdf) |
+| `GM/T 0114-2021` | 诱骗态BB84量子密钥分配产品检测规范 | `2021-10-18` | 38 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0114-2021_%E8%AF%B1%E9%AA%97%E6%80%81BB84%E9%87%8F%E5%AD%90%E5%AF%86%E9%92%A5%E5%88%86%E9%85%8D%E4%BA%A7%E5%93%81%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200114-2021%20%E8%AF%B1%E9%AA%97%E6%80%81BB84%E9%87%8F%E5%AD%90%E5%AF%86%E9%92%A5%E5%88%86%E9%85%8D%E4%BA%A7%E5%93%81%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0115-2021` | 信息系统密码应用测评要求 | `2021-10-19` | 39 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0115-2021_%E4%BF%A1%E6%81%AF%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%B5%8B%E8%AF%84%E8%A6%81%E6%B1%82) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200115-2021%20%E4%BF%A1%E6%81%AF%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%B5%8B%E8%AF%84%E8%A6%81%E6%B1%82.pdf) |
+| `GM/T 0116-2021` | 信息系统密码应用测评过程指南 | `2021-10-19` | 19 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0116-2021_%E4%BF%A1%E6%81%AF%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%B5%8B%E8%AF%84%E8%BF%87%E7%A8%8B%E6%8C%87%E5%8D%97) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200116-2021%20%E4%BF%A1%E6%81%AF%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%B5%8B%E8%AF%84%E8%BF%87%E7%A8%8B%E6%8C%87%E5%8D%97.pdf) |
+| `GM/T 0117-2022` | 网络身份服务密码应用技术要求 | `2022-11-20` | 24 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0117-2022_%E7%BD%91%E7%BB%9C%E8%BA%AB%E4%BB%BD%E6%9C%8D%E5%8A%A1%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200117-2022%20%E7%BD%91%E7%BB%9C%E8%BA%AB%E4%BB%BD%E6%9C%8D%E5%8A%A1%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82.pdf) |
+| `GM/T 0118-2022` | 浏览器数字证书应用接口规范 | `2022-11-20` | 31 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0118-2022_%E6%B5%8F%E8%A7%88%E5%99%A8%E6%95%B0%E5%AD%97%E8%AF%81%E4%B9%A6%E5%BA%94%E7%94%A8%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200118-2022%20%E6%B5%8F%E8%A7%88%E5%99%A8%E6%95%B0%E5%AD%97%E8%AF%81%E4%B9%A6%E5%BA%94%E7%94%A8%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0119-2022` | PLC控制系统及PLC控制器密码应用技术规范 | `2022-11-20` | 93 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0119-2022_PLC%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%BB%9F%E5%8F%8APLC%E6%8E%A7%E5%88%B6%E5%99%A8%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200119-2022%20PLC%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%BB%9F%E5%8F%8APLC%E6%8E%A7%E5%88%B6%E5%99%A8%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0120-2022` | 基于云计算的电子签名服务技术实施指南 | `2022-11-20` | 26 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0120-2022_%E5%9F%BA%E4%BA%8E%E4%BA%91%E8%AE%A1%E7%AE%97%E7%9A%84%E7%94%B5%E5%AD%90%E7%AD%BE%E5%90%8D%E6%9C%8D%E5%8A%A1%E6%8A%80%E6%9C%AF%E5%AE%9E%E6%96%BD%E6%8C%87%E5%8D%97) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200120-2022%20%E5%9F%BA%E4%BA%8E%E4%BA%91%E8%AE%A1%E7%AE%97%E7%9A%84%E7%94%B5%E5%AD%90%E7%AD%BE%E5%90%8D%E6%9C%8D%E5%8A%A1%E6%8A%80%E6%9C%AF%E5%AE%9E%E6%96%BD%E6%8C%87%E5%8D%97.pdf) |
+| `GM/T 0121-2022` | 密码卡检测规范 | `2022-11-20` | 12 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0121-2022_%E5%AF%86%E7%A0%81%E5%8D%A1%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200121-2022%20%E5%AF%86%E7%A0%81%E5%8D%A1%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0122-2022` | 区块链密码检测规范 | `2022-11-20` | 14 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0122-2022_%E5%8C%BA%E5%9D%97%E9%93%BE%E5%AF%86%E7%A0%81%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200122-2022%20%E5%8C%BA%E5%9D%97%E9%93%BE%E5%AF%86%E7%A0%81%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0123-2022` | 时间戳服务器密码检测规范 | `2022-11-20` | 9 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0123-2022_%E6%97%B6%E9%97%B4%E6%88%B3%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%AF%86%E7%A0%81%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200123-2022%20%E6%97%B6%E9%97%B4%E6%88%B3%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%AF%86%E7%A0%81%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0124-2022` | 安全隔离与信息交换产品密码检测规范 | `2022-11-20` | 11 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0124-2022_%E5%AE%89%E5%85%A8%E9%9A%94%E7%A6%BB%E4%B8%8E%E4%BF%A1%E6%81%AF%E4%BA%A4%E6%8D%A2%E4%BA%A7%E5%93%81%E5%AF%86%E7%A0%81%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200124-2022%20%E5%AE%89%E5%85%A8%E9%9A%94%E7%A6%BB%E4%B8%8E%E4%BF%A1%E6%81%AF%E4%BA%A4%E6%8D%A2%E4%BA%A7%E5%93%81%E5%AF%86%E7%A0%81%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0125.1-2022` | JSON Web 密码应用语法规范第1部分:算法标识 | `2022-11-20` | 7 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0125.1-2022_JSON_Web_%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E8%AF%AD%E6%B3%95%E8%A7%84%E8%8C%83%E7%AC%AC1%E9%83%A8%E5%88%86_%E7%AE%97%E6%B3%95%E6%A0%87%E8%AF%86) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200125.1-2022%20JSON%20Web%20%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E8%AF%AD%E6%B3%95%E8%A7%84%E8%8C%83%E7%AC%AC1%E9%83%A8%E5%88%86%20%E7%AE%97%E6%B3%95%E6%A0%87%E8%AF%86.pdf) |
+| `GM/T 0125.2-2022` | JSON Web 密码应用语法规范第2部分:数字签名 | `2022-11-20` | 19 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0125.2-2022_JSON_Web_%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E8%AF%AD%E6%B3%95%E8%A7%84%E8%8C%83%E7%AC%AC2%E9%83%A8%E5%88%86_%E6%95%B0%E5%AD%97%E7%AD%BE%E5%90%8D) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200125.2-2022%20JSON%20Web%20%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E8%AF%AD%E6%B3%95%E8%A7%84%E8%8C%83%E7%AC%AC2%E9%83%A8%E5%88%86%20%E6%95%B0%E5%AD%97%E7%AD%BE%E5%90%8D.pdf) |
+| `GM/T 0125.3-2022` | JSON Web 密码应用语法规范第3部分:数据加密 | `2022-11-20` | 26 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0125.3-2022_JSON_Web_%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E8%AF%AD%E6%B3%95%E8%A7%84%E8%8C%83%E7%AC%AC3%E9%83%A8%E5%88%86_%E6%95%B0%E6%8D%AE%E5%8A%A0%E5%AF%86) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200125.3-2022%20JSON%20Web%20%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E8%AF%AD%E6%B3%95%E8%A7%84%E8%8C%83%E7%AC%AC3%E9%83%A8%E5%88%86%20%E6%95%B0%E6%8D%AE%E5%8A%A0%E5%AF%86.pdf) |
+| `GM/T 0125.4-2022` | JSON Web 密码应用语法规范第4部分:密钥 | `2022-11-20` | 15 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0125.4-2022_JSON_Web_%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E8%AF%AD%E6%B3%95%E8%A7%84%E8%8C%83%E7%AC%AC4%E9%83%A8%E5%88%86_%E5%AF%86%E9%92%A5) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200125.4-2022%20JSON%20Web%20%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E8%AF%AD%E6%B3%95%E8%A7%84%E8%8C%83%E7%AC%AC4%E9%83%A8%E5%88%86%20%E5%AF%86%E9%92%A5.pdf) |
+| `GM/T 0126-2023` | HTML密码应用置标语法 | `2023-12-04` | 14 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0126-2023_HTML%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E7%BD%AE%E6%A0%87%E8%AF%AD%E6%B3%95) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200126-2023%20HTML%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E7%BD%AE%E6%A0%87%E8%AF%AD%E6%B3%95.pdf) |
+| `GM/T 0127-2023` | 移动终端密码模块应用接口规范 | `2023-12-04` | 46 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0127-2023_%E7%A7%BB%E5%8A%A8%E7%BB%88%E7%AB%AF%E5%AF%86%E7%A0%81%E6%A8%A1%E5%9D%97%E5%BA%94%E7%94%A8%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200127-2023%20%E7%A7%BB%E5%8A%A8%E7%BB%88%E7%AB%AF%E5%AF%86%E7%A0%81%E6%A8%A1%E5%9D%97%E5%BA%94%E7%94%A8%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0128-2023` | 数据报传输层密码协议规范 | `2023-12-04` | 22 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0128-2023_%E6%95%B0%E6%8D%AE%E6%8A%A5%E4%BC%A0%E8%BE%93%E5%B1%82%E5%AF%86%E7%A0%81%E5%8D%8F%E8%AE%AE%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200128-2023%20%E6%95%B0%E6%8D%AE%E6%8A%A5%E4%BC%A0%E8%BE%93%E5%B1%82%E5%AF%86%E7%A0%81%E5%8D%8F%E8%AE%AE%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0129-2023` | SSH密码协议规范 | `2023-12-04` | 26 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0129-2023_SSH%E5%AF%86%E7%A0%81%E5%8D%8F%E8%AE%AE%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200129-2023%20SSH%E5%AF%86%E7%A0%81%E5%8D%8F%E8%AE%AE%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0130-2023` | 基于SM2算法的无证书及隐式证书公钥机制 | `2023-12-04` | 32 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0130-2023_%E5%9F%BA%E4%BA%8ESM2%E7%AE%97%E6%B3%95%E7%9A%84%E6%97%A0%E8%AF%81%E4%B9%A6%E5%8F%8A%E9%9A%90%E5%BC%8F%E8%AF%81%E4%B9%A6%E5%85%AC%E9%92%A5%E6%9C%BA%E5%88%B6) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200130-2023%20%E5%9F%BA%E4%BA%8ESM2%E7%AE%97%E6%B3%95%E7%9A%84%E6%97%A0%E8%AF%81%E4%B9%A6%E5%8F%8A%E9%9A%90%E5%BC%8F%E8%AF%81%E4%B9%A6%E5%85%AC%E9%92%A5%E6%9C%BA%E5%88%B6.pdf) |
+| `GM/T 0131-2023` | 电子签章应用接口规范 | `2023-12-04` | 66 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0131-2023_%E7%94%B5%E5%AD%90%E7%AD%BE%E7%AB%A0%E5%BA%94%E7%94%A8%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200131-2023%20%E7%94%B5%E5%AD%90%E7%AD%BE%E7%AB%A0%E5%BA%94%E7%94%A8%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0132-2023` | 信息系统密码应用实施指南 | `2023-12-04` | 30 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0132-2023_%E4%BF%A1%E6%81%AF%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E5%AE%9E%E6%96%BD%E6%8C%87%E5%8D%97) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200132-2023%20%E4%BF%A1%E6%81%AF%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E5%AE%9E%E6%96%BD%E6%8C%87%E5%8D%97.pdf) |
+| `GM/T 0133-2024` | 关键信息基础设施密码应用要求 | `2024-12-27` | 20 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0133-2024_%E5%85%B3%E9%94%AE%E4%BF%A1%E6%81%AF%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E8%A6%81%E6%B1%82) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200133-2024%20%E5%85%B3%E9%94%AE%E4%BF%A1%E6%81%AF%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E8%A6%81%E6%B1%82.pdf) |
+| `GM/T 0134-2024` | 密码模块安全设计指南 | `2024-12-27` | 40 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0134-2024_%E5%AF%86%E7%A0%81%E6%A8%A1%E5%9D%97%E5%AE%89%E5%85%A8%E8%AE%BE%E8%AE%A1%E6%8C%87%E5%8D%97) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200134-2024%20%E5%AF%86%E7%A0%81%E6%A8%A1%E5%9D%97%E5%AE%89%E5%85%A8%E8%AE%BE%E8%AE%A1%E6%8C%87%E5%8D%97.pdf) |
+| `GM/T 0135-2024` | 多方安全计算 技术框架 | `2024-12-27` | 24 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0135-2024_%E5%A4%9A%E6%96%B9%E5%AE%89%E5%85%A8%E8%AE%A1%E7%AE%97%E6%8A%80%E6%9C%AF%E6%A1%86%E6%9E%B6) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200135-2024%20%E5%A4%9A%E6%96%B9%E5%AE%89%E5%85%A8%E8%AE%A1%E7%AE%97%E6%8A%80%E6%9C%AF%E6%A1%86%E6%9E%B6.pdf) |
+| `GM/T 0136-2024` | 密码应用HTTP接口规范 | `2024-12-27` | 40 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0136-2024_%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8_HTTP%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200136-2024%20%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%20HTTP%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0137-2024` | 密码卡技术要求 | `2024-12-27` | 16 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0137-2024_%E5%AF%86%E7%A0%81%E5%8D%A1%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200137-2024%20%E5%AF%86%E7%A0%81%E5%8D%A1%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82.pdf) |
+| `GM/T 0138-2024` | C-V2X车联网证书策略与认证业务声明框架 | `2024-12-27` | 44 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0138-2024_C-V2X%E8%BD%A6%E8%81%94%E7%BD%91%E8%AF%81%E4%B9%A6%E7%AD%96%E7%95%A5%E4%B8%8E%E8%AE%A4%E8%AF%81%E4%B8%9A%E5%8A%A1%E5%A3%B0%E6%98%8E%E6%A1%86%E6%9E%B6) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200138-2024%20C-V2X%E8%BD%A6%E8%81%94%E7%BD%91%E8%AF%81%E4%B9%A6%E7%AD%96%E7%95%A5%E4%B8%8E%E8%AE%A4%E8%AF%81%E4%B8%9A%E5%8A%A1%E5%A3%B0%E6%98%8E%E6%A1%86%E6%9E%B6.pdf) |
+| `GM/T 0139-2024` | 信息系统密码应用安全管理体系 | `2024-12-27` | 28 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0139-2024_%E4%BF%A1%E6%81%AF%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86%E4%BD%93%E7%B3%BB) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200139-2024%20%E4%BF%A1%E6%81%AF%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86%E4%BD%93%E7%B3%BB.pdf) |
+| `GM/T 0140-2024` | 支付系统个人可信确认密码应用技术规范 | `2024-12-27` | 16 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0140-2024_%E6%94%AF%E4%BB%98%E7%B3%BB%E7%BB%9F%E4%B8%AA%E4%BA%BA%E5%8F%AF%E4%BF%A1%E7%A1%AE%E8%AE%A4%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200140-2024%20%E6%94%AF%E4%BB%98%E7%B3%BB%E7%BB%9F%E4%B8%AA%E4%BA%BA%E5%8F%AF%E4%BF%A1%E7%A1%AE%E8%AE%A4%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0141-2024` | V2X证书认证系统检测规范 | `2024-12-27` | 36 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0141-2024_V2X%E8%AF%81%E4%B9%A6%E8%AE%A4%E8%AF%81%E7%B3%BB%E7%BB%9F%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200141-2024%20V2X%E8%AF%81%E4%B9%A6%E8%AE%A4%E8%AF%81%E7%B3%BB%E7%BB%9F%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0142-2024` | 云服务器密码机检测规范 | `2024-12-27` | 32 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0142-2024_%E4%BA%91%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%AF%86%E7%A0%81%E6%9C%BA%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200142-2024%20%E4%BA%91%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%AF%86%E7%A0%81%E6%9C%BA%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0143-2024` | 对称密钥管理系统检测规范 | `2024-12-27` | 28 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0143-2024_%E5%AF%B9%E7%A7%B0%E5%AF%86%E9%92%A5%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200143-2024%20%E5%AF%B9%E7%A7%B0%E5%AF%86%E9%92%A5%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83.pdf) |
+
+</details>
+
+<details>
+<summary><strong>GM/Y 研究报告（共 16 份）</strong> — 密码行业标准化研究报告与《密码标准使用指南》（含 2025 最新版指南与 14 份前沿密码报告）</summary>
+
+| 标准编号 | 标准名称 | 发布 / 年份 | 页数 | 查阅入口 |
+| :--- | :--- | :---: | :---: | :---: |
+| `GM/Y 5001-2025` | 密码标准使用指南 | `2025-09-01` | 307 页 | [在线阅读](https://bz.gmkit.cn/doc/GMY_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A_GMY_5001-2025_%E5%AF%86%E7%A0%81%E6%A0%87%E5%87%86%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97) · [仓库 PDF](./GMY%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A/GMY%205001-2025%20%E5%AF%86%E7%A0%81%E6%A0%87%E5%87%86%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97.pdf) |
+| `GM/Y 5002-2018` | 云计算身份鉴别服务密码标准体系 | `2018-06-01` | 56 页 | [在线阅读](https://bz.gmkit.cn/doc/GMY_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A_GMY_5002-2018_%E4%BA%91%E8%AE%A1%E7%AE%97%E8%BA%AB%E4%BB%BD%E9%89%B4%E5%88%AB%E6%9C%8D%E5%8A%A1%E5%AF%86%E7%A0%81%E6%A0%87%E5%87%86%E4%BD%93%E7%B3%BB) · [仓库 PDF](./GMY%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A/GMY%205002-2018%20%E4%BA%91%E8%AE%A1%E7%AE%97%E8%BA%AB%E4%BB%BD%E9%89%B4%E5%88%AB%E6%9C%8D%E5%8A%A1%E5%AF%86%E7%A0%81%E6%A0%87%E5%87%86%E4%BD%93%E7%B3%BB.pdf) |
+| `GM/Y 5003-2024` | 多方安全计算密码技术研究 | `2024-12-01` | 89 页 | [在线阅读](https://bz.gmkit.cn/doc/GMY_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A_GMY_5003-2024_%E5%A4%9A%E6%96%B9%E5%AE%89%E5%85%A8%E8%AE%A1%E7%AE%97%E5%AF%86%E7%A0%81%E6%8A%80%E6%9C%AF%E7%A0%94%E7%A9%B6) · [仓库 PDF](./GMY%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A/GMY%205003-2024%20%E5%A4%9A%E6%96%B9%E5%AE%89%E5%85%A8%E8%AE%A1%E7%AE%97%E5%AF%86%E7%A0%81%E6%8A%80%E6%9C%AF%E7%A0%94%E7%A9%B6.pdf) |
+| `GM/Y 5004-2024` | 数据安全密码技术应用研究 | `2024-12-01` | 56 页 | [在线阅读](https://bz.gmkit.cn/doc/GMY_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A_GMY_5004-2024_%E6%95%B0%E6%8D%AE%E5%AE%89%E5%85%A8%E5%AF%86%E7%A0%81%E6%8A%80%E6%9C%AF%E5%BA%94%E7%94%A8%E7%A0%94%E7%A9%B6) · [仓库 PDF](./GMY%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A/GMY%205004-2024%20%E6%95%B0%E6%8D%AE%E5%AE%89%E5%85%A8%E5%AF%86%E7%A0%81%E6%8A%80%E6%9C%AF%E5%BA%94%E7%94%A8%E7%A0%94%E7%A9%B6.pdf) |
+| `GM/Y 5005-2024` | 密码功能服务安全要求及评估标准研究 | `2024-12-01` | 58 页 | [在线阅读](https://bz.gmkit.cn/doc/GMY_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A_GMY_5005-2024_%E5%AF%86%E7%A0%81%E5%8A%9F%E8%83%BD%E6%9C%8D%E5%8A%A1%E5%AE%89%E5%85%A8%E8%A6%81%E6%B1%82%E5%8F%8A%E8%AF%84%E4%BC%B0%E6%A0%87%E5%87%86%E7%A0%94%E7%A9%B6) · [仓库 PDF](./GMY%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A/GMY%205005-2024%20%E5%AF%86%E7%A0%81%E5%8A%9F%E8%83%BD%E6%9C%8D%E5%8A%A1%E5%AE%89%E5%85%A8%E8%A6%81%E6%B1%82%E5%8F%8A%E8%AF%84%E4%BC%B0%E6%A0%87%E5%87%86%E7%A0%94%E7%A9%B6.pdf) |
+| `GM/Y 5006-2024` | 信息系统密钥生命周期选取研究 | `2024-12-01` | 33 页 | [在线阅读](https://bz.gmkit.cn/doc/GMY_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A_GMY_5006-2024_%E4%BF%A1%E6%81%AF%E7%B3%BB%E7%BB%9F%E5%AF%86%E9%92%A5%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F%E9%80%89%E5%8F%96%E7%A0%94%E7%A9%B6) · [仓库 PDF](./GMY%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A/GMY%205006-2024%20%E4%BF%A1%E6%81%AF%E7%B3%BB%E7%BB%9F%E5%AF%86%E9%92%A5%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F%E9%80%89%E5%8F%96%E7%A0%94%E7%A9%B6.pdf) |
+| `GM/Y 5007-2024` | 基于SM4密码算法的保留格式加密技术研究 | `2024-12-01` | 69 页 | [在线阅读](https://bz.gmkit.cn/doc/GMY_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A_GMY_5007-2024_%E5%9F%BA%E4%BA%8ESM4%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E7%9A%84%E4%BF%9D%E7%95%99%E6%A0%BC%E5%BC%8F%E5%8A%A0%E5%AF%86%E6%8A%80%E6%9C%AF%E7%A0%94%E7%A9%B6) · [仓库 PDF](./GMY%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A/GMY%205007-2024%20%E5%9F%BA%E4%BA%8ESM4%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E7%9A%84%E4%BF%9D%E7%95%99%E6%A0%BC%E5%BC%8F%E5%8A%A0%E5%AF%86%E6%8A%80%E6%9C%AF%E7%A0%94%E7%A9%B6.pdf) |
+| `GM/Y 5008-2024` | 基于可信执行环境的密码模块技术研究 | `2024-12-01` | 37 页 | [在线阅读](https://bz.gmkit.cn/doc/GMY_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A_GMY_5008-2024_%E5%9F%BA%E4%BA%8E%E5%8F%AF%E4%BF%A1%E6%89%A7%E8%A1%8C%E7%8E%AF%E5%A2%83%E7%9A%84%E5%AF%86%E7%A0%81%E6%A8%A1%E5%9D%97%E6%8A%80%E6%9C%AF%E7%A0%94%E7%A9%B6) · [仓库 PDF](./GMY%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A/GMY%205008-2024%20%E5%9F%BA%E4%BA%8E%E5%8F%AF%E4%BF%A1%E6%89%A7%E8%A1%8C%E7%8E%AF%E5%A2%83%E7%9A%84%E5%AF%86%E7%A0%81%E6%A8%A1%E5%9D%97%E6%8A%80%E6%9C%AF%E7%A0%94%E7%A9%B6.pdf) |
+| `GM/Y 5009-2024` | 区块链隐私保护机制中的范围证明算法和环签名算法研究 | `2024-12-01` | 46 页 | [在线阅读](https://bz.gmkit.cn/doc/GMY_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A_GMY_5009-2024_%E5%8C%BA%E5%9D%97%E9%93%BE%E9%9A%90%E7%A7%81%E4%BF%9D%E6%8A%A4%E6%9C%BA%E5%88%B6%E4%B8%AD%E7%9A%84%E8%8C%83%E5%9B%B4%E8%AF%81%E6%98%8E%E7%AE%97%E6%B3%95%E5%92%8C%E7%8E%AF%E7%AD%BE%E5%90%8D%E7%AE%97%E6%B3%95%E7%A0%94%E7%A9%B6) · [仓库 PDF](./GMY%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A/GMY%205009-2024%20%E5%8C%BA%E5%9D%97%E9%93%BE%E9%9A%90%E7%A7%81%E4%BF%9D%E6%8A%A4%E6%9C%BA%E5%88%B6%E4%B8%AD%E7%9A%84%E8%8C%83%E5%9B%B4%E8%AF%81%E6%98%8E%E7%AE%97%E6%B3%95%E5%92%8C%E7%8E%AF%E7%AD%BE%E5%90%8D%E7%AE%97%E6%B3%95%E7%A0%94%E7%A9%B6.pdf) |
+| `GM/Y 5010-2024` | 秘密分享技术研究 | `2024-12-01` | 50 页 | [在线阅读](https://bz.gmkit.cn/doc/GMY_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A_GMY_5010-2024_%E7%A7%98%E5%AF%86%E5%88%86%E4%BA%AB%E6%8A%80%E6%9C%AF%E7%A0%94%E7%A9%B6) · [仓库 PDF](./GMY%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A/GMY%205010-2024%20%E7%A7%98%E5%AF%86%E5%88%86%E4%BA%AB%E6%8A%80%E6%9C%AF%E7%A0%94%E7%A9%B6.pdf) |
+| `GM/Y 5011-2024` | 车联网密码应用标准体系研究 | `2024-12-01` | 107 页 | [在线阅读](https://bz.gmkit.cn/doc/GMY_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A_GMY_5011-2024_%E8%BD%A6%E8%81%94%E7%BD%91%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%A0%87%E5%87%86%E4%BD%93%E7%B3%BB%E7%A0%94%E7%A9%B6) · [仓库 PDF](./GMY%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A/GMY%205011-2024%20%E8%BD%A6%E8%81%94%E7%BD%91%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%A0%87%E5%87%86%E4%BD%93%E7%B3%BB%E7%A0%94%E7%A9%B6.pdf) |
+| `GM/Y 5012-2024` | 北斗短报文密码技术应用研究 | `2024-12-01` | 62 页 | [在线阅读](https://bz.gmkit.cn/doc/GMY_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A_GMY_5012-2024_%E5%8C%97%E6%96%97%E7%9F%AD%E6%8A%A5%E6%96%87%E5%AF%86%E7%A0%81%E6%8A%80%E6%9C%AF%E5%BA%94%E7%94%A8%E7%A0%94%E7%A9%B6) · [仓库 PDF](./GMY%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A/GMY%205012-2024%20%E5%8C%97%E6%96%97%E7%9F%AD%E6%8A%A5%E6%96%87%E5%AF%86%E7%A0%81%E6%8A%80%E6%9C%AF%E5%BA%94%E7%94%A8%E7%A0%94%E7%A9%B6.pdf) |
+| `GM/Y 5013-2024` | 电子合同服务平台密码应用技术研究 | `2024-12-01` | 65 页 | [在线阅读](https://bz.gmkit.cn/doc/GMY_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A_GMY_5013-2024_%E7%94%B5%E5%AD%90%E5%90%88%E5%90%8C%E6%9C%8D%E5%8A%A1%E5%B9%B3%E5%8F%B0%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E7%A0%94%E7%A9%B6) · [仓库 PDF](./GMY%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A/GMY%205013-2024%20%E7%94%B5%E5%AD%90%E5%90%88%E5%90%8C%E6%9C%8D%E5%8A%A1%E5%B9%B3%E5%8F%B0%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E7%A0%94%E7%A9%B6.pdf) |
+| `GM/Y 5014-2024` | 涉及身份管理的个人信息保护技术研究 | `2024-12-01` | 64 页 | [在线阅读](https://bz.gmkit.cn/doc/GMY_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A_GMY_5014-2024_%E6%B6%89%E5%8F%8A%E8%BA%AB%E4%BB%BD%E7%AE%A1%E7%90%86%E7%9A%84%E4%B8%AA%E4%BA%BA%E4%BF%A1%E6%81%AF%E4%BF%9D%E6%8A%A4%E6%8A%80%E6%9C%AF%E7%A0%94%E7%A9%B6) · [仓库 PDF](./GMY%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A/GMY%205014-2024%20%E6%B6%89%E5%8F%8A%E8%BA%AB%E4%BB%BD%E7%AE%A1%E7%90%86%E7%9A%84%E4%B8%AA%E4%BA%BA%E4%BF%A1%E6%81%AF%E4%BF%9D%E6%8A%A4%E6%8A%80%E6%9C%AF%E7%A0%94%E7%A9%B6.pdf) |
+| `GM/Y 5015-2024` | 政务云密码应用安全性测评研究 | `2024-12-01` | 43 页 | [在线阅读](https://bz.gmkit.cn/doc/GMY_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A_GMY_5015-2024_%E6%94%BF%E5%8A%A1%E4%BA%91%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E5%AE%89%E5%85%A8%E6%80%A7%E6%B5%8B%E8%AF%84%E7%A0%94%E7%A9%B6) · [仓库 PDF](./GMY%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A/GMY%205015-2024%20%E6%94%BF%E5%8A%A1%E4%BA%91%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E5%AE%89%E5%85%A8%E6%80%A7%E6%B5%8B%E8%AF%84%E7%A0%94%E7%A9%B6.pdf) |
+| `GM/Y 5016-2024` | 车载SoC密码模块保护轮廓与测评要求研究 | `2024-12-01` | 59 页 | [在线阅读](https://bz.gmkit.cn/doc/GMY_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A_GMY_5016-2024_%E8%BD%A6%E8%BD%BDSoC%E5%AF%86%E7%A0%81%E6%A8%A1%E5%9D%97%E4%BF%9D%E6%8A%A4%E8%BD%AE%E5%BB%93%E4%B8%8E%E6%B5%8B%E8%AF%84%E8%A6%81%E6%B1%82%E7%A0%94%E7%A9%B6) · [仓库 PDF](./GMY%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A/GMY%205016-2024%20%E8%BD%A6%E8%BD%BDSoC%E5%AF%86%E7%A0%81%E6%A8%A1%E5%9D%97%E4%BF%9D%E6%8A%A4%E8%BD%AE%E5%BB%93%E4%B8%8E%E6%B5%8B%E8%AF%84%E8%A6%81%E6%B1%82%E7%A0%94%E7%A9%B6.pdf) |
+
+</details>
+
+<details>
+<summary><strong>GM/Z 指导文件（共 1 份）</strong> — 密码行业标准化指导性技术文件（《GM/Z 4001-2013 密码术语》）</summary>
+
+| 标准编号 | 标准名称 | 发布 / 年份 | 页数 | 查阅入口 |
+| :--- | :--- | :---: | :---: | :---: |
+| `GM/Z 4001-2013` | 密码术语 | `2013-06-20` | 26 页 | [在线阅读](https://bz.gmkit.cn/doc/GMZ_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%8C%87%E5%AF%BC%E6%80%A7%E6%A0%87%E5%87%86_GMZ_4001-2013_%E5%AF%86%E7%A0%81%E6%9C%AF%E8%AF%AD) · [仓库 PDF](./GMZ%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%8C%87%E5%AF%BC%E6%80%A7%E6%A0%87%E5%87%86/GMZ%204001-2013%20%E5%AF%86%E7%A0%81%E6%9C%AF%E8%AF%AD.pdf) |
+
+</details>
+
+<details>
+<summary><strong>历史废止归档（共 19 份）</strong> — 已被 2023—2025 新版标准修订替代的历史行业标准原件，供存量系统兼容与历史条文对照</summary>
+
+| 标准编号 | 标准名称 | 发布 / 年份 | 页数 | 查阅入口 |
+| :--- | :--- | :---: | :---: | :---: |
+| `GM/T 0009-2012` | SM2密码算法使用规范 | `2012` | 12 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E5%BA%9F%E6%AD%A2_GMT_0009-2012_SM2%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E4%BD%BF%E7%94%A8%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E5%BA%9F%E6%AD%A2%EF%BC%89/GMT%200009-2012%20SM2%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%E4%BD%BF%E7%94%A8%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0028-2014` | 密码模块安全技术要求 | `2014` | 60 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E5%BA%9F%E6%AD%A2_GMT_0028-2014_%E5%AF%86%E7%A0%81%E6%A8%A1%E5%9D%97%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E5%BA%9F%E6%AD%A2%EF%BC%89/GMT%200028-2014%20%E5%AF%86%E7%A0%81%E6%A8%A1%E5%9D%97%E5%AE%89%E5%85%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82.pdf) |
+| `GM/T 0031-2014` | 安全电子签章密码技术规范 | `2014` | 11 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E5%BA%9F%E6%AD%A2_GMT_0031-2014_%E5%AE%89%E5%85%A8%E7%94%B5%E5%AD%90%E7%AD%BE%E7%AB%A0%E5%AF%86%E7%A0%81%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E5%BA%9F%E6%AD%A2%EF%BC%89/GMT%200031-2014%20%E5%AE%89%E5%85%A8%E7%94%B5%E5%AD%90%E7%AD%BE%E7%AB%A0%E5%AF%86%E7%A0%81%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0035.1-2014` | 射频识别系统密码应用技术要求 第1部分:密码安全保护框架及安全级别 | `2014` | 21 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E5%BA%9F%E6%AD%A2_GMT_0035.1-2014_%E5%B0%84%E9%A2%91%E8%AF%86%E5%88%AB%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82_%E7%AC%AC1%E9%83%A8%E5%88%86_%E5%AF%86%E7%A0%81%E5%AE%89%E5%85%A8%E4%BF%9D%E6%8A%A4%E6%A1%86%E6%9E%B6%E5%8F%8A%E5%AE%89%E5%85%A8%E7%BA%A7%E5%88%AB) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E5%BA%9F%E6%AD%A2%EF%BC%89/GMT%200035.1-2014%20%E5%B0%84%E9%A2%91%E8%AF%86%E5%88%AB%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82%20%E7%AC%AC1%E9%83%A8%E5%88%86%EF%BC%9A%E5%AF%86%E7%A0%81%E5%AE%89%E5%85%A8%E4%BF%9D%E6%8A%A4%E6%A1%86%E6%9E%B6%E5%8F%8A%E5%AE%89%E5%85%A8%E7%BA%A7%E5%88%AB.pdf) |
+| `GM/T 0035.2-2014` | 射频识别系统密码应用技术要求 第2部分:电子标签芯片密码应用技术要求 | `2014` | 15 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E5%BA%9F%E6%AD%A2_GMT_0035.2-2014_%E5%B0%84%E9%A2%91%E8%AF%86%E5%88%AB%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82_%E7%AC%AC2%E9%83%A8%E5%88%86_%E7%94%B5%E5%AD%90%E6%A0%87%E7%AD%BE%E8%8A%AF%E7%89%87%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E5%BA%9F%E6%AD%A2%EF%BC%89/GMT%200035.2-2014%20%E5%B0%84%E9%A2%91%E8%AF%86%E5%88%AB%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82%20%E7%AC%AC2%E9%83%A8%E5%88%86%EF%BC%9A%E7%94%B5%E5%AD%90%E6%A0%87%E7%AD%BE%E8%8A%AF%E7%89%87%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82.pdf) |
+| `GM/T 0035.3-2014` | 射频识别系统密码应用技术要求 第3部分:读写器密码应用技术要求 | `2014` | 16 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E5%BA%9F%E6%AD%A2_GMT_0035.3-2014_%E5%B0%84%E9%A2%91%E8%AF%86%E5%88%AB%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82_%E7%AC%AC3%E9%83%A8%E5%88%86_%E8%AF%BB%E5%86%99%E5%99%A8%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E5%BA%9F%E6%AD%A2%EF%BC%89/GMT%200035.3-2014%20%E5%B0%84%E9%A2%91%E8%AF%86%E5%88%AB%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82%20%E7%AC%AC%EF%BC%93%E9%83%A8%E5%88%86%EF%BC%9A%E8%AF%BB%E5%86%99%E5%99%A8%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82.pdf) |
+| `GM/T 0035.4-2014` | 射频识别系统密码应用技术要求 第4部分:电子标签与读写器通信密码应用技术要求 | `2014` | 13 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E5%BA%9F%E6%AD%A2_GMT_0035.4-2014_%E5%B0%84%E9%A2%91%E8%AF%86%E5%88%AB%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82_%E7%AC%AC4%E9%83%A8%E5%88%86_%E7%94%B5%E5%AD%90%E6%A0%87%E7%AD%BE%E4%B8%8E%E8%AF%BB%E5%86%99%E5%99%A8%E9%80%9A%E4%BF%A1%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E5%BA%9F%E6%AD%A2%EF%BC%89/GMT%200035.4-2014%20%E5%B0%84%E9%A2%91%E8%AF%86%E5%88%AB%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82%20%E7%AC%AC%EF%BC%94%E9%83%A8%E5%88%86%EF%BC%9A%E7%94%B5%E5%AD%90%E6%A0%87%E7%AD%BE%E4%B8%8E%E8%AF%BB%E5%86%99%E5%99%A8%E9%80%9A%E4%BF%A1%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82.pdf) |
+| `GM/T 0035.5-2014` | 射频识别系统密码应用技术要求 第5部分:密钥管理技术要求 | `2014` | 12 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E5%BA%9F%E6%AD%A2_GMT_0035.5-2014_%E5%B0%84%E9%A2%91%E8%AF%86%E5%88%AB%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82_%E7%AC%AC5%E9%83%A8%E5%88%86_%E5%AF%86%E9%92%A5%E7%AE%A1%E7%90%86%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E5%BA%9F%E6%AD%A2%EF%BC%89/GMT%200035.5-2014%20%E5%B0%84%E9%A2%91%E8%AF%86%E5%88%AB%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82%20%E7%AC%AC%EF%BC%95%E9%83%A8%E5%88%86%EF%BC%9A%E5%AF%86%E9%92%A5%E7%AE%A1%E7%90%86%E6%8A%80%E6%9C%AF%E8%A6%81%E6%B1%82.pdf) |
+| `GM/T 0039-2015` | 密码模块安全检测要求 | `2015` | 113 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E5%BA%9F%E6%AD%A2_GMT_0039-2015_%E5%AF%86%E7%A0%81%E6%A8%A1%E5%9D%97%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E8%A6%81%E6%B1%82) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E5%BA%9F%E6%AD%A2%EF%BC%89/GMT%200039-2015%20%E5%AF%86%E7%A0%81%E6%A8%A1%E5%9D%97%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E8%A6%81%E6%B1%82.pdf) |
+| `GM/T 0040-2015` | 射频识别标签模块密码检测准则 | `2015` | 20 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E5%BA%9F%E6%AD%A2_GMT_0040-2015_%E5%B0%84%E9%A2%91%E8%AF%86%E5%88%AB%E6%A0%87%E7%AD%BE%E6%A8%A1%E5%9D%97%E5%AF%86%E7%A0%81%E6%A3%80%E6%B5%8B%E5%87%86%E5%88%99) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E5%BA%9F%E6%AD%A2%EF%BC%89/GMT%200040-2015%20%E5%B0%84%E9%A2%91%E8%AF%86%E5%88%AB%E6%A0%87%E7%AD%BE%E6%A8%A1%E5%9D%97%E5%AF%86%E7%A0%81%E6%A3%80%E6%B5%8B%E5%87%86%E5%88%99.pdf) |
+| `GM/T 0041-2015` | 智能IC卡密码检测规范 | `2015` | 21 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E5%BA%9F%E6%AD%A2_GMT_0041-2015_%E6%99%BA%E8%83%BDIC%E5%8D%A1%E5%AF%86%E7%A0%81%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E5%BA%9F%E6%AD%A2%EF%BC%89/GMT%200041-2015%20%E6%99%BA%E8%83%BDIC%E5%8D%A1%E5%AF%86%E7%A0%81%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0043-2015` | 数字证书互操作检测规范 | `2015` | 16 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E5%BA%9F%E6%AD%A2_GMT_0043-2015_%E6%95%B0%E5%AD%97%E8%AF%81%E4%B9%A6%E4%BA%92%E6%93%8D%E4%BD%9C%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E5%BA%9F%E6%AD%A2%EF%BC%89/GMT%200043-2015%20%E6%95%B0%E5%AD%97%E8%AF%81%E4%B9%A6%E4%BA%92%E6%93%8D%E4%BD%9C%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0044.1-2016` | SM9 标识密码算法 第1部分:总则 | `2016` | 41 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E5%BA%9F%E6%AD%A2_GMT_0044.1-2016_SM9_%E6%A0%87%E8%AF%86%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95_%E7%AC%AC1%E9%83%A8%E5%88%86_%E6%80%BB%E5%88%99) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E5%BA%9F%E6%AD%A2%EF%BC%89/GMT%200044.1-2016%20SM9%20%E6%A0%87%E8%AF%86%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%20%E7%AC%AC1%E9%83%A8%E5%88%86%EF%BC%9A%E6%80%BB%E5%88%99.pdf) |
+| `GM/T 0044.2-2016` | SM9 标识密码算法 第2部分:数字签名算法 | `2016` | 13 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E5%BA%9F%E6%AD%A2_GMT_0044.2-2016_SM9_%E6%A0%87%E8%AF%86%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95_%E7%AC%AC2%E9%83%A8%E5%88%86_%E6%95%B0%E5%AD%97%E7%AD%BE%E5%90%8D%E7%AE%97%E6%B3%95) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E5%BA%9F%E6%AD%A2%EF%BC%89/GMT%200044.2-2016%20SM9%20%E6%A0%87%E8%AF%86%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%20%E7%AC%AC2%E9%83%A8%E5%88%86%EF%BC%9A%E6%95%B0%E5%AD%97%E7%AD%BE%E5%90%8D%E7%AE%97%E6%B3%95.pdf) |
+| `GM/T 0044.3-2016` | SM9 标识密码算法 第3部分:密钥交换协议 | `2016` | 13 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E5%BA%9F%E6%AD%A2_GMT_0044.3-2016_SM9_%E6%A0%87%E8%AF%86%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95_%E7%AC%AC3%E9%83%A8%E5%88%86_%E5%AF%86%E9%92%A5%E4%BA%A4%E6%8D%A2%E5%8D%8F%E8%AE%AE) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E5%BA%9F%E6%AD%A2%EF%BC%89/GMT%200044.3-2016%20SM9%20%E6%A0%87%E8%AF%86%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%20%E7%AC%AC3%E9%83%A8%E5%88%86%EF%BC%9A%E5%AF%86%E9%92%A5%E4%BA%A4%E6%8D%A2%E5%8D%8F%E8%AE%AE.pdf) |
+| `GM/T 0044.4-2016` | SM9 标识密码算法 第4部分:密钥封装机制和公钥加密算法 | `2016` | 17 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E5%BA%9F%E6%AD%A2_GMT_0044.4-2016_SM9_%E6%A0%87%E8%AF%86%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95_%E7%AC%AC4%E9%83%A8%E5%88%86_%E5%AF%86%E9%92%A5%E5%B0%81%E8%A3%85%E6%9C%BA%E5%88%B6%E5%92%8C%E5%85%AC%E9%92%A5%E5%8A%A0%E5%AF%86%E7%AE%97%E6%B3%95) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E5%BA%9F%E6%AD%A2%EF%BC%89/GMT%200044.4-2016%20SM9%20%E6%A0%87%E8%AF%86%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95%20%E7%AC%AC4%E9%83%A8%E5%88%86%EF%BC%9A%E5%AF%86%E9%92%A5%E5%B0%81%E8%A3%85%E6%9C%BA%E5%88%B6%E5%92%8C%E5%85%AC%E9%92%A5%E5%8A%A0%E5%AF%86%E7%AE%97%E6%B3%95.pdf) |
+| `GM/T 0046-2016` | 金融数据密码机检测规范 | `2016` | 22 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E5%BA%9F%E6%AD%A2_GMT_0046-2016_%E9%87%91%E8%9E%8D%E6%95%B0%E6%8D%AE%E5%AF%86%E7%A0%81%E6%9C%BA%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E5%BA%9F%E6%AD%A2%EF%BC%89/GMT%200046-2016%20%E9%87%91%E8%9E%8D%E6%95%B0%E6%8D%AE%E5%AF%86%E7%A0%81%E6%9C%BA%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83.pdf) |
+| `GM/T 0047-2016` | 安全电子签章密码检测规范 | `2016` | 10 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E5%BA%9F%E6%AD%A2_GMT_0047-2016_%E5%AE%89%E5%85%A8%E7%94%B5%E5%AD%90%E7%AD%BE%E7%AB%A0%E5%AF%86%E7%A0%81%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E5%BA%9F%E6%AD%A2%EF%BC%89/GMT%200047-2016%20%E5%AE%89%E5%85%A8%E7%94%B5%E5%AD%90%E7%AD%BE%E7%AB%A0%E5%AF%86%E7%A0%81%E6%A3%80%E6%B5%8B%E8%A7%84%E8%8C%83.pdf) |
+| `GM/Y 5001-2023` | 密码标准使用指南 | `2023` | 262 页 | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E5%BA%9F%E6%AD%A2_GMY_5001-2023_%E5%AF%86%E7%A0%81%E6%A0%87%E5%87%86%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97) · [仓库 PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E5%BA%9F%E6%AD%A2%EF%BC%89/GMY%205001-2023%20%E5%AF%86%E7%A0%81%E6%A0%87%E5%87%86%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97.pdf) |
+
+</details>
+
+<details>
+<summary><strong>英文译本 EN（共 15 份）</strong> — SM2、SM3、SM4、SM9 与 ZUC 祖冲之等核心商用密码算法英文版标准文本</summary>
+
+| 标准编号 | 标准名称 | 发布 / 年份 | 页数 | 查阅入口 |
+| :--- | :--- | :---: | :---: | :---: |
+| — | SM2 Public Key Cryptographic Algorithms Based on Elliptic Curves Part 1 General | — | 60 页 | [在线阅读](https://bz.gmkit.cn/doc/%E8%8B%B1%E6%96%87%E6%A0%87%E5%87%86_SM2_Public_Key_Cryptographic_Algorithms_Based_on_Elliptic_Curves_Part_1_General) · [仓库 PDF](./%E8%8B%B1%E6%96%87%E6%A0%87%E5%87%86/SM2%20Public%20Key%20Cryptographic%20Algorithms%20Based%20on%20Elliptic%20Curves%20Part%201%20General.pdf) |
+| — | SM2 Public Key Cryptographic Algorithms Based on Elliptic Curves Part 2 Digital Signature Algorithm | — | 16 页 | [在线阅读](https://bz.gmkit.cn/doc/%E8%8B%B1%E6%96%87%E6%A0%87%E5%87%86_SM2_Public_Key_Cryptographic_Algorithms_Based_on_Elliptic_Curves_Part_2_Digital_Signature_Algorithm) · [仓库 PDF](./%E8%8B%B1%E6%96%87%E6%A0%87%E5%87%86/SM2%20Public%20Key%20Cryptographic%20Algorithms%20Based%20on%20Elliptic%20Curves%20Part%202%20Digital%20Signature%20Algorithm.pdf) |
+| — | SM2 Public Key Cryptographic Algorithms Based on Elliptic Curves Part 3 Key Exchange Protocol | — | 22 页 | [在线阅读](https://bz.gmkit.cn/doc/%E8%8B%B1%E6%96%87%E6%A0%87%E5%87%86_SM2_Public_Key_Cryptographic_Algorithms_Based_on_Elliptic_Curves_Part_3_Key_Exchange_Protocol) · [仓库 PDF](./%E8%8B%B1%E6%96%87%E6%A0%87%E5%87%86/SM2%20Public%20Key%20Cryptographic%20Algorithms%20Based%20on%20Elliptic%20Curves%20Part%203%20Key%20Exchange%20Protocol.pdf) |
+| — | SM2 Public Key Cryptographic Algorithms Based on Elliptic Curves Part 4 Public Key Encryption Algorithm | — | 19 页 | [在线阅读](https://bz.gmkit.cn/doc/%E8%8B%B1%E6%96%87%E6%A0%87%E5%87%86_SM2_Public_Key_Cryptographic_Algorithms_Based_on_Elliptic_Curves_Part_4_Public_Key_Encryption_Algorithm) · [仓库 PDF](./%E8%8B%B1%E6%96%87%E6%A0%87%E5%87%86/SM2%20Public%20Key%20Cryptographic%20Algorithms%20Based%20on%20Elliptic%20Curves%20Part%204%20Public%20Key%20Encryption%20Algorithm.pdf) |
+| — | SM2 Public Key Cryptographic Algorithms Based on Elliptic Curves Part 5 Parameter Definition | — | 15 页 | [在线阅读](https://bz.gmkit.cn/doc/%E8%8B%B1%E6%96%87%E6%A0%87%E5%87%86_SM2_Public_Key_Cryptographic_Algorithms_Based_on_Elliptic_Curves_Part_5_Parameter_Definition) · [仓库 PDF](./%E8%8B%B1%E6%96%87%E6%A0%87%E5%87%86/SM2%20Public%20Key%20Cryptographic%20Algorithms%20Based%20on%20Elliptic%20Curves%20Part%205%20Parameter%20Definition.pdf) |
+| — | SM3 Cryptographic Hash Algorithm | — | 17 页 | [在线阅读](https://bz.gmkit.cn/doc/%E8%8B%B1%E6%96%87%E6%A0%87%E5%87%86_SM3_Cryptographic_Hash_Algorithm) · [仓库 PDF](./%E8%8B%B1%E6%96%87%E6%A0%87%E5%87%86/SM3%20Cryptographic%20Hash%20Algorithm.pdf) |
+| — | SM4 Block Cipher Algorithm | — | 8 页 | [在线阅读](https://bz.gmkit.cn/doc/%E8%8B%B1%E6%96%87%E6%A0%87%E5%87%86_SM4_Block_Cipher_Algorithm) · [仓库 PDF](./%E8%8B%B1%E6%96%87%E6%A0%87%E5%87%86/SM4%20Block%20Cipher%20Algorithm.pdf) |
+| — | SM9 Identity-based Cryptographic Algorithms Part 1: General | — | 48 页 | [在线阅读](https://bz.gmkit.cn/doc/%E8%8B%B1%E6%96%87%E6%A0%87%E5%87%86_SM9_Identity-based_Cryptographic_Algorithms_Part_1_General) · [仓库 PDF](./%E8%8B%B1%E6%96%87%E6%A0%87%E5%87%86/SM9%20Identity-based%20Cryptographic%20Algorithms%20Part%201%EF%BC%9A%20General.pdf) |
+| — | SM9 Identity-based Cryptographic Algorithms Part 2: Digital signature algorithm | — | 11 页 | [在线阅读](https://bz.gmkit.cn/doc/%E8%8B%B1%E6%96%87%E6%A0%87%E5%87%86_SM9_Identity-based_Cryptographic_Algorithms_Part_2_Digital_signature_algorithm) · [仓库 PDF](./%E8%8B%B1%E6%96%87%E6%A0%87%E5%87%86/SM9%20Identity-based%20Cryptographic%20Algorithms%20Part%202%EF%BC%9A%20Digital%20signature%20algorithm.pdf) |
+| — | SM9 Identity-based Cryptographic Algorithms Part 3: Key exchange protocol | — | 11 页 | [在线阅读](https://bz.gmkit.cn/doc/%E8%8B%B1%E6%96%87%E6%A0%87%E5%87%86_SM9_Identity-based_Cryptographic_Algorithms_Part_3_Key_exchange_protocol) · [仓库 PDF](./%E8%8B%B1%E6%96%87%E6%A0%87%E5%87%86/SM9%20Identity-based%20Cryptographic%20Algorithms%20Part%203%EF%BC%9A%20Key%20exchange%20protocol.pdf) |
+| — | SM9 Identity-based Cryptographic Algorithms Part 4: Key encapsulation mechanism and public key encryption algorithm | — | 15 页 | [在线阅读](https://bz.gmkit.cn/doc/%E8%8B%B1%E6%96%87%E6%A0%87%E5%87%86_SM9_Identity-based_Cryptographic_Algorithms_Part_4_Key_encapsulation_mechanism_and_public_key_encryption_algorithm) · [仓库 PDF](./%E8%8B%B1%E6%96%87%E6%A0%87%E5%87%86/SM9%20Identity-based%20Cryptographic%20Algorithms%20Part%204%EF%BC%9A%20Key%20encapsulation%20mechanism%20and%20public%20key%20encryption%20algorithm.pdf) |
+| — | SM9 Identity-based Cryptographic Algorithms Part 5: Parameter definition | — | 33 页 | [在线阅读](https://bz.gmkit.cn/doc/%E8%8B%B1%E6%96%87%E6%A0%87%E5%87%86_SM9_Identity-based_Cryptographic_Algorithms_Part_5_Parameter_definition) · [仓库 PDF](./%E8%8B%B1%E6%96%87%E6%A0%87%E5%87%86/SM9%20Identity-based%20Cryptographic%20Algorithms%20Part%205%EF%BC%9A%20Parameter%20definition.pdf) |
+| — | ZUC Stream Cipher Algorithm Part 1: Algorithm Description | — | 20 页 | [在线阅读](https://bz.gmkit.cn/doc/%E8%8B%B1%E6%96%87%E6%A0%87%E5%87%86_ZUC_Stream_Cipher_Algorithm_Part_1_Algorithm_Description) · [仓库 PDF](./%E8%8B%B1%E6%96%87%E6%A0%87%E5%87%86/ZUC%20Stream%20Cipher%20Algorithm%20Part%201%EF%BC%9A%20Algorithm%20Description.pdf) |
+| — | ZUC Stream Cipher Algorithm Part 2: Confidentiality Algorithm | — | 12 页 | [在线阅读](https://bz.gmkit.cn/doc/%E8%8B%B1%E6%96%87%E6%A0%87%E5%87%86_ZUC_Stream_Cipher_Algorithm_Part_2_Confidentiality_Algorithm) · [仓库 PDF](./%E8%8B%B1%E6%96%87%E6%A0%87%E5%87%86/ZUC%20Stream%20Cipher%20Algorithm%20Part%202%EF%BC%9A%20Confidentiality%20Algorithm.pdf) |
+| — | ZUC Stream Cipher Algorithm Part 3: Integrity Algorithm | — | 12 页 | [在线阅读](https://bz.gmkit.cn/doc/%E8%8B%B1%E6%96%87%E6%A0%87%E5%87%86_ZUC_Stream_Cipher_Algorithm_Part_3_Integrity_Algorithm) · [仓库 PDF](./%E8%8B%B1%E6%96%87%E6%A0%87%E5%87%86/ZUC%20Stream%20Cipher%20Algorithm%20Part%203%EF%BC%9A%20Integrity%20Algorithm.pdf) |
+
+</details>
+
+<details>
+<summary><strong>公开草案 DOC（共 7 份）</strong> — 公开发布的密码算法描述、ZUC-256 算法草案及配套密码工程技术资料</summary>
+
+| 标准编号 | 标准名称 | 发布 / 年份 | 页数 | 查阅入口 |
+| :--- | :--- | :---: | :---: | :---: |
+| — | NIST.FIPS.197-AES | — | 51 页 | [在线阅读](https://bz.gmkit.cn/doc/%E5%85%AC%E5%BC%80%E6%96%87%E6%A1%A3_NIST.FIPS.197-AES) · [仓库 PDF](./%E5%85%AC%E5%BC%80%E6%96%87%E6%A1%A3/NIST.FIPS.197-AES.pdf) |
+| — | SM2椭圆曲线公钥密码算法 | — | 93 页 | [在线阅读](https://bz.gmkit.cn/doc/%E5%85%AC%E5%BC%80%E6%96%87%E6%A1%A3_SM2%E6%A4%AD%E5%9C%86%E6%9B%B2%E7%BA%BF%E5%85%AC%E9%92%A5%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95) · [仓库 PDF](./%E5%85%AC%E5%BC%80%E6%96%87%E6%A1%A3/SM2%E6%A4%AD%E5%9C%86%E6%9B%B2%E7%BA%BF%E5%85%AC%E9%92%A5%E5%AF%86%E7%A0%81%E7%AE%97%E6%B3%95.pdf) |
+| — | SM3密码杂凑算法标准 | — | 13 页 | [在线阅读](https://bz.gmkit.cn/doc/%E5%85%AC%E5%BC%80%E6%96%87%E6%A1%A3_SM3%E5%AF%86%E7%A0%81%E6%9D%82%E5%87%91%E7%AE%97%E6%B3%95%E6%A0%87%E5%87%86) · [仓库 PDF](./%E5%85%AC%E5%BC%80%E6%96%87%E6%A1%A3/SM3%E5%AF%86%E7%A0%81%E6%9D%82%E5%87%91%E7%AE%97%E6%B3%95%E6%A0%87%E5%87%86.pdf) |
+| — | SM4 | — | 7 页 | [在线阅读](https://bz.gmkit.cn/doc/%E5%85%AC%E5%BC%80%E6%96%87%E6%A1%A3_SM4) · [仓库 PDF](./%E5%85%AC%E5%BC%80%E6%96%87%E6%A1%A3/SM4.pdf) |
+| — | SM9 | — | 91 页 | [在线阅读](https://bz.gmkit.cn/doc/%E5%85%AC%E5%BC%80%E6%96%87%E6%A1%A3_SM9) · [仓库 PDF](./%E5%85%AC%E5%BC%80%E6%96%87%E6%A1%A3/SM9.pdf) |
+| — | 祖冲之算法:ZUC-256算法草案(中文) | — | 8 页 | [在线阅读](https://bz.gmkit.cn/doc/%E5%85%AC%E5%BC%80%E6%96%87%E6%A1%A3_%E7%A5%96%E5%86%B2%E4%B9%8B%E7%AE%97%E6%B3%95_ZUC-256%E7%AE%97%E6%B3%95%E8%8D%89%E6%A1%88_%E4%B8%AD%E6%96%87) · [仓库 PDF](./%E5%85%AC%E5%BC%80%E6%96%87%E6%A1%A3/%E7%A5%96%E5%86%B2%E4%B9%8B%E7%AE%97%E6%B3%95%EF%BC%9AZUC-256%E7%AE%97%E6%B3%95%E8%8D%89%E6%A1%88%28%E4%B8%AD%E6%96%87%29.pdf) |
+| — | 祖冲之算法:ZUC-256算法草案(英文) | — | 8 页 | [在线阅读](https://bz.gmkit.cn/doc/%E5%85%AC%E5%BC%80%E6%96%87%E6%A1%A3_%E7%A5%96%E5%86%B2%E4%B9%8B%E7%AE%97%E6%B3%95_ZUC-256%E7%AE%97%E6%B3%95%E8%8D%89%E6%A1%88_%E8%8B%B1%E6%96%87) · [仓库 PDF](./%E5%85%AC%E5%BC%80%E6%96%87%E6%A1%A3/%E7%A5%96%E5%86%B2%E4%B9%8B%E7%AE%97%E6%B3%95%EF%BC%9AZUC-256%E7%AE%97%E6%B3%95%E8%8D%89%E6%A1%88%28%E8%8B%B1%E6%96%87%29.pdf) |
+
+</details>
+
+## 自动化同步与工作台架构
+
+```text
+cryptography-standards/
+├── GBT 密码国家标准/             # GB/T 密码国家标准（93 份）
+├── GMT 密码行业标准（现行）/     # GM/T 现行有效密码行业标准（160 份，已同步至 2025 版）
+├── GMZ 密码行业指导性标准/       # GM/Z 行业标准化指导性技术文件（1 份）
+├── GMY 密码行业研究报告/         # GM/Y 密码行业研究报告与使用指南（16 份）
+├── GMT 密码行业标准（废止）/     # 被新版替代或废止的历史行业标准归档（19 份）
+├── 英文标准/                     # SM2 / SM3 / SM4 / SM9 / ZUC 英文译本（15 份）
+├── 公开文档/                     # 算法公开规范与草案资料（7 份）
+├── scripts/                      # 密标委元数据同步、PDF 自动归档、封面构建与 S3 同步脚本
+└── site/                         # bz.gmkit.cn 工作台前端（Vue 3 + TypeScript + Vite + PDF.js）
+```
 
 ```bash
-# 1. 生成首页轻量封面缩略图与检索索引（dist/ 仅约 14 MB）
+# 1. 同步密标委最新标准元数据，自动下载新增 PDF 并归档被替代旧版
+python3 scripts/sync_gmbz_pdfs.py
+
+# 2. 构建首页轻量 WebP 封面与全文检索索引（dist/ 仅约 14 MB）
 S3_PUBLIC_BASE_URL="https://s3-bz.gmkit.cn" python3 scripts/build_assets.py
 
-# 2. 增量同步 PDF 原件与封面至 S3 存储桶（首次可加 --configure-cors 自动写入跨域规则）
+# 3. 增量同步 PDF 原件与封面至私有对象存储（配合 EdgeOne SigV4 私有回源加速）
 python3 scripts/sync_s3.py --configure-cors
 
-# 3. 构建前端站点
+# 4. 本地开发或生产构建前端工作台
 cd site && npm ci && npm run build
 ```
 
-## 重要声明
+## 关联密码工程生态
 
-### 版权声明
+| 生态项目 | 访问入口 | 项目说明 |
+| :--- | :--- | :--- |
+| ![标准站](https://img.shields.io/badge/bz.gmkit.cn-密码标准工作台-0f6b61?style=flat-square) | [https://bz.gmkit.cn](https://bz.gmkit.cn) | 本仓库配套在线标准导览、`HTTP 206` 分片秒开阅读与本地隐私批注平台 |
+| ![GMKit](https://img.shields.io/badge/GMKit-双栈国密算法库-4346a3?style=flat-square) | [gmkit.cn](https://gmkit.cn) · [gmkits/gmkit](https://github.com/gmkits/gmkit) | Java + TypeScript 双栈国密算法实现（SM2 / SM3 / SM4 / SM9 / ZUC）与在线调试工作台 |
+| ![尺素](https://img.shields.io/badge/OldLetter-尺素工作台与博客-1d5bbf?style=flat-square) | [api.oldletter.cn](https://api.oldletter.cn) · [oldletter.cn](https://oldletter.cn) | 在线研发工具工作台与密码工程技术博客 |
 
-本仓库的所有标准和文档均来自公开渠道、密评委和开源项目，旨在为学习和研究提供参考。我们尊重所有原作者的版权。
+## 版权与免责声明
 
-**若有涉及侵权或版权问题，请及时联系，我们将在确认后第一时间删除相关内容。**
-
-### 联系方式
-
-- 邮箱：yulin.1996@foxmail.com
-
-### 免责声明
-
-1. 本项目所有内容仅供学习和研究参考使用
-2. 由于技术水平有限，若内容有不准确或不足之处，欢迎提出宝贵意见
-3. 使用者应遵守相关法律法规和版权规定
-4. 本项目不承担因使用这些资料而产生的任何责任
-
----
-
-**感谢您的理解与支持！**
-
+> [!NOTE]
+> 1. **学习研究用途**：本仓库收录的标准文档均整理自国家标准全文公开系统、密码行业标准化技术委员会等公开渠道，**仅供密码学学习、科研与工程合规参考**。
+> 2. **版权保护**：各标准著作权归原发布机构所有。如有任何版权疑问或不宜公开之处，请联系 `yulin.1996@foxmail.com` 或提交 [Issue](https://github.com/gmkits/cryptography-standards/issues)，我们将在确认后第一时间处理。
+> 3. **免责条款**：正式生产合规请以主管部门最新正式出版文本为准，本项目不承担因使用相关资料产生的任何责任。

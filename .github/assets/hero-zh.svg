@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 316" width="100%" role="img" aria-label="中国商用密码与信息安全标准文献库">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f4fbf9"/>
+      <stop offset="52%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#eef4ff"/>
+    </linearGradient>
+    <linearGradient id="topBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0f6b61"/>
+      <stop offset="50%" stop-color="#1d5bbf"/>
+      <stop offset="100%" stop-color="#4346a3"/>
+    </linearGradient>
+    <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f6b61"/>
+      <stop offset="100%" stop-color="#148f81"/>
+    </linearGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#0f6b61" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="316" rx="18" fill="url(#bgGrad)" stroke="#d7e2ee" stroke-width="1.5"/>
+  <rect width="1200" height="316" rx="18" fill="url(#grid)"/>
+  <rect x="1" y="1" width="1198" height="6" rx="3" fill="url(#topBar)"/>
+
+  <!-- Decorative crypto rings -->
+  <circle cx="1090" cy="86" r="118" fill="#0f6b61" fill-opacity="0.04"/>
+  <circle cx="1090" cy="86" r="76" fill="none" stroke="#1d5bbf" stroke-opacity="0.12" stroke-width="1.5" stroke-dasharray="5 5"/>
+
+  <!-- Brand Icon + Eyebrow -->
+  <g transform="translate(48, 36)">
+    <rect width="42" height="42" rx="11" fill="url(#logoGrad)"/>
+    <rect x="11" y="8.5" width="20" height="25" rx="2.8" fill="none" stroke="#ffffff" stroke-width="2.1"/>
+    <path d="M15.5 16h11M15.5 21h11M15.5 26h7" stroke="#86efac" stroke-width="2.1" stroke-linecap="round"/>
+
+    <rect x="56" y="7" width="330" height="28" rx="14" fill="#e6f5f2" stroke="#b6e2d9" stroke-width="1"/>
+    <circle cx="72" cy="21" r="4" fill="#0f6b61"/>
+    <text x="84" y="25.5" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="600" fill="#0f6b61">商用密码标准文献库 & 在线批注工作台</text>
+  </g>
+
+  <!-- Domain Pill top-right -->
+  <g transform="translate(946, 42)">
+    <rect width="206" height="32" rx="16" fill="#0f6b61"/>
+    <circle cx="20" cy="16" r="4" fill="#6ee7b7"/>
+    <text x="33" y="20.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#ffffff">https://bz.gmkit.cn</text>
+  </g>
+
+  <!-- Main Title & Subtitle -->
+  <text x="48" y="130" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans', 'Microsoft YaHei', sans-serif" font-size="34" font-weight="800" fill="#0f172a" letter-spacing="-0.5">中国商用密码与信息安全标准文献库</text>
+  <text x="48" y="168" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans', 'Microsoft YaHei', sans-serif" font-size="15.5" font-weight="400" fill="#475569">系统收录 GB/T 国家标准 · GM/T 行业标准 · GM/Z 指导文件 · GM/Y 研究报告 · 核心国密英文译本</text>
+
+  <!-- 4 Colored Metric & Feature Cards -->
+  
+    <g transform="translate(48, 206)">
+      <rect width="262" height="76" rx="12" fill="#eaf7f2" stroke="#bce5d6" stroke-width="1.2"/>
+      <rect x="0" y="0" width="5" height="76" rx="2.5" fill="#0d7a5f"/>
+      <text x="20" y="33" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="21" font-weight="700" fill="#0d7a5f">311 份原版 PDF</text>
+      <text x="20" y="57" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="500" fill="#334155">全库共 10,942 页标准文献</text>
+    </g>
+    <g transform="translate(328, 206)">
+      <rect width="262" height="76" rx="12" fill="#edf4ff" stroke="#c5dafb" stroke-width="1.2"/>
+      <rect x="0" y="0" width="5" height="76" rx="2.5" fill="#1d5bbf"/>
+      <text x="20" y="33" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="21" font-weight="700" fill="#1d5bbf">7 大馆藏分类</text>
+      <text x="20" y="57" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="500" fill="#334155">国标 / 行标 / 报告 / 历史 / 英文</text>
+    </g>
+    <g transform="translate(608, 206)">
+      <rect width="262" height="76" rx="12" fill="#fff5e8" stroke="#f4d7b5" stroke-width="1.2"/>
+      <rect x="0" y="0" width="5" height="76" rx="2.5" fill="#a8580e"/>
+      <text x="20" y="33" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="21" font-weight="700" fill="#a8580e">2025 最新批次</text>
+      <text x="20" y="57" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="500" fill="#334155">含 SM9 新版 & 密码标准使用指南</text>
+    </g>
+    <g transform="translate(888, 206)">
+      <rect width="262" height="76" rx="12" fill="#eff0fe" stroke="#cbcffe" stroke-width="1.2"/>
+      <rect x="0" y="0" width="5" height="76" rx="2.5" fill="#4346a3"/>
+      <text x="20" y="33" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="21" font-weight="700" fill="#4346a3">HTTP 206 秒开</text>
+      <text x="20" y="57" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="500" fill="#334155">在线流式阅读 + 本地隐私批注导出</text>
+    </g>
+</svg>
