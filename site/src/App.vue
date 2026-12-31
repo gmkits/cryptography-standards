@@ -37,6 +37,8 @@
         <input
           ref="globalSearchInput"
           v-model="topSearchText"
+          name="global-search"
+          aria-label="全局检索标准文献"
           type="search"
           placeholder="全局检索标准号（如 GB/T 39786、GM/T 0044）、算法或关键词…"
           autocomplete="off"
@@ -529,6 +531,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onGlobalShortcut))
 
 .theme-segmented {
   display: inline-flex;
+  flex-shrink: 0;
   padding: 2px;
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -544,6 +547,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onGlobalShortcut))
   font-size: 12px;
   font-weight: var(--fw-medium);
   color: var(--ink-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
   cursor: pointer;
   transition: all 0.14s ease;
 }
@@ -899,7 +904,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onGlobalShortcut))
   }
 
   .wb-brand-title strong {
-    font-size: 14px;
+    font-size: 13.5px;
+    white-space: nowrap;
   }
 
   .wb-global-search {

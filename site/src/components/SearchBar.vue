@@ -6,6 +6,8 @@
     </svg>
     <input
       ref="inputRef"
+      name="library-search"
+      aria-label="检索标准文献"
       type="text"
       :value="modelValue"
       :placeholder="placeholder"

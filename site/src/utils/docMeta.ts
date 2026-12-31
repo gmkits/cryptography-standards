@@ -134,8 +134,9 @@ export function isLatest2025Doc(doc: DocEntry): boolean {
 }
 
 export function isUpgradedToNational(doc: DocEntry): boolean {
+  // 密标委 gmbz.org.cn UP_GB_FLAG 字典：'1' = 否，'2' = 是（已转化为国家标准）
   const flag = (doc.upgradedToNationalFlag || '').trim()
-  return flag === '是' || flag === '1' || flag.toLowerCase() === 'true'
+  return flag === '是' || flag === '2' || flag.toLowerCase() === 'true'
 }
 
 export interface TopicQuickLink {
