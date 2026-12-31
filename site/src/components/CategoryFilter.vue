@@ -1,14 +1,15 @@
 <template>
-  <nav class="category-tabs" aria-label="标准分类筛选">
+  <nav class="cat-pills" aria-label="标准分类筛选">
     <button
-      v-for="opt in options"
+      v-for="opt in enrichedOptions"
       :key="opt.slug"
       type="button"
-      :class="['tab-btn', { active: modelValue === opt.slug }]"
+      :class="['cat-pill', { active: modelValue === opt.slug }]"
       @click="$emit('update:modelValue', opt.slug)"
     >
-      <span class="tab-label">{{ opt.label }}</span>
-      <span v-if="counts[opt.slug] !== undefined" class="tab-count">{{ counts[opt.slug] }}</span>
+      <span v-if="opt.tone" class="pill-dot" :class="`dot-${opt.tone}`"></span>
+      <span>{{ opt.shortLabel }}</span>
+      <span v-if="counts[opt.slug] !== undefined" class="pill-count mono">{{ counts[opt.slug] }}</span>
     </button>
   </nav>
 </template>
@@ -17,6 +18,7 @@
 import { computed } from 'vue'
 import type { DocEntry } from '../types'
 import { CATEGORY_OPTIONS } from '../types'
+import { getCategoryMeta } from '../utils/docMeta'
 
 const props = defineProps<{
   modelValue: string
@@ -27,7 +29,15 @@ defineEmits<{
   'update:modelValue': [value: string]
 }>()
 
-const options = CATEGORY_OPTIONS
+const enrichedOptions = computed(() =>
+  CATEGORY_OPTIONS.map((opt) => {
+    if (opt.slug === 'all') {
+      return { slug: 'all', shortLabel: '全部类别', tone: '' }
+    }
+    const meta = getCategoryMeta(opt.slug)
+    return { slug: opt.slug, shortLabel: meta.shortBadge, tone: meta.tone }
+  })
+)
 
 const counts = computed(() => {
   const m: Record<string, number> = { all: props.docs.length }
@@ -39,70 +49,67 @@ const counts = computed(() => {
 </script>
 
 <style scoped>
-.category-tabs {
+.cat-pills {
   display: flex;
   align-items: center;
-  gap: 4px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  border-bottom: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
-.category-tabs::-webkit-scrollbar {
-  display: none;
-}
-
-.tab-btn {
-  position: relative;
+.cat-pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  height: 42px;
-  padding: 0 13px;
-  border: none;
-  background: transparent;
-  color: var(--ink-muted);
-  font-size: var(--text-base);
+  gap: 7px;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  font-size: var(--text-xs);
   font-weight: var(--fw-medium);
+  color: var(--ink-secondary);
   white-space: nowrap;
   cursor: pointer;
-  transition: color 0.15s ease;
+  transition: all 0.14s ease;
 }
 
-.tab-btn::after {
-  content: "";
-  position: absolute;
-  left: 10px;
-  right: 10px;
-  bottom: -1px;
-  height: 2px;
-  border-radius: 2px 2px 0 0;
-  background: transparent;
-  transition: background-color 0.15s ease;
-}
-
-.tab-btn:hover {
+.cat-pill:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-hover);
   color: var(--ink);
 }
 
-.tab-btn.active {
+.cat-pill.active {
+  border-color: var(--brand);
+  background: var(--brand-soft);
   color: var(--brand);
   font-weight: var(--fw-semibold);
 }
 
-.tab-btn.active::after {
-  background: var(--brand);
+.pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
 }
 
-.tab-count {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-  font-size: var(--text-2xs);
-  font-weight: var(--fw-medium);
-  color: var(--ink-faint);
+.dot-blue { background: var(--tone-blue); }
+.dot-green { background: var(--tone-green); }
+.dot-indigo { background: var(--tone-indigo); }
+.dot-cyan { background: var(--tone-cyan); }
+.dot-amber { background: var(--tone-amber); }
+.dot-purple { background: var(--tone-purple); }
+.dot-slate { background: var(--tone-slate); }
+
+.pill-count {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  font-size: 11px;
+  color: var(--ink-muted);
 }
 
-.tab-btn.active .tab-count {
+.cat-pill.active .pill-count {
+  background: rgba(15, 107, 97, 0.14);
   color: var(--brand);
 }
 </style>

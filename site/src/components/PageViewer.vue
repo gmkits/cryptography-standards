@@ -187,6 +187,22 @@
       </div>
     </div>
 
+    <!-- 上次阅读页续读提示条 -->
+    <div v-if="resumePage && resumePage > 1 && !loadingPdf && !pdfError" class="resume-banner">
+      <div class="resume-info">
+        <span class="ui-badge tone-blue">阅读足迹</span>
+        <span>上次阅读至第 <strong class="mono">{{ resumePage }}</strong> 页</span>
+      </div>
+      <div class="resume-actions">
+        <button type="button" class="resume-jump-btn" @click="jumpToResumePage">
+          继续阅读 P.{{ resumePage }} →
+        </button>
+        <button type="button" class="resume-close-btn" aria-label="忽略续读提示" @click="dismissResumeBanner">
+          ✕
+        </button>
+      </div>
+    </div>
+
     <!-- 细线分片加载指示条 -->
     <div v-if="loadingPdf" class="stream-progress" role="status">
       <div class="stream-bar">
@@ -538,6 +554,7 @@ import {
   type PdfAnnotation,
 } from '../types'
 import { useAnnotations } from '../composables/useAnnotations'
+import { useReadingWorkspace } from '../composables/useReadingWorkspace'
 
 // 指向构建期生成的标准 .js 后缀 Worker，彻底兼容未配置 .mjs MIME 的 Nginx
 pdfjsLib.GlobalWorkerOptions.workerSrc = __PDFJS_WORKER_URL__
@@ -613,6 +630,9 @@ let outlineResolvedAll = false
 const pagesRootRef = ref<HTMLElement | null>(null)
 const currentPage = ref(1)
 const jumpPage = ref(1)
+const resumePage = ref<number | null>(null)
+const { getLastRead, recordReading } = useReadingWorkspace()
+let recordReadingTimer: number | null = null
 
 const effectivePageCount = computed(() =>
   loadedPageCount.value > 0 ? loadedPageCount.value : Math.max(1, props.pageCount || 1)
@@ -721,6 +741,27 @@ let resizeObserver: ResizeObserver | null = null
 let resizeTimer: number | null = null
 let scrollRaf: number | null = null
 let programmaticScrollUntil = 0
+
+function scheduleRecordReading(page: number) {
+  if (recordReadingTimer !== null) window.clearTimeout(recordReadingTimer)
+  recordReadingTimer = window.setTimeout(() => {
+    recordReadingTimer = null
+    recordReading(props.doc.id, page, effectivePageCount.value)
+  }, 420)
+}
+
+function jumpToResumePage() {
+  if (!resumePage.value) return
+  const target = resumePage.value
+  resumePage.value = null
+  scrollToPage(target)
+  recordReading(props.doc.id, target, effectivePageCount.value)
+}
+
+function dismissResumeBanner() {
+  resumePage.value = null
+  recordReading(props.doc.id, currentPage.value, effectivePageCount.value)
+}
 
 function measureContainerWidth() {
   const el = pagesRootRef.value
@@ -1114,7 +1155,25 @@ async function loadPdfDocument() {
     setupContainerResizeObserver()
     await nextTick()
     setupIntersectionObserver()
-    scheduleVisiblePageRenders(1)
+
+    const prevRead = getLastRead(props.doc.id)
+    const queryPage =
+      typeof window !== 'undefined'
+        ? Number(new URLSearchParams(window.location.search).get('page') || 0)
+        : 0
+
+    if (queryPage > 1 && queryPage <= loaded.numPages) {
+      resumePage.value = null
+      scrollToPage(queryPage)
+      recordReading(props.doc.id, queryPage, loaded.numPages)
+    } else if (prevRead && prevRead.page > 1 && prevRead.page <= loaded.numPages) {
+      resumePage.value = prevRead.page
+      scheduleVisiblePageRenders(1)
+    } else {
+      resumePage.value = null
+      scheduleVisiblePageRenders(1)
+      recordReading(props.doc.id, 1, loaded.numPages)
+    }
 
     const shallowOutline = await loadShallowOutline(loaded)
     outlineItems.value = shallowOutline
@@ -1137,6 +1196,16 @@ watch(
     void loadPdfDocument()
   }
 )
+
+watch(currentPage, (nextPage) => {
+  if (loadingPdf.value || !pdfDoc) return
+  if (resumePage.value && nextPage === resumePage.value) {
+    resumePage.value = null
+  }
+  if (!resumePage.value || nextPage > 1) {
+    scheduleRecordReading(nextPage)
+  }
+})
 
 // 当缩放比例或容器实际可用宽度变化时，防抖重绘当前可见页，保持高清无变形
 watch(displayPageWidth, () => {
@@ -1542,6 +1611,7 @@ onMounted(() => {
 onBeforeUnmount(() => {
   if (scrollRaf !== null) window.cancelAnimationFrame(scrollRaf)
   if (resizeTimer !== null) window.clearTimeout(resizeTimer)
+  if (recordReadingTimer !== null) window.clearTimeout(recordReadingTimer)
   resizeObserver?.disconnect()
   window.removeEventListener('scroll', onWindowScroll)
   window.removeEventListener('keydown', onReaderKeydown)
@@ -1566,12 +1636,71 @@ onBeforeUnmount(() => {
   gap: 8px 12px;
   margin-bottom: 14px;
   padding: 8px 12px;
-  background: rgba(255, 255, 255, 0.95);
+  background: var(--topbar-bg);
   backdrop-filter: saturate(180%) blur(12px);
   -webkit-backdrop-filter: saturate(180%) blur(12px);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   box-shadow: var(--shadow-sm);
+}
+
+.resume-banner {
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  color: var(--ink-secondary);
+}
+
+.resume-info {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.resume-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.resume-jump-btn {
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid var(--brand-border);
+  border-radius: 5px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: var(--text-xs);
+  font-weight: var(--fw-semibold);
+  cursor: pointer;
+}
+
+.resume-jump-btn:hover {
+  background: var(--brand);
+  color: #ffffff;
+}
+
+.resume-close-btn {
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink-faint);
+  cursor: pointer;
+}
+
+.resume-close-btn:hover {
+  background: var(--surface-hover);
+  color: var(--ink);
 }
 
 .bar-section {
@@ -1633,15 +1762,15 @@ onBeforeUnmount(() => {
   width: 16px;
   height: 16px;
   border-radius: 999px;
-  border: 1.5px solid rgba(255, 255, 255, 0.92);
-  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.14);
+  border: 1.5px solid var(--surface);
+  box-shadow: 0 0 0 1px var(--border-strong);
   cursor: pointer;
   transition: transform 0.14s ease, box-shadow 0.14s ease;
 }
 
 .swatch-dot.active {
   transform: scale(1.18);
-  box-shadow: 0 0 0 1.5px #ffffff, 0 0 0 3px var(--ink);
+  box-shadow: 0 0 0 1.5px var(--surface), 0 0 0 3px var(--ink);
 }
 
 .selection-pill {
@@ -1941,8 +2070,8 @@ onBeforeUnmount(() => {
 }
 
 .notice-card.is-error {
-  border-color: rgba(200, 30, 30, 0.25);
-  background: #fffafa;
+  border-color: rgba(200, 30, 30, 0.3);
+  background: var(--danger-soft);
 }
 
 .notice-card h3 {
@@ -2319,7 +2448,7 @@ onBeforeUnmount(() => {
   margin-bottom: 6px;
   padding: 5px 8px;
   border-left: 2px solid var(--border-strong);
-  background: rgba(255, 255, 255, 0.8);
+  background: var(--surface);
   font-size: var(--text-xs);
   line-height: 1.5;
   color: var(--ink-muted);
@@ -2407,7 +2536,7 @@ onBeforeUnmount(() => {
 
 @media (max-width: 680px) {
   .workbench-bar {
-    top: 48px;
+    top: 52px;
     padding: 6px 8px;
     gap: 6px;
     margin: 0 -8px 8px;

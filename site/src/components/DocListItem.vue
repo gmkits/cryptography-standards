@@ -1,52 +1,76 @@
 <template>
   <router-link :to="{ name: 'doc', params: { id: doc.id } }" class="ledger-row">
     <div class="col-code">
-      <span class="cat-dot" :class="`dot-${doc.category}`" aria-hidden="true"></span>
-      <span class="code-mono">{{ doc.standardCode || '—' }}</span>
+      <span :class="['ui-badge', `tone-${catMeta.tone}`]">{{ catMeta.codePrefix }}</span>
+      <span class="code-mono mono">{{ doc.standardCode || '—' }}</span>
     </div>
 
-    <div class="col-title">
-      <span class="title-text">{{ doc.title }}</span>
-      <span v-if="isDeprecated" class="row-deprecated">废止</span>
+    <div class="col-main">
+      <div class="title-line">
+        <span class="title-text">{{ doc.title }}</span>
+        <span
+          v-for="tag in domainTags"
+          :key="tag.label"
+          :class="['row-tag', `tone-${tag.tone}`]"
+        >
+          {{ tag.label }}
+        </span>
+        <span v-if="isLatest && !isDeprecated" class="row-tag tone-green">2025 新版</span>
+        <span v-if="annotationCount > 0" class="row-tag tone-blue">✎ {{ annotationCount }} 批注</span>
+      </div>
+      <div v-if="subMetaText" class="sub-line">{{ subMetaText }}</div>
     </div>
 
-    <div class="col-cat">{{ shortCategory }}</div>
-    <div class="col-year">{{ doc.year || '—' }}</div>
-    <div class="col-pages">{{ doc.pageCount ? `${doc.pageCount} 页` : '—' }}</div>
+    <div class="col-status">
+      <span v-if="isDeprecated" class="ui-badge tone-amber">
+        <i class="ui-badge-dot"></i>废止
+      </span>
+      <span v-else class="ui-badge tone-green">
+        <i class="ui-badge-dot"></i>现行
+      </span>
+    </div>
+
+    <div class="col-date mono">{{ doc.publishDate || doc.year || '—' }}</div>
+    <div class="col-pages mono">{{ doc.pageCount ? `${doc.pageCount} 页` : '—' }}</div>
   </router-link>
 </template>
 
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { DocEntry } from '../types'
+import {
+  detectDomainTags,
+  getCategoryMeta,
+  isDeprecatedDoc,
+  isLatest2025Doc,
+} from '../utils/docMeta'
+import { useReadingWorkspace } from '../composables/useReadingWorkspace'
 
 const props = defineProps<{ doc: DocEntry }>()
+const { annotationCounts } = useReadingWorkspace()
 
-const isDeprecated = computed(
-  () => props.doc.category === 'gmt-deprecated' || props.doc.statusLabel === '废止'
-)
+const catMeta = computed(() => getCategoryMeta(props.doc.category))
+const isDeprecated = computed(() => isDeprecatedDoc(props.doc))
+const isLatest = computed(() => isLatest2025Doc(props.doc))
+const domainTags = computed(() => detectDomainTags(props.doc, 2))
+const annotationCount = computed(() => annotationCounts.value[props.doc.id] || 0)
 
-const shortCategory = computed(() => {
-  const map: Record<string, string> = {
-    gbt: '国家标准',
-    gmt: '行业标准',
-    gmz: '指导性标准',
-    gmy: '研究报告',
-    'gmt-deprecated': '行业标准(废止)',
-    public: '公开文档',
-    english: '英文标准',
-  }
-  return map[props.doc.category] || props.doc.categoryLabel || '未分类'
+const subMetaText = computed(() => {
+  const parts: string[] = []
+  if (props.doc.workingGroupLabel) parts.push(props.doc.workingGroupLabel)
+  if (props.doc.draftingOrg) parts.push(`起草：${props.doc.draftingOrg}`)
+  else if (props.doc.titleEn) parts.push(props.doc.titleEn)
+  return parts.join(' · ')
 })
 </script>
 
 <style scoped>
 .ledger-row {
   display: grid;
-  grid-template-columns: 184px minmax(0, 1fr) 112px 68px 72px;
-  gap: 16px;
+  grid-template-columns: 214px minmax(0, 1fr) 82px 104px 72px;
+  gap: 14px;
   align-items: center;
-  padding: 11px 16px;
+  padding: 12px 16px;
   background: var(--surface);
   border-bottom: 1px solid var(--border-subtle);
   transition: background-color 0.12s ease;
@@ -67,38 +91,14 @@ const shortCategory = computed(() => {
   min-width: 0;
 }
 
-.cat-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  background: var(--brand);
+.col-code .ui-badge {
+  height: 20px;
+  padding: 0 6px;
+  font-size: 11px;
   flex-shrink: 0;
 }
 
-.cat-dot.dot-gbt {
-  background: var(--cat-gbt);
-}
-
-.cat-dot.dot-gmz {
-  background: var(--cat-gmz);
-}
-
-.cat-dot.dot-gmy {
-  background: var(--cat-gmy);
-}
-
-.cat-dot.dot-gmt-deprecated {
-  background: var(--cat-deprecated);
-}
-
-.cat-dot.dot-public,
-.cat-dot.dot-english {
-  background: var(--ink-faint);
-}
-
 .code-mono {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
   font-size: var(--text-xs);
   font-weight: var(--fw-semibold);
   color: var(--ink-secondary);
@@ -107,58 +107,65 @@ const shortCategory = computed(() => {
   text-overflow: ellipsis;
 }
 
-.col-title {
+.col-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.title-line {
   display: flex;
   align-items: center;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 6px;
   min-width: 0;
 }
 
 .title-text {
   font-size: var(--text-base);
-  font-weight: var(--fw-medium);
+  font-weight: var(--fw-semibold);
   color: var(--ink);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .ledger-row:hover .title-text {
   color: var(--brand);
 }
 
-.row-deprecated {
-  flex-shrink: 0;
-  padding: 1px 5px;
+.row-tag {
+  padding: 1px 6px;
   border-radius: 4px;
-  background: var(--warn-soft);
-  color: var(--warn);
-  font-size: var(--text-2xs);
-  font-weight: var(--fw-medium);
+  border: 1px solid transparent;
+  font-size: 11px;
+  font-weight: var(--fw-semibold);
+  line-height: 1.35;
 }
 
-.col-cat {
-  font-size: var(--text-xs);
+.sub-line {
+  font-size: 12px;
   color: var(--ink-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.col-year,
+.col-status {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.col-date,
 .col-pages {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
   font-size: var(--text-xs);
   color: var(--ink-muted);
   text-align: right;
   white-space: nowrap;
 }
 
-@media (max-width: 820px) {
+@media (max-width: 900px) {
   .ledger-row {
     grid-template-columns: 1fr auto;
-    gap: 4px 12px;
+    gap: 5px 10px;
     padding: 12px 14px;
   }
 
@@ -166,19 +173,16 @@ const shortCategory = computed(() => {
     grid-column: 1 / 2;
   }
 
-  .col-year {
+  .col-status {
     grid-column: 2 / 3;
+    justify-content: flex-end;
   }
 
-  .col-title {
+  .col-main {
     grid-column: 1 / -1;
   }
 
-  .title-text {
-    white-space: normal;
-  }
-
-  .col-cat,
+  .col-date,
   .col-pages {
     display: none;
   }

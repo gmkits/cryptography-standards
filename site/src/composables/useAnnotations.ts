@@ -1,5 +1,6 @@
 import { computed, ref, watch, type Ref } from 'vue'
 import type { PdfAnnotation } from '../types'
+import { refreshGlobalAnnotationCounts } from './useReadingWorkspace'
 
 const DB_NAME = 'bz_gmkit_annotations_v1'
 const DB_VERSION = 1
@@ -92,6 +93,7 @@ export function useAnnotations(docIdRef: Ref<string>) {
     if (!id) return
     try {
       await writeDocAnnotations(id, annotations.value)
+      void refreshGlobalAnnotationCounts()
     } catch (err) {
       console.warn('保存本地批注失败:', err)
     }

@@ -1,3 +1,19 @@
+@font-face {
+  font-family: "InterVar";
+  src: url("/fonts/inter-latin-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrainsMonoVar";
+  src: url("/fonts/jetbrains-mono-latin-var.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
 *,
 *::before,
 *::after {
@@ -6,24 +22,24 @@
   padding: 0;
 }
 
-:root {
-  /* 统一双栈字体系统：中文与界面无衬线 + 等宽对齐编号栈 */
+:root,
+html[data-theme="daylight"] {
+  color-scheme: light;
+
   --font-sans:
-    "Inter", -apple-system, BlinkMacSystemFont,
+    "InterVar", "Inter", -apple-system, BlinkMacSystemFont,
     "PingFang SC", "Hiragino Sans GB", "HarmonyOS Sans SC",
     "Noto Sans CJK SC", "Microsoft YaHei UI", "Microsoft YaHei",
     "Helvetica Neue", Arial, sans-serif;
   --font-mono:
-    "JetBrains Mono", "SF Mono", SFMono-Regular, ui-monospace,
-    Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    "JetBrainsMonoVar", "JetBrains Mono", "SF Mono", SFMono-Regular,
+    ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
 
-  /* 标准字重阶梯 */
   --fw-regular: 400;
   --fw-medium: 500;
   --fw-semibold: 600;
   --fw-bold: 700;
 
-  /* 针对中文屏幕阅读优化的字号阶梯（整体更舒展清晰） */
   --text-2xs: 11.5px;
   --text-xs: 12.5px;
   --text-sm: 13.5px;
@@ -31,72 +47,168 @@
   --text-md: 16px;
   --text-lg: 19px;
   --text-xl: 24px;
-  --text-2xl: 30px;
+  --text-2xl: 28px;
 
-  /* 温润高对比度纸张与阅读台色板 */
-  --bg-canvas: #f7f8fa;
-  --bg-subtle: #eff2f6;
-  --bg-desk: #e2e6ed;
+  /* 日光默认主题（对齐尺素工作台清爽卡片层次） */
+  --bg-canvas: #f5f7fa;
+  --bg-sidebar: #fbfcfe;
+  --bg-subtle: #eef2f6;
+  --bg-desk: #e2e7ef;
   --surface: #ffffff;
-  --surface-soft: #f9fafb;
-  --surface-hover: #f1f4f8;
+  --surface-soft: #f8fafc;
+  --surface-hover: #f1f5f9;
+  --topbar-bg: rgba(255, 255, 255, 0.92);
 
-  /* 线条层级 */
-  --border-subtle: #e5e9f0;
-  --border: #d5dce6;
-  --border-strong: #b8c2d0;
+  --border-subtle: #e6ebf2;
+  --border: #d8e0ea;
+  --border-strong: #bcc7d6;
 
-  /* 墨色层级（提升次级信息可读性） */
   --ink: #0f172a;
-  --ink-secondary: #2c3a4f;
+  --ink-secondary: #283548;
   --ink-muted: #5b687c;
-  --ink-faint: #8492a6;
+  --ink-faint: #8795a8;
 
-  /* 品牌主色（沉稳深松绿） */
-  --brand: #0f6259;
-  --brand-hover: #0a4d46;
-  --brand-soft: #eaf4f2;
-  --brand-border: rgba(15, 98, 89, 0.24);
+  /* 品牌主色：青松绿 */
+  --brand: #0f6b61;
+  --brand-hover: #0a544c;
+  --brand-soft: #e9f5f3;
+  --brand-border: rgba(15, 107, 97, 0.25);
 
-  /* 协调统一的分类档案语义色（降低刺眼纯蓝饱和度，与主色同属沉稳低饱和色域） */
-  --cat-gbt: #1e4e79;
-  --cat-gbt-bg: #eef4fa;
-  --cat-gmt: #0f6259;
-  --cat-gmt-bg: #eaf4f2;
-  --cat-gmz: #3f4685;
-  --cat-gmz-bg: #eff0f9;
-  --cat-gmy: #165b73;
-  --cat-gmy-bg: #edf6f9;
-  --cat-deprecated: #9a5812;
-  --cat-deprecated-bg: #fdf3e6;
-  --cat-neutral: #334155;
-  --cat-neutral-bg: #f1f5f9;
+  /* 多维语义标识色（Badge & Icon Tile Tones） */
+  --tone-green: #0d7a5f;
+  --tone-green-bg: #eaf7f2;
+  --tone-green-ring: rgba(13, 122, 95, 0.2);
 
-  /* 状态语义色 */
-  --warn: #a8550d;
-  --warn-soft: #fef3c7;
+  --tone-blue: #1d5bbf;
+  --tone-blue-bg: #edf4ff;
+  --tone-blue-ring: rgba(29, 91, 191, 0.2);
+
+  --tone-indigo: #4346a3;
+  --tone-indigo-bg: #eff0fe;
+  --tone-indigo-ring: rgba(67, 70, 163, 0.2);
+
+  --tone-cyan: #0e6f8c;
+  --tone-cyan-bg: #eaf6fa;
+  --tone-cyan-ring: rgba(14, 111, 140, 0.2);
+
+  --tone-amber: #a8580e;
+  --tone-amber-bg: #fff4e5;
+  --tone-amber-ring: rgba(168, 88, 14, 0.22);
+
+  --tone-purple: #6b3fa0;
+  --tone-purple-bg: #f4effc;
+  --tone-purple-ring: rgba(107, 63, 160, 0.2);
+
+  --tone-slate: #3e4c63;
+  --tone-slate-bg: #eef2f7;
+  --tone-slate-ring: rgba(62, 76, 99, 0.18);
+
+  --warn: #a8580e;
+  --warn-soft: #fff4e5;
   --danger: #c81e1e;
   --danger-soft: #fef2f2;
 
-  /* 圆角与阴影 */
-  --radius-xs: 5px;
-  --radius-sm: 8px;
-  --radius: 10px;
-  --radius-lg: 12px;
+  --radius-xs: 6px;
+  --radius-sm: 9px;
+  --radius: 12px;
+  --radius-lg: 16px;
 
   --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-md: 0 10px 24px -6px rgba(15, 23, 42, 0.09), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
-  --shadow-sheet: 0 6px 22px rgba(15, 23, 42, 0.1), 0 1px 4px rgba(15, 23, 42, 0.06);
+  --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+  --shadow-md: 0 12px 28px -6px rgba(15, 23, 42, 0.085), 0 3px 8px -2px rgba(15, 23, 42, 0.04);
+  --shadow-sheet: 0 6px 24px rgba(15, 23, 42, 0.11), 0 1px 4px rgba(15, 23, 42, 0.06);
+}
 
-  /* 兼容别名 */
-  --bg: var(--bg-canvas);
-  --text: var(--ink);
-  --text-muted: var(--ink-muted);
-  --text-subtle: var(--ink-faint);
-  --accent: var(--brand);
-  --accent-strong: var(--brand-hover);
-  --accent-soft: var(--brand-soft);
+/* 青瓷护眼主题（长时阅读标准文献护眼低眩光） */
+html[data-theme="celadon"] {
+  color-scheme: light;
+  --bg-canvas: #eef3ef;
+  --bg-sidebar: #f3f7f4;
+  --bg-subtle: #e3ece5;
+  --bg-desk: #d6e1d9;
+  --surface: #f8fbf8;
+  --surface-soft: #f0f5f1;
+  --surface-hover: #e7efe9;
+  --topbar-bg: rgba(245, 249, 246, 0.92);
+
+  --border-subtle: #d9e4dc;
+  --border: #c9d7cd;
+  --border-strong: #aebfb3;
+
+  --ink: #13221c;
+  --ink-secondary: #283c34;
+  --ink-muted: #52685e;
+  --ink-faint: #7a9086;
+
+  --brand: #0e695c;
+  --brand-hover: #095046;
+  --brand-soft: #dfefe9;
+  --brand-border: rgba(14, 105, 92, 0.26);
+}
+
+/* 深墨暗夜主题 */
+html[data-theme="ink"] {
+  color-scheme: dark;
+  --bg-canvas: #0d121c;
+  --bg-sidebar: #111723;
+  --bg-subtle: #182030;
+  --bg-desk: #0a0e16;
+  --surface: #141c2b;
+  --surface-soft: #192335;
+  --surface-hover: #1f2b40;
+  --topbar-bg: rgba(17, 23, 35, 0.9);
+
+  --border-subtle: #202b3d;
+  --border: #28354b;
+  --border-strong: #394b68;
+
+  --ink: #e8eef7;
+  --ink-secondary: #c3cfe2;
+  --ink-muted: #8b9bb4;
+  --ink-faint: #61728c;
+
+  --brand: #2bb5a4;
+  --brand-hover: #3cc9b8;
+  --brand-soft: rgba(43, 181, 164, 0.14);
+  --brand-border: rgba(43, 181, 164, 0.3);
+
+  --tone-green: #34d399;
+  --tone-green-bg: rgba(16, 185, 129, 0.14);
+  --tone-green-ring: rgba(52, 211, 153, 0.24);
+
+  --tone-blue: #60a5fa;
+  --tone-blue-bg: rgba(59, 130, 246, 0.15);
+  --tone-blue-ring: rgba(96, 165, 250, 0.25);
+
+  --tone-indigo: #818cf8;
+  --tone-indigo-bg: rgba(99, 102, 241, 0.15);
+  --tone-indigo-ring: rgba(129, 140, 248, 0.25);
+
+  --tone-cyan: #38bdf8;
+  --tone-cyan-bg: rgba(14, 165, 233, 0.14);
+  --tone-cyan-ring: rgba(56, 189, 248, 0.25);
+
+  --tone-amber: #fbbf24;
+  --tone-amber-bg: rgba(245, 158, 11, 0.14);
+  --tone-amber-ring: rgba(251, 191, 36, 0.25);
+
+  --tone-purple: #c084fc;
+  --tone-purple-bg: rgba(168, 85, 247, 0.15);
+  --tone-purple-ring: rgba(192, 132, 252, 0.25);
+
+  --tone-slate: #94a3b8;
+  --tone-slate-bg: rgba(148, 163, 184, 0.14);
+  --tone-slate-ring: rgba(148, 163, 184, 0.22);
+
+  --warn: #fbbf24;
+  --warn-soft: rgba(245, 158, 11, 0.15);
+  --danger: #f87171;
+  --danger-soft: rgba(239, 68, 68, 0.14);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.32);
+  --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.45);
+  --shadow-sheet: 0 8px 28px rgba(0, 0, 0, 0.5);
 }
 
 html {
@@ -153,17 +265,99 @@ svg {
   max-width: 100%;
 }
 
+/* 通用语义徽标（标识体系） */
+.ui-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: var(--fw-semibold);
+  line-height: 1;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.ui-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+.tone-green {
+  color: var(--tone-green);
+  background: var(--tone-green-bg);
+  border-color: var(--tone-green-ring);
+}
+
+.tone-blue {
+  color: var(--tone-blue);
+  background: var(--tone-blue-bg);
+  border-color: var(--tone-blue-ring);
+}
+
+.tone-indigo {
+  color: var(--tone-indigo);
+  background: var(--tone-indigo-bg);
+  border-color: var(--tone-indigo-ring);
+}
+
+.tone-cyan {
+  color: var(--tone-cyan);
+  background: var(--tone-cyan-bg);
+  border-color: var(--tone-cyan-ring);
+}
+
+.tone-amber {
+  color: var(--tone-amber);
+  background: var(--tone-amber-bg);
+  border-color: var(--tone-amber-ring);
+}
+
+.tone-purple {
+  color: var(--tone-purple);
+  background: var(--tone-purple-bg);
+  border-color: var(--tone-purple-ring);
+}
+
+.tone-slate {
+  color: var(--tone-slate);
+  background: var(--tone-slate-bg);
+  border-color: var(--tone-slate-ring);
+}
+
+/* 通用主题图标砖块（Icon Tile） */
+.icon-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  border: 1px solid transparent;
+  transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.icon-tile svg {
+  width: 18px;
+  height: 18px;
+}
+
 button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 a:focus-visible {
-  outline: 2px solid rgba(15, 98, 89, 0.36);
+  outline: 2px solid var(--brand);
   outline-offset: 2px;
 }
 
 ::selection {
-  background: rgba(15, 98, 89, 0.16);
+  background: rgba(15, 107, 97, 0.18);
   color: var(--ink);
 }
 
@@ -177,10 +371,6 @@ a:focus-visible {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #c6cfd9;
+  background: var(--border-strong);
   border-radius: 999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #97a3b4;
 }

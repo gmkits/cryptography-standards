@@ -11,6 +11,7 @@ const MIME_TYPES: Record<string, string> = {
   '.js': 'application/javascript; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.webp': 'image/webp',
+  '.woff2': 'font/woff2',
   '.pdf': 'application/pdf',
   '.wasm': 'application/wasm',
   '.mjs': 'application/javascript; charset=utf-8',
@@ -174,6 +175,7 @@ function managePdfjsAndClientArtifacts(): Plugin {
     apply: 'build',
     buildStart() {
       fs.rmSync(path.join(generatedDir, 'assets'), { recursive: true, force: true })
+      fs.rmSync(path.join(generatedDir, 'fonts'), { recursive: true, force: true })
       fs.rmSync(path.join(generatedDir, 'pdfjs'), { recursive: true, force: true })
       fs.rmSync(path.join(generatedDir, 'index.html'), { force: true })
     },
