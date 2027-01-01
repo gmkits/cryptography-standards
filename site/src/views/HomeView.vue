@@ -439,7 +439,7 @@
             </div>
           </div>
           <p class="topic-banner-summary">
-            重点包含 <strong>GM/Y 5001-2025《密码标准使用指南》</strong>、<strong>GM/T 0044.1~4-2025《SM9 标识密码算法》</strong>、<strong>GM/T 0031-2025《安全电子签章密码技术规范》</strong>及 <strong>GM/T 0035.1~5-2025《射频识别系统密码应用技术要求》</strong>；被替代的 2014/2016 历史版本已同步归档至「历史废止」分类以便新旧条文对照。
+            完整收录国家密码管理局第 54 号公告全部 20 项 2025 版密码行业标准与新版使用指南，重点包含 <strong>GM/Y 5001-2025《密码标准使用指南》</strong>、<strong>GM/T 0044.1~5-2025《SM9 标识密码算法（全 5 部分）》</strong>、<strong>GM/T 0144~0151-2025（SM2 协同签名、TEE 密码管理、北斗短报文、工业机器人、数字凭证、智能锁）</strong>、<strong>GM/T 0031-2025《安全电子签章》</strong>及 <strong>GM/T 0035.1~5-2025《射频识别系统密码应用》</strong>；被替代的 12 项旧版标准已全部归档至「历史废止」分类以便新旧条文对照。
           </p>
         </div>
 
@@ -839,7 +839,7 @@ const VIEW_TABS = computed<Array<{ id: PortalTab; label: string; count: string; 
   { id: 'overview', label: '主页导览', count: '', tone: '' },
   { id: 'topics', label: '核心国密专题', count: `${CRYPTO_TOPICS.length}`, tone: 'green' },
   { id: 'latest', label: '2025 最新标准', count: latest2025Docs.value.length ? `${latest2025Docs.value.length}` : 'NEW', tone: 'amber' },
-  { id: 'library', label: '全部标准检索', count: manifest.value.length ? String(manifest.value.length) : '311', tone: '' },
+  { id: 'library', label: '全部标准检索', count: manifest.value.length ? String(manifest.value.length) : '321', tone: '' },
   { id: 'workspace', label: '阅读足迹与批注', count: workspaceCount.value ? String(workspaceCount.value) : '', tone: 'blue' },
 ])
 

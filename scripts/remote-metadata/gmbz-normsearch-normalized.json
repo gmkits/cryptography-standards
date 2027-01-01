@@ -1,9 +1,9 @@
 {
-  "fetchedAt": "2026-12-30T14:08:49Z",
+  "fetchedAt": "2027-01-01T06:42:20Z",
   "source": "gmbz.org.cn",
-  "recordsTotal": 178,
-  "recordsFiltered": 178,
-  "rawRecordsTotal": 180,
+  "recordsTotal": 185,
+  "recordsFiltered": 185,
+  "rawRecordsTotal": 185,
   "records": [
     {
       "normId": "GM/T 0001.1-2012",
@@ -31,7 +31,7 @@
       "remotePdfPath": "2018-01-17/74efb470-4bc5-4714-b5f6-655bf00fc702.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2018-01-17/74efb470-4bc5-4714-b5f6-655bf00fc702.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0001.2-2012",
@@ -59,7 +59,7 @@
       "remotePdfPath": "2018-01-07/10acc227-55ae-43b8-b98e-c1771c8baab6.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2018-01-07/10acc227-55ae-43b8-b98e-c1771c8baab6.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0001.3-2012",
@@ -87,7 +87,7 @@
       "remotePdfPath": "2018-01-07/3f85d659-fb4e-47e9-8eda-aa5cc0357705.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2018-01-07/3f85d659-fb4e-47e9-8eda-aa5cc0357705.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0001.4-2024",
@@ -115,7 +115,7 @@
       "remotePdfPath": "2025-07-03/ea168dce-6d1a-4f82-8cec-c7b8a330eef6.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2025-07-03/ea168dce-6d1a-4f82-8cec-c7b8a330eef6.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0002-2012",
@@ -143,7 +143,7 @@
       "remotePdfPath": "2018-01-08/6711705d-64be-4c23-a7a0-d58a3c1732f6.PDF",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2018-01-08/6711705d-64be-4c23-a7a0-d58a3c1732f6.PDF",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0003.1-2012",
@@ -171,7 +171,7 @@
       "remotePdfPath": "2018-01-08/f60d13a3-e0fd-40d8-a80f-13fde691ef03.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2018-01-08/f60d13a3-e0fd-40d8-a80f-13fde691ef03.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0003.2-2012",
@@ -199,7 +199,7 @@
       "remotePdfPath": "2018-01-08/f8052acc-c1bd-4bf7-9519-4398a249f4a1.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2018-01-08/f8052acc-c1bd-4bf7-9519-4398a249f4a1.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0003.3-2012",
@@ -227,7 +227,7 @@
       "remotePdfPath": "2018-01-08/5dad1857-9381-4289-af99-c873be38796a.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2018-01-08/5dad1857-9381-4289-af99-c873be38796a.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0003.4-2012",
@@ -255,7 +255,7 @@
       "remotePdfPath": "2018-01-08/7774cd2c-2347-48aa-89a0-b5d00c56bdaf.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2018-01-08/7774cd2c-2347-48aa-89a0-b5d00c56bdaf.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0003.5-2012",
@@ -283,7 +283,7 @@
       "remotePdfPath": "2018-01-08/04a66c4a-e505-484f-840d-4590c3b644b7.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2018-01-08/04a66c4a-e505-484f-840d-4590c3b644b7.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0004-2012",
@@ -311,7 +311,7 @@
       "remotePdfPath": "2018-01-08/6db059ec-61e1-4ff9-b112-ae15471ad6b5.PDF",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2018-01-08/6db059ec-61e1-4ff9-b112-ae15471ad6b5.PDF",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0005-2021",
@@ -339,7 +339,7 @@
       "remotePdfPath": "2022-08-05/55335297-fa2f-4b01-91b1-3036972f7b51.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2022-08-05/55335297-fa2f-4b01-91b1-3036972f7b51.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0006-2023",
@@ -367,7 +367,7 @@
       "remotePdfPath": "2024-06-28/412d6a1b-0762-4713-9e2a-668a30d37444.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2024-06-28/412d6a1b-0762-4713-9e2a-668a30d37444.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0008-2012",
@@ -395,7 +395,7 @@
       "remotePdfPath": "2018-01-10/3ed52ba1-75c9-4324-b6b9-6a365d84f835.PDF",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2018-01-10/3ed52ba1-75c9-4324-b6b9-6a365d84f835.PDF",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0009-2023",
@@ -423,7 +423,7 @@
       "remotePdfPath": "2024-06-28/6531a387-c1a1-4318-af98-b75a014e29ee.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2024-06-28/6531a387-c1a1-4318-af98-b75a014e29ee.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0010-2023",
@@ -451,7 +451,7 @@
       "remotePdfPath": "2024-06-28/b6cb488f-6d61-4bbd-bb98-0af0e733844a.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2024-06-28/b6cb488f-6d61-4bbd-bb98-0af0e733844a.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0011-2023",
@@ -479,7 +479,7 @@
       "remotePdfPath": "2024-07-05/cdb9f3b1-3315-4563-a4ec-acf835db1fe3.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2024-07-05/cdb9f3b1-3315-4563-a4ec-acf835db1fe3.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0012-2020",
@@ -507,7 +507,7 @@
       "remotePdfPath": "2021-06-27/339a3a8f-020e-41b3-b081-dbf710acdc51.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2021-06-27/339a3a8f-020e-41b3-b081-dbf710acdc51.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0013-2021",
@@ -535,7 +535,7 @@
       "remotePdfPath": "2022-08-05/71499691-466a-4929-858c-24b0c7d2add2.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2022-08-05/71499691-466a-4929-858c-24b0c7d2add2.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0014-2023",
@@ -563,7 +563,7 @@
       "remotePdfPath": "2024-06-28/29b96c47-bd01-4f3d-82eb-5b7e21c29fab.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2024-06-28/29b96c47-bd01-4f3d-82eb-5b7e21c29fab.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0015-2023",
@@ -591,7 +591,7 @@
       "remotePdfPath": "2024-06-28/66b794b5-c49c-4c9a-af4d-ec6d3923e13e.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2024-06-28/66b794b5-c49c-4c9a-af4d-ec6d3923e13e.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0016-2023",
@@ -619,7 +619,7 @@
       "remotePdfPath": "2024-06-28/4c9361ea-e8ee-4b26-8026-dad660a9049b.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2024-06-28/4c9361ea-e8ee-4b26-8026-dad660a9049b.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0017-2023",
@@ -647,7 +647,7 @@
       "remotePdfPath": "2024-07-05/631ee575-ba09-4eae-8e07-d23876e032ae.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2024-07-05/631ee575-ba09-4eae-8e07-d23876e032ae.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0018-2023",
@@ -675,7 +675,7 @@
       "remotePdfPath": "2024-06-28/971aa96f-1aaa-46bf-a3ab-09f87fcdb632.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2024-06-28/971aa96f-1aaa-46bf-a3ab-09f87fcdb632.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0019-2023",
@@ -703,7 +703,7 @@
       "remotePdfPath": "2024-06-28/2ad302e6-4ee7-4503-b3e9-50a95eed0122.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2024-06-28/2ad302e6-4ee7-4503-b3e9-50a95eed0122.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0020-2023",
@@ -731,7 +731,7 @@
       "remotePdfPath": "2024-06-28/ac581b38-8c63-442f-937e-7d8f71c223d6.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2024-06-28/ac581b38-8c63-442f-937e-7d8f71c223d6.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0021-2023",
@@ -759,7 +759,7 @@
       "remotePdfPath": "2024-06-28/b4462084-0fa0-43c4-8d7d-a471f7d79d3c.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2024-06-28/b4462084-0fa0-43c4-8d7d-a471f7d79d3c.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0022-2023",
@@ -787,7 +787,7 @@
       "remotePdfPath": "2024-06-28/418f2f53-b4ae-4c1e-8bdb-b02df1b4e5a2.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2024-06-28/418f2f53-b4ae-4c1e-8bdb-b02df1b4e5a2.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0023-2023",
@@ -815,7 +815,7 @@
       "remotePdfPath": "2024-06-28/901e22cb-19c6-439b-9b83-6c2497d967b6.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2024-06-28/901e22cb-19c6-439b-9b83-6c2497d967b6.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0024-2023",
@@ -843,7 +843,7 @@
       "remotePdfPath": "2024-07-01/2068dc07-af30-482a-a0c8-0443920003da.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2024-07-01/2068dc07-af30-482a-a0c8-0443920003da.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0025-2023",
@@ -871,7 +871,7 @@
       "remotePdfPath": "2024-06-28/04cc0bb3-7412-4c3e-8f8a-bae8b7cdc5a1.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2024-06-28/04cc0bb3-7412-4c3e-8f8a-bae8b7cdc5a1.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0026-2023",
@@ -899,7 +899,7 @@
       "remotePdfPath": "2024-06-28/3b3b99e4-5fd2-4088-a891-6efa1951a699.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2024-06-28/3b3b99e4-5fd2-4088-a891-6efa1951a699.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0027-2014",
@@ -927,7 +927,7 @@
       "remotePdfPath": "2018-01-10/a76e9a1e-e8fd-4483-bde7-383c9336cb22.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2018-01-10/a76e9a1e-e8fd-4483-bde7-383c9336cb22.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0028-2024",
@@ -955,7 +955,7 @@
       "remotePdfPath": "2025-07-01/3761c660-8dd9-4e37-8872-d2412e7e8ea0.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2025-07-01/3761c660-8dd9-4e37-8872-d2412e7e8ea0.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0029-2014",
@@ -983,7 +983,7 @@
       "remotePdfPath": "2018-01-10/b46c6fde-f80a-406b-8a11-8480ec4caa10.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2018-01-10/b46c6fde-f80a-406b-8a11-8480ec4caa10.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0030-2014",
@@ -1011,7 +1011,7 @@
       "remotePdfPath": "2018-01-10/8e37031f-7895-4a3b-b4e3-2f948d82fba2.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2018-01-10/8e37031f-7895-4a3b-b4e3-2f948d82fba2.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0031-2025",
@@ -1039,7 +1039,7 @@
       "remotePdfPath": "2026-12-30/86565a6e-886c-4ada-b9fa-0b75e96430b1.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2026-12-30/86565a6e-886c-4ada-b9fa-0b75e96430b1.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0032-2014",
@@ -1067,7 +1067,7 @@
       "remotePdfPath": "2018-01-10/f7ab580d-fac5-4e4f-8b84-293be914071e.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2018-01-10/f7ab580d-fac5-4e4f-8b84-293be914071e.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0033-2023",
@@ -1095,7 +1095,7 @@
       "remotePdfPath": "2024-06-28/087c2645-745b-4a7c-b1b0-8aa11d97cc27.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2024-06-28/087c2645-745b-4a7c-b1b0-8aa11d97cc27.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0034-2014",
@@ -1123,7 +1123,7 @@
       "remotePdfPath": "2018-01-10/3b470e61-b97d-45f6-83bd-9f5c2194abc9.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2018-01-10/3b470e61-b97d-45f6-83bd-9f5c2194abc9.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0035.1-2025",
@@ -1133,7 +1133,7 @@
       "normalizedCode": "GM/T 0035.1-2025",
       "title": "射频识别系统密码应用技术要求 第1部分:密码安全保护框架及安全级别",
       "normalizedTitle": "射频识别系统密码应用技术要求第1部分密码安全保护框架及安全级别",
-      "titleEn": "Technical requirements for cryptographic application for RFID systems—Part 1:Cryptographic protection framework and security levels",
+      "titleEn": "Technical requirements for cryptographic application for RFID systems&amp;amp;mdash;Part 1:Cryptographic protection framework and security levels",
       "year": "2025",
       "publishDate": "2025-12-30",
       "implementDate": "2026-07-01",
@@ -1148,10 +1148,10 @@
       "adoptionType": "1",
       "adoptionTypeLabel": "SC27",
       "upgradedToNationalFlag": "1",
-      "remotePdfPath": "2026-12-30/a2369b50-e537-4d96-b456-e5f4bcaa03b6.pdf",
-      "remotePdfUrl": "http://www.gmbz.org.cn/file/2026-12-30/a2369b50-e537-4d96-b456-e5f4bcaa03b6.pdf",
+      "remotePdfPath": "2026-12-31/47fd4726-2fea-4c0d-8fc1-c3507e358862.pdf",
+      "remotePdfUrl": "http://www.gmbz.org.cn/file/2026-12-31/47fd4726-2fea-4c0d-8fc1-c3507e358862.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0035.2-2025",
@@ -1179,7 +1179,7 @@
       "remotePdfPath": "2026-12-30/e592b2bd-f9e4-436e-a473-7d288a9fd130.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2026-12-30/e592b2bd-f9e4-436e-a473-7d288a9fd130.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0035.3-2025",
@@ -1207,7 +1207,7 @@
       "remotePdfPath": "2026-12-30/10aba397-b585-4517-9ef6-5b53b4c8b8e2.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2026-12-30/10aba397-b585-4517-9ef6-5b53b4c8b8e2.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0035.4-2025",
@@ -1235,7 +1235,7 @@
       "remotePdfPath": "2026-12-30/f125f70f-8829-45ec-bf1e-5c6b139c471e.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2026-12-30/f125f70f-8829-45ec-bf1e-5c6b139c471e.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0035.5-2025",
@@ -1263,7 +1263,7 @@
       "remotePdfPath": "2026-12-30/4b4c3983-d10e-472f-b497-3424d584a413.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2026-12-30/4b4c3983-d10e-472f-b497-3424d584a413.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0036-2014",
@@ -1291,7 +1291,7 @@
       "remotePdfPath": "2018-01-10/627d0162-14cc-447a-b37e-71ef640545d4.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2018-01-10/627d0162-14cc-447a-b37e-71ef640545d4.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0037-2014",
@@ -1319,7 +1319,7 @@
       "remotePdfPath": "2018-01-10/ea82b8c6-6f06-4685-b11b-35b48c4a8690.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2018-01-10/ea82b8c6-6f06-4685-b11b-35b48c4a8690.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0038-2014",
@@ -1347,7 +1347,7 @@
       "remotePdfPath": "2018-01-10/5c50b6d6-3da2-4448-9222-8159ade30012.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2018-01-10/5c50b6d6-3da2-4448-9222-8159ade30012.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0039-2024",
@@ -1375,7 +1375,7 @@
       "remotePdfPath": "2025-07-01/88305de0-bfc5-406e-aea2-5c9a428ed37e.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2025-07-01/88305de0-bfc5-406e-aea2-5c9a428ed37e.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0040-2024",
@@ -1403,7 +1403,7 @@
       "remotePdfPath": "2025-06-30/d4e374a9-56ac-4a5b-af2b-ceaff5946615.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2025-06-30/d4e374a9-56ac-4a5b-af2b-ceaff5946615.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0041-2024",
@@ -1431,7 +1431,7 @@
       "remotePdfPath": "2025-06-30/5f5cfba6-77f7-4616-ace8-19f0bf5e8b42.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2025-06-30/5f5cfba6-77f7-4616-ace8-19f0bf5e8b42.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0042-2015",
@@ -1459,7 +1459,7 @@
       "remotePdfPath": "2018-01-10/384aaf7c-7530-4290-b314-24264065db9e.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2018-01-10/384aaf7c-7530-4290-b314-24264065db9e.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0043-2024",
@@ -1487,7 +1487,7 @@
       "remotePdfPath": "2025-06-30/0baae786-9302-4b9c-ab7a-56e0316d0379.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2025-06-30/0baae786-9302-4b9c-ab7a-56e0316d0379.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0044.1-2025",
@@ -1515,7 +1515,7 @@
       "remotePdfPath": "2026-12-30/6885e636-2e34-411e-89dd-925f0d3e48a6.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2026-12-30/6885e636-2e34-411e-89dd-925f0d3e48a6.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0044.2-2025",
@@ -1543,7 +1543,7 @@
       "remotePdfPath": "2026-12-30/36b79e2f-2dea-405b-8907-35f55fe801d9.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2026-12-30/36b79e2f-2dea-405b-8907-35f55fe801d9.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0044.3-2025",
@@ -1571,7 +1571,7 @@
       "remotePdfPath": "2026-12-30/f85df55a-ace5-48a0-aacc-e769897144a2.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2026-12-30/f85df55a-ace5-48a0-aacc-e769897144a2.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0044.4-2025",
@@ -1599,7 +1599,7 @@
       "remotePdfPath": "2026-12-30/4844939b-2267-4eac-ba1a-f84ccc798837.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2026-12-30/4844939b-2267-4eac-ba1a-f84ccc798837.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0044.5-2025",
@@ -1609,7 +1609,7 @@
       "normalizedCode": "GM/T 0044.5-2025",
       "title": "SM9标识密码算法 第5部分:参数定义",
       "normalizedTitle": "sm9标识密码算法第5部分参数定义",
-      "titleEn": "Identity-based cryptographic algorithms SM9— Part 5:Parameter definition",
+      "titleEn": "Identity-based cryptographic algorithms SM9&mdash; Part 5:Parameter definition",
       "year": "2025",
       "publishDate": "2025-12-30",
       "implementDate": "2026-07-01",
@@ -1624,10 +1624,10 @@
       "adoptionType": "1",
       "adoptionTypeLabel": "SC27",
       "upgradedToNationalFlag": "1",
-      "remotePdfPath": "",
-      "remotePdfUrl": "",
+      "remotePdfPath": "2026-12-31/09dd0833-060e-4973-9eb7-0edeb75e54c0.pdf",
+      "remotePdfUrl": "http://www.gmbz.org.cn/file/2026-12-31/09dd0833-060e-4973-9eb7-0edeb75e54c0.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0045-2016",
@@ -1655,7 +1655,7 @@
       "remotePdfPath": "2018-01-10/8501ad6e-9ee6-4dbe-b23b-b15036ae7208.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2018-01-10/8501ad6e-9ee6-4dbe-b23b-b15036ae7208.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0046-2024",
@@ -1683,7 +1683,7 @@
       "remotePdfPath": "2025-06-30/ed9c1dfa-9b2f-4a76-81dd-b9be2483d5b1.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2025-06-30/ed9c1dfa-9b2f-4a76-81dd-b9be2483d5b1.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0047-2024",
@@ -1711,7 +1711,7 @@
       "remotePdfPath": "2025-06-30/44124c99-36e5-4eed-8741-fb577025c7d3.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2025-06-30/44124c99-36e5-4eed-8741-fb577025c7d3.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0048-2016",
@@ -1739,7 +1739,7 @@
       "remotePdfPath": "2018-01-10/4f418605-c644-463a-8900-6cb51e18725c.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2018-01-10/4f418605-c644-463a-8900-6cb51e18725c.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0049-2016",
@@ -1767,7 +1767,7 @@
       "remotePdfPath": "2018-01-10/a5c540d1-b361-47d3-8b6a-6ecbf3603c9e.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2018-01-10/a5c540d1-b361-47d3-8b6a-6ecbf3603c9e.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0050-2016",
@@ -1795,7 +1795,7 @@
       "remotePdfPath": "2018-01-10/254332a0-faac-4a43-b01d-fcdff322f98b.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2018-01-10/254332a0-faac-4a43-b01d-fcdff322f98b.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0051-2016",
@@ -1823,7 +1823,7 @@
       "remotePdfPath": "2018-01-10/13a3f0e3-a532-422e-9635-b8bb669e5384.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2018-01-10/13a3f0e3-a532-422e-9635-b8bb669e5384.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0052-2016",
@@ -1851,35 +1851,7 @@
       "remotePdfPath": "2018-01-10/6d85d0ff-1d1d-4e04-a7cb-653a8e0c7082.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2018-01-10/6d85d0ff-1d1d-4e04-a7cb-653a8e0c7082.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
-    },
-    {
-      "normId": "GM/T 0053-2016",
-      "normIsoId": "GM/T 0053-2016",
-      "pubId": "20180110030914874986",
-      "standardCode": "GM/T 0053-2016",
-      "normalizedCode": "GM/T 0053-2016",
-      "title": "密码设备管理 远程监控与合规性检验接口数据规范",
-      "normalizedTitle": "密码设备管理远程监控与合规性检验接口数据规范",
-      "titleEn": "Cryptographic equipment management-Data interface specification of remote monitoring and compliance testing",
-      "year": "2016",
-      "publishDate": "2016-12-23",
-      "implementDate": "2016-12-23",
-      "status": "1",
-      "statusLabel": "现行",
-      "standardType": "2",
-      "standardTypeLabel": "推荐性 GM/T",
-      "workingGroup": "GZMMS4",
-      "workingGroupLabel": "基础一组",
-      "draftingOrg": "上海信息安全工程技术研究中心",
-      "responsibleOrg": "上海信息安全工程技术研究中心、上海信昊信息科技有限公司、卫士通信息产业股份有限公司、上海交通大学信息安全学院、上海鹏越惊虹信息技术发展有限公司、上海天融信网络安全技术有限公司、上海华堂网络有限公司",
-      "adoptionType": "2",
-      "adoptionTypeLabel": "NP",
-      "upgradedToNationalFlag": "1",
-      "remotePdfPath": "2018-01-10/6c4ea8f5-5d01-459f-a908-03f4b8193cf4.pdf",
-      "remotePdfUrl": "http://www.gmbz.org.cn/file/2018-01-10/6c4ea8f5-5d01-459f-a908-03f4b8193cf4.pdf",
-      "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0053-2025",
@@ -1889,7 +1861,7 @@
       "normalizedCode": "GM/T 0053-2025",
       "title": "密码设备管理 远程监控与合规性检验接口数据规范",
       "normalizedTitle": "密码设备管理远程监控与合规性检验接口数据规范",
-      "titleEn": "Cryptography device management— Data interface specification of remote monitoring and compliance testing",
+      "titleEn": "Cryptography device management&mdash; Data interface specification of remote monitoring and compliance testing",
       "year": "2025",
       "publishDate": "2025-12-30",
       "implementDate": "2026-07-01",
@@ -1904,10 +1876,10 @@
       "adoptionType": "1",
       "adoptionTypeLabel": "SC27",
       "upgradedToNationalFlag": "1",
-      "remotePdfPath": "",
-      "remotePdfUrl": "",
+      "remotePdfPath": "2026-12-31/30c732f3-d367-4e62-9b92-788add8d0a87.pdf",
+      "remotePdfUrl": "http://www.gmbz.org.cn/file/2026-12-31/30c732f3-d367-4e62-9b92-788add8d0a87.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0054-2018",
@@ -1935,7 +1907,7 @@
       "remotePdfPath": "2018-05-19/11c17173-66bc-47e8-ac30-d85db9b35674.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2018-05-19/11c17173-66bc-47e8-ac30-d85db9b35674.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0055-2018",
@@ -1963,7 +1935,7 @@
       "remotePdfPath": "2018-05-19/f2db8033-1804-41a9-a22c-e92f6b6da69b.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2018-05-19/f2db8033-1804-41a9-a22c-e92f6b6da69b.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0056-2018",
@@ -1991,7 +1963,7 @@
       "remotePdfPath": "2018-05-19/322cb14a-f58f-4ac9-9272-7fc342d33b8d.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2018-05-19/322cb14a-f58f-4ac9-9272-7fc342d33b8d.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0057-2018",
@@ -2019,7 +1991,7 @@
       "remotePdfPath": "2018-05-19/c40ea3f0-43fd-498c-8c08-0c040e5d4eee.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2018-05-19/c40ea3f0-43fd-498c-8c08-0c040e5d4eee.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0058-2018",
@@ -2047,7 +2019,7 @@
       "remotePdfPath": "2018-05-19/60267cec-e138-4042-9c28-8a283a588c8e.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2018-05-19/60267cec-e138-4042-9c28-8a283a588c8e.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0059-2018",
@@ -2075,7 +2047,7 @@
       "remotePdfPath": "2018-05-19/1be97256-675e-4b6c-ae46-c41217223701.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2018-05-19/1be97256-675e-4b6c-ae46-c41217223701.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0060-2018",
@@ -2103,7 +2075,7 @@
       "remotePdfPath": "2018-05-19/fd412cb1-4f2b-4249-a331-6f2e60d33df8.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2018-05-19/fd412cb1-4f2b-4249-a331-6f2e60d33df8.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0061-2018",
@@ -2131,7 +2103,7 @@
       "remotePdfPath": "2018-05-19/38dfa42d-097f-44e0-8a55-0ae4b074560c.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2018-05-19/38dfa42d-097f-44e0-8a55-0ae4b074560c.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0062-2018",
@@ -2159,7 +2131,7 @@
       "remotePdfPath": "2018-05-19/a0babf46-e3a7-4830-a2e4-b80c5c88db60.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2018-05-19/a0babf46-e3a7-4830-a2e4-b80c5c88db60.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0063-2018",
@@ -2187,7 +2159,7 @@
       "remotePdfPath": "2018-09-18/a54f5272-4635-4019-bdc9-27b4b7126a3f.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2018-09-18/a54f5272-4635-4019-bdc9-27b4b7126a3f.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0064-2018",
@@ -2215,7 +2187,7 @@
       "remotePdfPath": "2018-09-18/0559b9a4-b6a6-48a4-b61c-ea4cc6f603e5.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2018-09-18/0559b9a4-b6a6-48a4-b61c-ea4cc6f603e5.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0065-2019",
@@ -2243,7 +2215,7 @@
       "remotePdfPath": "2019-11-21/8dc00c93-586a-4d33-9b91-1f18147ef345.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2019-11-21/8dc00c93-586a-4d33-9b91-1f18147ef345.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0066-2019",
@@ -2271,7 +2243,7 @@
       "remotePdfPath": "2019-11-21/289ce38e-ce58-48ba-848c-6794032a07c8.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2019-11-21/289ce38e-ce58-48ba-848c-6794032a07c8.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0067-2019",
@@ -2299,7 +2271,7 @@
       "remotePdfPath": "2019-11-21/ec7b4bda-ae36-4f60-ad8f-805db4773391.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2019-11-21/ec7b4bda-ae36-4f60-ad8f-805db4773391.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0068-2019",
@@ -2327,7 +2299,7 @@
       "remotePdfPath": "2019-11-21/a6589c07-26f5-436d-b20b-37fb0ee34c56.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2019-11-21/a6589c07-26f5-436d-b20b-37fb0ee34c56.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0069-2019",
@@ -2355,7 +2327,7 @@
       "remotePdfPath": "2019-11-21/026bdbce-6083-4b46-841b-11f4e0911c6e.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2019-11-21/026bdbce-6083-4b46-841b-11f4e0911c6e.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0070-2019",
@@ -2383,7 +2355,7 @@
       "remotePdfPath": "2019-11-21/07e4fd27-7452-48af-933b-bdffdd40446a.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2019-11-21/07e4fd27-7452-48af-933b-bdffdd40446a.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0071-2019",
@@ -2411,7 +2383,7 @@
       "remotePdfPath": "2019-11-21/3ab405e2-75aa-45c9-869b-e7044ecaabee.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2019-11-21/3ab405e2-75aa-45c9-869b-e7044ecaabee.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0072-2019",
@@ -2439,7 +2411,7 @@
       "remotePdfPath": "2019-11-21/d2882bc7-e446-4c7d-8082-86a4a8b4a62a.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2019-11-21/d2882bc7-e446-4c7d-8082-86a4a8b4a62a.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0073-2019",
@@ -2467,7 +2439,7 @@
       "remotePdfPath": "2019-11-21/6658e310-5a73-4662-b365-4b3a9316e49d.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2019-11-21/6658e310-5a73-4662-b365-4b3a9316e49d.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0074-2019",
@@ -2495,7 +2467,7 @@
       "remotePdfPath": "2019-11-21/eeb2afc5-ebb0-4db0-a2fe-97693305a067.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2019-11-21/eeb2afc5-ebb0-4db0-a2fe-97693305a067.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0075-2019",
@@ -2523,7 +2495,7 @@
       "remotePdfPath": "2019-11-22/8b9a2c6b-8471-4862-a91d-544187859de3.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2019-11-22/8b9a2c6b-8471-4862-a91d-544187859de3.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0076-2019",
@@ -2551,7 +2523,7 @@
       "remotePdfPath": "2019-11-22/cdfce78d-7635-49e7-b2c0-5f2920a00be6.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2019-11-22/cdfce78d-7635-49e7-b2c0-5f2920a00be6.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0077-2019",
@@ -2579,7 +2551,7 @@
       "remotePdfPath": "2019-11-22/9c378554-da02-407f-9b4e-a2660ea513ec.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2019-11-22/9c378554-da02-407f-9b4e-a2660ea513ec.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0078-2020",
@@ -2607,7 +2579,7 @@
       "remotePdfPath": "2021-06-27/80d0e840-6f54-4e67-b8b5-c67582109277.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2021-06-27/80d0e840-6f54-4e67-b8b5-c67582109277.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0079-2020",
@@ -2635,7 +2607,7 @@
       "remotePdfPath": "2021-06-27/a2306412-03e9-47f2-8290-5f7376261b3f.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2021-06-27/a2306412-03e9-47f2-8290-5f7376261b3f.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0080-2020",
@@ -2663,7 +2635,7 @@
       "remotePdfPath": "2021-06-27/c2e9d7d2-85ab-4963-880b-e60833dd2109.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2021-06-27/c2e9d7d2-85ab-4963-880b-e60833dd2109.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0081-2020",
@@ -2691,7 +2663,7 @@
       "remotePdfPath": "2021-06-27/f7f247ef-b617-4682-b7ca-07e945055914.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2021-06-27/f7f247ef-b617-4682-b7ca-07e945055914.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0082-2020",
@@ -2719,7 +2691,7 @@
       "remotePdfPath": "2021-06-27/6790ade3-7583-464d-bef3-9ed0fdbe3427.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2021-06-27/6790ade3-7583-464d-bef3-9ed0fdbe3427.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0083-2020",
@@ -2747,7 +2719,7 @@
       "remotePdfPath": "2021-06-27/e418a328-bfe9-4e03-8c3d-2e48925db2b8.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2021-06-27/e418a328-bfe9-4e03-8c3d-2e48925db2b8.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0084-2020",
@@ -2775,7 +2747,7 @@
       "remotePdfPath": "2021-06-27/1b4c172c-f766-48d6-bc8a-26382d7d39db.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2021-06-27/1b4c172c-f766-48d6-bc8a-26382d7d39db.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0085-2020",
@@ -2803,7 +2775,7 @@
       "remotePdfPath": "2021-06-27/8874fafe-33c6-4c0c-ba6a-fbe463e1d617.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2021-06-27/8874fafe-33c6-4c0c-ba6a-fbe463e1d617.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0086-2020",
@@ -2831,7 +2803,7 @@
       "remotePdfPath": "2021-06-27/81f11cd6-ac69-4cac-8efc-aba99d7f6b40.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2021-06-27/81f11cd6-ac69-4cac-8efc-aba99d7f6b40.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0087-2020",
@@ -2859,7 +2831,7 @@
       "remotePdfPath": "2021-06-27/2e2af9f0-aa97-4694-b89f-f2c05a17abd8.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2021-06-27/2e2af9f0-aa97-4694-b89f-f2c05a17abd8.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0088-2020",
@@ -2887,7 +2859,7 @@
       "remotePdfPath": "2021-06-27/7847885f-8623-4f03-8bab-85215bed68a7.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2021-06-27/7847885f-8623-4f03-8bab-85215bed68a7.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0089-2020",
@@ -2915,7 +2887,7 @@
       "remotePdfPath": "2021-06-27/7733147b-1c57-4b54-9705-a93de66c8645.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2021-06-27/7733147b-1c57-4b54-9705-a93de66c8645.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0091-2020",
@@ -2943,7 +2915,7 @@
       "remotePdfPath": "2021-06-27/e2189f30-cbc4-4172-96a1-9ff37b62e232.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2021-06-27/e2189f30-cbc4-4172-96a1-9ff37b62e232.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0092-2020",
@@ -2971,7 +2943,7 @@
       "remotePdfPath": "2021-06-27/60f96ab8-8a72-41d4-b7d9-71e19422af8c.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2021-06-27/60f96ab8-8a72-41d4-b7d9-71e19422af8c.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0093-2020",
@@ -2999,7 +2971,7 @@
       "remotePdfPath": "2021-06-27/eb6de062-c31f-4098-bade-75b54db82a49.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2021-06-27/eb6de062-c31f-4098-bade-75b54db82a49.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0094-2020",
@@ -3027,7 +2999,7 @@
       "remotePdfPath": "2021-06-27/829a64b3-2f65-4c0b-808b-c1d6c3718946.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2021-06-27/829a64b3-2f65-4c0b-808b-c1d6c3718946.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0095-2020",
@@ -3055,7 +3027,7 @@
       "remotePdfPath": "2021-06-27/fa61e18e-d148-444d-a14c-16c520d0fe8b.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2021-06-27/fa61e18e-d148-444d-a14c-16c520d0fe8b.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0096-2020",
@@ -3083,7 +3055,7 @@
       "remotePdfPath": "2021-06-27/02a0218e-a0e9-4335-a3c9-ab46303750f2.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2021-06-27/02a0218e-a0e9-4335-a3c9-ab46303750f2.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0097-2020",
@@ -3111,7 +3083,7 @@
       "remotePdfPath": "2021-06-27/cea1b7a9-299d-4851-9e0b-cb45d871c1c2.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2021-06-27/cea1b7a9-299d-4851-9e0b-cb45d871c1c2.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0098-2020",
@@ -3139,7 +3111,7 @@
       "remotePdfPath": "2021-06-27/5eee3599-c46e-48d6-aeff-9b7fed644613.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2021-06-27/5eee3599-c46e-48d6-aeff-9b7fed644613.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0099-2020",
@@ -3167,7 +3139,7 @@
       "remotePdfPath": "2021-06-27/8739f994-f96e-4617-a153-eabe31400902.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2021-06-27/8739f994-f96e-4617-a153-eabe31400902.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0100-2020",
@@ -3195,7 +3167,7 @@
       "remotePdfPath": "2021-06-27/4dcc0ab5-9299-4740-a3e6-2957b22c6104.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2021-06-27/4dcc0ab5-9299-4740-a3e6-2957b22c6104.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0101-2020",
@@ -3223,7 +3195,7 @@
       "remotePdfPath": "2021-06-27/d81c2ef7-b843-4b4b-a3e8-b48eaf1378d2.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2021-06-27/d81c2ef7-b843-4b4b-a3e8-b48eaf1378d2.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0102-2020",
@@ -3251,7 +3223,7 @@
       "remotePdfPath": "2021-06-27/9a5a4712-1dc7-48db-afdc-7061890e6173.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2021-06-27/9a5a4712-1dc7-48db-afdc-7061890e6173.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0103-2021",
@@ -3279,7 +3251,7 @@
       "remotePdfPath": "2022-08-05/985d68c4-ca9a-40e5-b67a-36ffd91d4429.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2022-08-05/985d68c4-ca9a-40e5-b67a-36ffd91d4429.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0104-2021",
@@ -3307,7 +3279,7 @@
       "remotePdfPath": "2022-08-05/722c17ff-8e7b-4aec-988f-0de67a8e158f.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2022-08-05/722c17ff-8e7b-4aec-988f-0de67a8e158f.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0105-2021",
@@ -3335,7 +3307,7 @@
       "remotePdfPath": "2022-08-05/0a62d678-bc2b-49a2-afd0-41f52ceb1ee7.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2022-08-05/0a62d678-bc2b-49a2-afd0-41f52ceb1ee7.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0106-2021",
@@ -3363,7 +3335,7 @@
       "remotePdfPath": "2022-08-05/d95af292-bea1-4192-aa9b-c1c5fdf5a605.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2022-08-05/d95af292-bea1-4192-aa9b-c1c5fdf5a605.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0107-2021",
@@ -3391,7 +3363,7 @@
       "remotePdfPath": "2022-08-05/48006c24-a651-4a9c-917a-1cdfb660d5e3.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2022-08-05/48006c24-a651-4a9c-917a-1cdfb660d5e3.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0108-2021",
@@ -3419,7 +3391,7 @@
       "remotePdfPath": "2022-08-05/b9e78c22-7545-4144-9bde-244fc34eeca0.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2022-08-05/b9e78c22-7545-4144-9bde-244fc34eeca0.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0109-2021",
@@ -3447,7 +3419,7 @@
       "remotePdfPath": "2022-08-05/859c2f02-38ca-4be0-8b35-40c71ee417ff.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2022-08-05/859c2f02-38ca-4be0-8b35-40c71ee417ff.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0110-2021",
@@ -3475,7 +3447,7 @@
       "remotePdfPath": "2022-08-05/25e3139b-dbb2-42e3-abbf-c40e9c7945a8.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2022-08-05/25e3139b-dbb2-42e3-abbf-c40e9c7945a8.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0111-2021",
@@ -3503,7 +3475,7 @@
       "remotePdfPath": "2022-08-05/b39e146b-2dcb-4981-97fb-fecf418bf860.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2022-08-05/b39e146b-2dcb-4981-97fb-fecf418bf860.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0112-2021",
@@ -3531,7 +3503,7 @@
       "remotePdfPath": "2022-08-05/4a1f47ea-4725-431a-8009-b1b05c45ab12.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2022-08-05/4a1f47ea-4725-431a-8009-b1b05c45ab12.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0113-2021",
@@ -3559,7 +3531,7 @@
       "remotePdfPath": "2022-08-05/cd638770-61e0-40bd-a636-934b0b37ae02.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2022-08-05/cd638770-61e0-40bd-a636-934b0b37ae02.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0114-2021",
@@ -3587,7 +3559,7 @@
       "remotePdfPath": "2022-08-05/cd2457cc-0b9c-474f-8224-06ad2dba4a39.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2022-08-05/cd2457cc-0b9c-474f-8224-06ad2dba4a39.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0115—2021",
@@ -3615,7 +3587,7 @@
       "remotePdfPath": "2023-06-21/5d4b2bf7-6e09-4110-bb23-b227d046ded3.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2023-06-21/5d4b2bf7-6e09-4110-bb23-b227d046ded3.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0116—2021",
@@ -3643,7 +3615,7 @@
       "remotePdfPath": "2023-06-21/45b3e709-2e49-434c-95fd-64fffd451ba0.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2023-06-21/45b3e709-2e49-434c-95fd-64fffd451ba0.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0117—2022",
@@ -3671,7 +3643,7 @@
       "remotePdfPath": "2023-06-21/340e3a9b-7d34-42aa-a58e-01dff01c6ef6.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2023-06-21/340e3a9b-7d34-42aa-a58e-01dff01c6ef6.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0118—2022",
@@ -3699,7 +3671,7 @@
       "remotePdfPath": "2023-06-21/8b5eee11-2011-4945-8b1e-67b7af5a86cb.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2023-06-21/8b5eee11-2011-4945-8b1e-67b7af5a86cb.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0119—2022",
@@ -3727,7 +3699,7 @@
       "remotePdfPath": "2023-06-21/6c43cf17-a9bf-4d0c-bdd3-f8e5e5902f16.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2023-06-21/6c43cf17-a9bf-4d0c-bdd3-f8e5e5902f16.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0120—2022",
@@ -3755,7 +3727,7 @@
       "remotePdfPath": "2023-06-21/8d29f82f-2e9b-461c-bef5-bced3d092208.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2023-06-21/8d29f82f-2e9b-461c-bef5-bced3d092208.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0121—2022",
@@ -3783,7 +3755,7 @@
       "remotePdfPath": "2023-06-21/35bc4aca-f5fb-40f8-8dc8-3912130667b1.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2023-06-21/35bc4aca-f5fb-40f8-8dc8-3912130667b1.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0122—2022",
@@ -3811,7 +3783,7 @@
       "remotePdfPath": "2023-06-21/3832b492-108d-4686-8dcc-444d4e3903f0.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2023-06-21/3832b492-108d-4686-8dcc-444d4e3903f0.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0123—2022",
@@ -3839,7 +3811,7 @@
       "remotePdfPath": "2023-06-21/465b2a53-5bc0-4e1b-8be9-317f8b44968c.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2023-06-21/465b2a53-5bc0-4e1b-8be9-317f8b44968c.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0124—2022",
@@ -3867,7 +3839,7 @@
       "remotePdfPath": "2023-06-21/3e8153ff-14a0-4a7b-ae42-52103f78efda.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2023-06-21/3e8153ff-14a0-4a7b-ae42-52103f78efda.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0125.1—2022",
@@ -3895,7 +3867,7 @@
       "remotePdfPath": "2023-06-21/7ba69a97-fac6-4df6-8cdc-f8112125701b.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2023-06-21/7ba69a97-fac6-4df6-8cdc-f8112125701b.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0125.2—2022",
@@ -3923,7 +3895,7 @@
       "remotePdfPath": "2023-06-21/9fc1a5c4-55f9-4f43-856b-cbeab58abd96.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2023-06-21/9fc1a5c4-55f9-4f43-856b-cbeab58abd96.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0125.3—2022",
@@ -3951,7 +3923,7 @@
       "remotePdfPath": "2023-06-21/a34ff879-563b-4e91-96ea-57e4c15c944a.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2023-06-21/a34ff879-563b-4e91-96ea-57e4c15c944a.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0125.4—2022",
@@ -3979,7 +3951,7 @@
       "remotePdfPath": "2023-06-21/392bc087-4e2b-41e0-a4f5-f70a3ef9ec81.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2023-06-21/392bc087-4e2b-41e0-a4f5-f70a3ef9ec81.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0126-2023",
@@ -4007,7 +3979,7 @@
       "remotePdfPath": "2024-06-28/90904797-68bb-464e-9e2b-a76ce6c9af2a.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2024-06-28/90904797-68bb-464e-9e2b-a76ce6c9af2a.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0127-2023",
@@ -4035,7 +4007,7 @@
       "remotePdfPath": "2024-06-28/d5954abe-5cfc-428b-8275-9a823fe9bcfb.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2024-06-28/d5954abe-5cfc-428b-8275-9a823fe9bcfb.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0128-2023",
@@ -4063,7 +4035,7 @@
       "remotePdfPath": "2024-06-28/306d4e98-8479-46c1-92be-eb5a2046adf6.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2024-06-28/306d4e98-8479-46c1-92be-eb5a2046adf6.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0129-2023",
@@ -4091,7 +4063,7 @@
       "remotePdfPath": "2024-06-28/55ab0d61-e480-4fc7-abe7-a84fc49b0650.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2024-06-28/55ab0d61-e480-4fc7-abe7-a84fc49b0650.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0130-2023",
@@ -4119,7 +4091,7 @@
       "remotePdfPath": "2024-06-28/a0993682-e7af-46ea-a3b6-6bb34878ed56.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2024-06-28/a0993682-e7af-46ea-a3b6-6bb34878ed56.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0131-2023",
@@ -4147,7 +4119,7 @@
       "remotePdfPath": "2024-06-28/c7c5687a-90b3-4f6f-8a15-d2263b5ac2dd.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2024-06-28/c7c5687a-90b3-4f6f-8a15-d2263b5ac2dd.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0132-2023",
@@ -4175,7 +4147,7 @@
       "remotePdfPath": "2024-06-28/886a59ad-a786-4a7d-bf42-c967ee37d4f7.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2024-06-28/886a59ad-a786-4a7d-bf42-c967ee37d4f7.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0133-2024",
@@ -4203,7 +4175,7 @@
       "remotePdfPath": "2025-06-30/6c351d32-c872-473a-bd77-2cbb0a0b4530.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2025-06-30/6c351d32-c872-473a-bd77-2cbb0a0b4530.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0134-2024",
@@ -4231,7 +4203,7 @@
       "remotePdfPath": "2025-06-30/40a1a322-e26d-4d0f-bd8f-d6e83662afa1.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2025-06-30/40a1a322-e26d-4d0f-bd8f-d6e83662afa1.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0135-2024",
@@ -4259,7 +4231,7 @@
       "remotePdfPath": "2025-06-30/15f3496d-66a0-4abd-9d65-0b186fa725cf.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2025-06-30/15f3496d-66a0-4abd-9d65-0b186fa725cf.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0136-2024",
@@ -4287,7 +4259,7 @@
       "remotePdfPath": "2025-06-30/ccf43d13-d6ba-4b36-95f2-f367fb124eb8.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2025-06-30/ccf43d13-d6ba-4b36-95f2-f367fb124eb8.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0137-2024",
@@ -4315,7 +4287,7 @@
       "remotePdfPath": "2025-06-30/ae762d22-5b59-4399-b1aa-65404219c5a9.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2025-06-30/ae762d22-5b59-4399-b1aa-65404219c5a9.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0138-2024",
@@ -4343,7 +4315,7 @@
       "remotePdfPath": "2025-06-30/44e4c482-1347-4dc3-8259-9d27452a645f.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2025-06-30/44e4c482-1347-4dc3-8259-9d27452a645f.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0139-2024",
@@ -4371,7 +4343,7 @@
       "remotePdfPath": "2025-06-30/de5dd265-dc70-4276-ab50-1f2f1df0baa7.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2025-06-30/de5dd265-dc70-4276-ab50-1f2f1df0baa7.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0140-2024",
@@ -4399,7 +4371,7 @@
       "remotePdfPath": "2025-06-30/43095f75-371d-447c-969f-c8d7d663948f.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2025-06-30/43095f75-371d-447c-969f-c8d7d663948f.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0141-2024",
@@ -4427,7 +4399,7 @@
       "remotePdfPath": "2025-06-30/cd3466e9-e47c-46b8-93bd-c8f0c16c522f.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2025-06-30/cd3466e9-e47c-46b8-93bd-c8f0c16c522f.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0142-2024",
@@ -4455,7 +4427,7 @@
       "remotePdfPath": "2025-06-30/180d189a-7ed0-46c6-83b7-ee5715e01792.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2025-06-30/180d189a-7ed0-46c6-83b7-ee5715e01792.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/T 0143-2024",
@@ -4483,7 +4455,231 @@
       "remotePdfPath": "2025-06-30/2a32b293-2fc8-4f62-9a5e-500ff31c4d0c.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2025-06-30/2a32b293-2fc8-4f62-9a5e-500ff31c4d0c.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
+    },
+    {
+      "normId": "GM/T 0144-2025",
+      "normIsoId": "GM/T 0144-2025",
+      "pubId": "20261231193454279614",
+      "standardCode": "GM/T 0144-2025",
+      "normalizedCode": "GM/T 0144-2025",
+      "title": "基于SM2密码算法的协同签名技术规范",
+      "normalizedTitle": "基于sm2密码算法的协同签名技术规范",
+      "titleEn": "Technical specification for SM2 cooperative signing",
+      "year": "2025",
+      "publishDate": "2025-12-30",
+      "implementDate": "2026-07-01",
+      "status": "",
+      "statusLabel": "",
+      "standardType": "2",
+      "standardTypeLabel": "推荐性 GM/T",
+      "workingGroup": "GZMMS3",
+      "workingGroupLabel": "总体一组",
+      "draftingOrg": "中国科学院大学",
+      "responsibleOrg": "商用密码检测认证中心、北京数字认证股份有限公司、中国科学院软件研究所、中国网络安全审查技术与认证中心、上海市数字证书认证中心有限公司、兴唐通信科技有限公司、三未信安科技股份有限公司、深圳奥联信息安全技术有限公司、北京信安世纪科技股份有限公司、公安部第一研究所",
+      "adoptionType": "1",
+      "adoptionTypeLabel": "SC27",
+      "upgradedToNationalFlag": "1",
+      "remotePdfPath": "2026-12-31/863df6ed-f1b3-4b28-9eae-9491ef318727.pdf",
+      "remotePdfUrl": "http://www.gmbz.org.cn/file/2026-12-31/863df6ed-f1b3-4b28-9eae-9491ef318727.pdf",
+      "remoteSource": "gmbz.org.cn",
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
+    },
+    {
+      "normId": "GM/T 0145-2025",
+      "normIsoId": "GM/T 0145-2025",
+      "pubId": "2026123119561343759",
+      "standardCode": "GM/T 0145-2025",
+      "normalizedCode": "GM/T 0145-2025",
+      "title": "基于SM2密码算法的协同签名系统检测规范",
+      "normalizedTitle": "基于sm2密码算法的协同签名系统检测规范",
+      "titleEn": "Test specification for SM2 cooperative signing system",
+      "year": "2025",
+      "publishDate": "2025-12-30",
+      "implementDate": "2026-07-01",
+      "status": "",
+      "statusLabel": "",
+      "standardType": "2",
+      "standardTypeLabel": "推荐性 GM/T",
+      "workingGroup": "GZMMS3",
+      "workingGroupLabel": "总体一组",
+      "draftingOrg": "商用密码检测认证中心",
+      "responsibleOrg": "中电科网络安全科技股份有限公司、三未信安科技股份有限公司、北京海泰方圆科技股份有限公司、郑州信大捷安信息技术股份有限公司、渔翁信息技术股份有限公司、江南信安(北京)科技有限公司、联通智慧安全科技有限公司、格尔软件股份有限公司、数安时代科技股份有限公司",
+      "adoptionType": "1",
+      "adoptionTypeLabel": "SC27",
+      "upgradedToNationalFlag": "1",
+      "remotePdfPath": "2026-12-31/311bbf01-dadb-4785-897d-d75a48268709.pdf",
+      "remotePdfUrl": "http://www.gmbz.org.cn/file/2026-12-31/311bbf01-dadb-4785-897d-d75a48268709.pdf",
+      "remoteSource": "gmbz.org.cn",
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
+    },
+    {
+      "normId": "GM/T 0146-2025",
+      "normIsoId": "GM/T 0146-2025",
+      "pubId": "20261231205234552977",
+      "standardCode": "GM/T 0146-2025",
+      "normalizedCode": "GM/T 0146-2025",
+      "title": "TEE的密码安全管理框架与接口规范",
+      "normalizedTitle": "tee的密码安全管理框架与接口规范",
+      "titleEn": "TEE cryptographic security management framework and interface specification",
+      "year": "2025",
+      "publishDate": "2025-12-30",
+      "implementDate": "2026-07-01",
+      "status": "",
+      "statusLabel": "",
+      "standardType": "2",
+      "standardTypeLabel": "推荐性 GM/T",
+      "workingGroup": "GZMMS3",
+      "workingGroupLabel": "总体一组",
+      "draftingOrg": "成都信息工程大学",
+      "responsibleOrg": "成都天瑞芯安科技有限公司、飞腾信息技术有限公司、华大半导体有限公司、麒麟软件有限公司、中国科学院软件研究所、豪符密码检测技术(成都)有限责任公司、兴唐通信科技有限公司、国家卫星气象中心、中电(海南)联合创新研究院有限公司、南京南自数安技术有限公司、招商局检测认证(重庆)有限公司、中科院成都信息技术股份有限公司、成都安美勤信息技术股份有限公司、电子科技大学、成都芯安尤里卡信息科技有限公司、云海链控股股份有限公司、南方电网数字电网集团有限公司、创意信息技术股份有限公司、招商局金融科技有限公司、招商局检测车辆技术研究院有限公司、格尔软件股份有限公司",
+      "adoptionType": "1",
+      "adoptionTypeLabel": "SC27",
+      "upgradedToNationalFlag": "1",
+      "remotePdfPath": "2026-12-31/ca0d6044-7a27-4927-8f0e-e551d173dbb2.pdf",
+      "remotePdfUrl": "http://www.gmbz.org.cn/file/2026-12-31/ca0d6044-7a27-4927-8f0e-e551d173dbb2.pdf",
+      "remoteSource": "gmbz.org.cn",
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
+    },
+    {
+      "normId": "GM/T 0147-2025",
+      "normIsoId": "GM/T 0147-2025",
+      "pubId": "20261231210047897514",
+      "standardCode": "GM/T 0147-2025",
+      "normalizedCode": "GM/T 0147-2025",
+      "title": "北斗短报文密码技术应用规范",
+      "normalizedTitle": "北斗短报文密码技术应用规范",
+      "titleEn": "Specification of cryptography application on Beidou short message",
+      "year": "2025",
+      "publishDate": "2025-12-30",
+      "implementDate": "2026-07-01",
+      "status": "",
+      "statusLabel": "",
+      "standardType": "2",
+      "standardTypeLabel": "推荐性 GM/T",
+      "workingGroup": "GZMMS3",
+      "workingGroupLabel": "总体一组",
+      "draftingOrg": "中电科网络安全科技股份有限公司",
+      "responsibleOrg": "北京国脉信安科技有限公司、北京信安世纪科技股份有限公司、兴唐通信科技有限公司、武汉梦芯科技有限公司、重庆九洲星熠导航设备有限公司、中科信息安全共性技术国家工程研究中心有限公司、中国测绘科学研究院、密码科技国家工程研究中心",
+      "adoptionType": "1",
+      "adoptionTypeLabel": "SC27",
+      "upgradedToNationalFlag": "1",
+      "remotePdfPath": "2026-12-31/c12e0c13-0257-4999-9ec6-b1445b7058f5.pdf",
+      "remotePdfUrl": "http://www.gmbz.org.cn/file/2026-12-31/c12e0c13-0257-4999-9ec6-b1445b7058f5.pdf",
+      "remoteSource": "gmbz.org.cn",
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
+    },
+    {
+      "normId": "GM/T 0148-2025",
+      "normIsoId": "GM/T 0148-2025",
+      "pubId": "20261231211501644687",
+      "standardCode": "GM/T 0148-2025",
+      "normalizedCode": "GM/T 0148-2025",
+      "title": "证书注册子系统证书服务接口规范",
+      "normalizedTitle": "证书注册子系统证书服务接口规范",
+      "titleEn": "Certificate service interface specification for registration authority subsystem",
+      "year": "2025",
+      "publishDate": "2025-12-30",
+      "implementDate": "2026-07-01",
+      "status": "",
+      "statusLabel": "",
+      "standardType": "2",
+      "standardTypeLabel": "推荐性 GM/T",
+      "workingGroup": "GZMMS3",
+      "workingGroupLabel": "总体一组",
+      "draftingOrg": "鼎链数字科技(深圳)有限公司",
+      "responsibleOrg": "深圳市电子商务安全证书管理有限公司、长春吉大正元信息技术股份有限公司、格尔软件股份有限公司、武汉大学、北京信安世纪科技股份有限公司、北京数字认证股份有限公司、商用密码检测认证中心、鼎铉商用密码测评技术(深圳)有限公司、深圳中科鼎智科技有限公司、深圳市文鼎创数据科技有限公司、兴唐通信科技有限公司、哈尔滨工业大学(深圳)",
+      "adoptionType": "1",
+      "adoptionTypeLabel": "SC27",
+      "upgradedToNationalFlag": "1",
+      "remotePdfPath": "2026-12-31/3d9f4e4b-bd72-42ed-859a-83020320e6b1.pdf",
+      "remotePdfUrl": "http://www.gmbz.org.cn/file/2026-12-31/3d9f4e4b-bd72-42ed-859a-83020320e6b1.pdf",
+      "remoteSource": "gmbz.org.cn",
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
+    },
+    {
+      "normId": "GM/T 0149-2025",
+      "normIsoId": "GM/T 0149-2025",
+      "pubId": "20261231212537543377",
+      "standardCode": "GM/T 0149-2025",
+      "normalizedCode": "GM/T 0149-2025",
+      "title": "工业智能机器人系统密码应用指南",
+      "normalizedTitle": "工业智能机器人系统密码应用指南",
+      "titleEn": "Cryptographic application guidelines for industrial intelligent robot system",
+      "year": "2025",
+      "publishDate": "2025-12-30",
+      "implementDate": "2026-07-01",
+      "status": "",
+      "statusLabel": "",
+      "standardType": "2",
+      "standardTypeLabel": "推荐性 GM/T",
+      "workingGroup": "GZMMS3",
+      "workingGroupLabel": "总体一组",
+      "draftingOrg": "杭州海康威视数字技术股份有限公司",
+      "responsibleOrg": "西安交通大学、浙江理工大学、西安电子科技大学杭州研究院、国家工业信息安全发展研究中心、广州大学、浙江大学、北京航空航天大学杭州创新研究院、工业和信息化部电子第五研究所、北京数字认证股份有限公司、杭州海康机器人股份有限公司、北京银联金卡科技有限公司、格尔软件股份有限公司、兴唐通信科技有限公司、长春吉大正元信息技术股份有限公司、数安时代科技股份有限公司",
+      "adoptionType": "1",
+      "adoptionTypeLabel": "SC27",
+      "upgradedToNationalFlag": "1",
+      "remotePdfPath": "2026-12-31/d22f8ada-fb5c-4155-a8e0-e5779cd4e4a9.pdf",
+      "remotePdfUrl": "http://www.gmbz.org.cn/file/2026-12-31/d22f8ada-fb5c-4155-a8e0-e5779cd4e4a9.pdf",
+      "remoteSource": "gmbz.org.cn",
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
+    },
+    {
+      "normId": "GM/T 0150-2025",
+      "normIsoId": "GM/T 0150-2025",
+      "pubId": "20261231213208326339",
+      "standardCode": "GM/T 0150-2025",
+      "normalizedCode": "GM/T 0150-2025",
+      "title": "数字凭证安全格式规范",
+      "normalizedTitle": "数字凭证安全格式规范",
+      "titleEn": "Secure format specifications for digital ticket",
+      "year": "2025",
+      "publishDate": "2025-12-30",
+      "implementDate": "2026-07-01",
+      "status": "",
+      "statusLabel": "",
+      "standardType": "2",
+      "standardTypeLabel": "推荐性 GM/T",
+      "workingGroup": "GZMMS3",
+      "workingGroupLabel": "总体一组",
+      "draftingOrg": "中国科学院大学",
+      "responsibleOrg": "公安部第一研究所、北京数字认证股份有限公司、国家信息中心、联通数字科技有限公司、中国信息通信研究院、中国电信天翼安全科技有限公司、联通在线信息科技有限公司",
+      "adoptionType": "1",
+      "adoptionTypeLabel": "SC27",
+      "upgradedToNationalFlag": "1",
+      "remotePdfPath": "2026-12-31/c598a414-41ab-43c2-b353-1f8f04fa6e8a.pdf",
+      "remotePdfUrl": "http://www.gmbz.org.cn/file/2026-12-31/c598a414-41ab-43c2-b353-1f8f04fa6e8a.pdf",
+      "remoteSource": "gmbz.org.cn",
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
+    },
+    {
+      "normId": "GM/T 0151-2025",
+      "normIsoId": "GM/T 0151-2025",
+      "pubId": "20261231214313056221",
+      "standardCode": "GM/T 0151-2025",
+      "normalizedCode": "GM/T 0151-2025",
+      "title": "智能锁及系统密码应用指南",
+      "normalizedTitle": "智能锁及系统密码应用指南",
+      "titleEn": "Guidelines for using cryptography in smart locks and systems",
+      "year": "2025",
+      "publishDate": "2025-12-30",
+      "implementDate": "2026-07-01",
+      "status": "",
+      "statusLabel": "",
+      "standardType": "2",
+      "standardTypeLabel": "推荐性 GM/T",
+      "workingGroup": "GZMMS3",
+      "workingGroupLabel": "总体一组",
+      "draftingOrg": "飞天诚信科技股份有限公司",
+      "responsibleOrg": "兴唐通信科技有限公司、北京银联金卡科技有限公司、北京数字认证股份有限公司、航天信息股份有限公司、深圳奥联信息安全技术有限公司、深圳市海月云科技有限公司、深圳市优博生活科技有限公司、北京中安百傲科技有限公司、北京安御道合科技有限公司、北京宏思电子技术有限责任公司、紫光同芯微电子有限公司、王力安防科技股份有限公司",
+      "adoptionType": "1",
+      "adoptionTypeLabel": "SC27",
+      "upgradedToNationalFlag": "1",
+      "remotePdfPath": "2026-12-31/34947f3b-0478-459a-86e0-2fc4c906dcf9.pdf",
+      "remotePdfUrl": "http://www.gmbz.org.cn/file/2026-12-31/34947f3b-0478-459a-86e0-2fc4c906dcf9.pdf",
+      "remoteSource": "gmbz.org.cn",
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/Y 5001-2025",
@@ -4511,7 +4707,7 @@
       "remotePdfPath": "2025-12-26/f54e536c-3ac2-47dc-b046-983d3f284bf2.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2025-12-26/f54e536c-3ac2-47dc-b046-983d3f284bf2.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/Y 5003-2024",
@@ -4539,7 +4735,7 @@
       "remotePdfPath": "2025-01-22/5df5fa54-3f20-48a3-b162-789058a43bfd.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2025-01-22/5df5fa54-3f20-48a3-b162-789058a43bfd.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/Y 5004-2024",
@@ -4567,7 +4763,7 @@
       "remotePdfPath": "2025-01-22/73fa1110-b60b-4167-b464-0b1017383857.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2025-01-22/73fa1110-b60b-4167-b464-0b1017383857.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/Y 5005-2024",
@@ -4595,7 +4791,7 @@
       "remotePdfPath": "2025-01-22/d3c28f57-5a4f-4e42-b29d-838b8e672e10.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2025-01-22/d3c28f57-5a4f-4e42-b29d-838b8e672e10.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/Y 5006-2024",
@@ -4623,7 +4819,7 @@
       "remotePdfPath": "2025-01-22/161c78ab-1a48-4ed4-ac62-b7b941cbfd9b.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2025-01-22/161c78ab-1a48-4ed4-ac62-b7b941cbfd9b.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/Y 5007-2024",
@@ -4651,7 +4847,7 @@
       "remotePdfPath": "2025-01-22/066478da-a791-4b30-bcd5-74e2f5404fd3.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2025-01-22/066478da-a791-4b30-bcd5-74e2f5404fd3.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/Y 5008-2024",
@@ -4679,7 +4875,7 @@
       "remotePdfPath": "2025-01-22/e88d489f-2435-4d58-b842-8af1e7ff57da.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2025-01-22/e88d489f-2435-4d58-b842-8af1e7ff57da.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/Y 5009-2024",
@@ -4707,7 +4903,7 @@
       "remotePdfPath": "2025-01-22/ea2ff1ce-6c06-487b-958f-377400c41033.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2025-01-22/ea2ff1ce-6c06-487b-958f-377400c41033.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/Y 5010-2024",
@@ -4735,7 +4931,7 @@
       "remotePdfPath": "2025-01-22/8c0d461a-6cfa-49f5-a20d-442471b304b5.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2025-01-22/8c0d461a-6cfa-49f5-a20d-442471b304b5.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/Y 5011-2024",
@@ -4763,7 +4959,7 @@
       "remotePdfPath": "2025-01-22/037b9fd7-cefd-4e21-8922-ec71ace73e1e.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2025-01-22/037b9fd7-cefd-4e21-8922-ec71ace73e1e.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/Y 5012-2024",
@@ -4791,7 +4987,7 @@
       "remotePdfPath": "2025-01-22/7b176c2a-7b8e-438d-8863-7a318f85163f.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2025-01-22/7b176c2a-7b8e-438d-8863-7a318f85163f.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/Y 5013-2024",
@@ -4819,7 +5015,7 @@
       "remotePdfPath": "2025-01-22/df3d4345-e343-497d-b194-ad5a4d61ca9f.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2025-01-22/df3d4345-e343-497d-b194-ad5a4d61ca9f.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/Y 5014-2024",
@@ -4847,7 +5043,7 @@
       "remotePdfPath": "2025-01-22/419b9dfd-9cdd-431a-90a8-94eac45eb00a.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2025-01-22/419b9dfd-9cdd-431a-90a8-94eac45eb00a.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/Y 5015-2024",
@@ -4875,7 +5071,7 @@
       "remotePdfPath": "2025-01-22/2fb9072c-7235-4abe-b8b1-a635a9254a76.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2025-01-22/2fb9072c-7235-4abe-b8b1-a635a9254a76.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/Y 5016-2024",
@@ -4903,7 +5099,7 @@
       "remotePdfPath": "2025-01-22/9579e6a8-e3b9-4e16-8cc6-afb6fdff56b4.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2025-01-22/9579e6a8-e3b9-4e16-8cc6-afb6fdff56b4.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/Y5002-2018",
@@ -4931,7 +5127,7 @@
       "remotePdfPath": "2018-07-10/23744ef4-d8ef-494c-8e49-87422af5fd58.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2018-07-10/23744ef4-d8ef-494c-8e49-87422af5fd58.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GM/Z 4001—2013",
@@ -4959,7 +5155,7 @@
       "remotePdfPath": "2018-01-17/3d6eebed-1d3e-4d8c-912b-bf9697713e38.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2018-01-17/3d6eebed-1d3e-4d8c-912b-bf9697713e38.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     },
     {
       "normId": "GMT 0090-2020",
@@ -4987,7 +5183,7 @@
       "remotePdfPath": "2021-06-27/1c030813-7b69-42f3-9706-450d4477aa1a.pdf",
       "remotePdfUrl": "http://www.gmbz.org.cn/file/2021-06-27/1c030813-7b69-42f3-9706-450d4477aa1a.pdf",
       "remoteSource": "gmbz.org.cn",
-      "remoteFetchedAt": "2026-12-30T14:08:49Z"
+      "remoteFetchedAt": "2027-01-01T06:42:20Z"
     }
   ]
 }

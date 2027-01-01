@@ -204,7 +204,7 @@ export const CRYPTO_TOPICS: CryptoTopicDefinition[] = [
     tone: 'purple',
     icon: 'id',
     summary: '以手机号/邮箱直接作为公钥的无证书标识密码 SM9（已全面同步至 2025 修订版），以及 4G/5G 通信标准化的祖冲之序列密码。',
-    guide: 'GM/T 0044.1~4-2025 已正式替代 2016 旧版行标；ZUC 除传统机密性/完整性（0001.1~3）外，新增了 2024 版鉴别式加密机制（GM/T 0001.4-2024）。',
+    guide: 'GM/T 0044.1~5-2025 全 5 部分已正式替代 2016 旧版行标；ZUC 除传统机密性/完整性（0001.1~3）外，新增了 2024 版鉴别式加密机制（GM/T 0001.4-2024）。',
     quickLinks: [
       { label: 'GM/T 0044-2025 新版', query: '0044' },
       { label: 'GB/T 38635 SM9国标', query: '38635' },
