@@ -22,8 +22,7 @@
   padding: 0;
 }
 
-:root,
-html[data-theme="daylight"] {
+:root {
   color-scheme: light;
 
   --font-sans:
@@ -31,6 +30,9 @@ html[data-theme="daylight"] {
     "PingFang SC", "Hiragino Sans GB", "HarmonyOS Sans SC",
     "Noto Sans CJK SC", "Microsoft YaHei UI", "Microsoft YaHei",
     "Helvetica Neue", Arial, sans-serif;
+  --font-serif:
+    "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC",
+    "SimSun", "Hiragino Mincho ProN", serif;
   --font-mono:
     "JetBrainsMonoVar", "JetBrains Mono", "SF Mono", SFMono-Regular,
     ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
@@ -49,59 +51,32 @@ html[data-theme="daylight"] {
   --text-xl: 24px;
   --text-2xl: 28px;
 
-  /* 日光默认主题（对齐尺素工作台清爽卡片层次） */
-  --bg-canvas: #f5f7fa;
-  --bg-sidebar: #fbfcfe;
-  --bg-subtle: #eef2f6;
-  --bg-desk: #e2e7ef;
-  --surface: #ffffff;
-  --surface-soft: #f8fafc;
-  --surface-hover: #f1f5f9;
-  --topbar-bg: rgba(255, 255, 255, 0.92);
+  --topbar-height: 78px;
+  --rail-width: clamp(224px, 17vw, 264px);
+  --content-width: 1120px;
+  --gutter: clamp(36px, 5vw, 92px);
 
-  --border-subtle: #e6ebf2;
-  --border: #d8e0ea;
-  --border-strong: #bcc7d6;
+  /* 日光 */
+  --bg-canvas: #fcfbf8;
+  --bg-sidebar: #f6f5f0;
+  --bg-subtle: #efede6;
+  --bg-desk: #e8e6e0;
+  --surface: #fff;
+  --surface-soft: #f6f5f0;
+  --surface-hover: #efede7;
+  --topbar-bg: rgb(252 251 248 / 96%);
 
-  --ink: #0f172a;
-  --ink-secondary: #283548;
-  --ink-muted: #5b687c;
-  --ink-faint: #8795a8;
-
-  /* 品牌主色：青松绿 */
-  --brand: #0f6b61;
-  --brand-hover: #0a544c;
-  --brand-soft: #e9f5f3;
-  --brand-border: rgba(15, 107, 97, 0.25);
-
-  /* 多维语义标识色（Badge & Icon Tile Tones） */
-  --tone-green: #0d7a5f;
-  --tone-green-bg: #eaf7f2;
-  --tone-green-ring: rgba(13, 122, 95, 0.2);
-
-  --tone-blue: #1d5bbf;
-  --tone-blue-bg: #edf4ff;
-  --tone-blue-ring: rgba(29, 91, 191, 0.2);
-
-  --tone-indigo: #4346a3;
-  --tone-indigo-bg: #eff0fe;
-  --tone-indigo-ring: rgba(67, 70, 163, 0.2);
-
-  --tone-cyan: #0e6f8c;
-  --tone-cyan-bg: #eaf6fa;
-  --tone-cyan-ring: rgba(14, 111, 140, 0.2);
-
-  --tone-amber: #a8580e;
-  --tone-amber-bg: #fff4e5;
-  --tone-amber-ring: rgba(168, 88, 14, 0.22);
-
-  --tone-purple: #6b3fa0;
-  --tone-purple-bg: #f4effc;
-  --tone-purple-ring: rgba(107, 63, 160, 0.2);
-
-  --tone-slate: #3e4c63;
-  --tone-slate-bg: #eef2f7;
-  --tone-slate-ring: rgba(62, 76, 99, 0.18);
+  --border-subtle: #e7e4dc;
+  --border: #d8d4ca;
+  --border-strong: #c5c0b6;
+  --ink: #211f1c;
+  --ink-secondary: #444039;
+  --ink-muted: #716e66;
+  --ink-faint: #807d75;
+  --brand: #9c3929;
+  --brand-hover: #782d23;
+  --brand-soft: #f4e9e3;
+  --brand-border: #dac0b6;
 
   --warn: #a8580e;
   --warn-soft: #fff4e5;
@@ -109,8 +84,8 @@ html[data-theme="daylight"] {
   --danger-soft: #fef2f2;
 
   --radius-xs: 6px;
-  --radius-sm: 9px;
-  --radius: 12px;
+  --radius-sm: 6px;
+  --radius: 8px;
   --radius-lg: 16px;
 
   --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
@@ -138,7 +113,7 @@ html[data-theme="celadon"] {
   --ink: #13221c;
   --ink-secondary: #283c34;
   --ink-muted: #52685e;
-  --ink-faint: #7a9086;
+  --ink-faint: #657e72;
 
   --brand: #0e695c;
   --brand-hover: #095046;
@@ -149,56 +124,28 @@ html[data-theme="celadon"] {
 /* 深墨暗夜主题 */
 html[data-theme="ink"] {
   color-scheme: dark;
-  --bg-canvas: #0d121c;
-  --bg-sidebar: #111723;
-  --bg-subtle: #182030;
-  --bg-desk: #0a0e16;
-  --surface: #141c2b;
-  --surface-soft: #192335;
-  --surface-hover: #1f2b40;
-  --topbar-bg: rgba(17, 23, 35, 0.9);
+  --bg-canvas: #18191b;
+  --bg-sidebar: #1e1f21;
+  --bg-subtle: #28292c;
+  --bg-desk: #121314;
+  --surface: #1f2022;
+  --surface-soft: #25262a;
+  --surface-hover: #2a2b2d;
+  --topbar-bg: rgba(24,25,27,.95);
 
-  --border-subtle: #202b3d;
-  --border: #28354b;
-  --border-strong: #394b68;
+  --border-subtle: #303133;
+  --border: #393a3e;
+  --border-strong: #545557;
 
-  --ink: #e8eef7;
-  --ink-secondary: #c3cfe2;
-  --ink-muted: #8b9bb4;
-  --ink-faint: #61728c;
+  --ink: #f4f1eb;
+  --ink-secondary: #d2d0cc;
+  --ink-muted: #aba9a5;
+  --ink-faint: #9f9d99;
 
-  --brand: #2bb5a4;
-  --brand-hover: #3cc9b8;
-  --brand-soft: rgba(43, 181, 164, 0.14);
-  --brand-border: rgba(43, 181, 164, 0.3);
-
-  --tone-green: #34d399;
-  --tone-green-bg: rgba(16, 185, 129, 0.14);
-  --tone-green-ring: rgba(52, 211, 153, 0.24);
-
-  --tone-blue: #60a5fa;
-  --tone-blue-bg: rgba(59, 130, 246, 0.15);
-  --tone-blue-ring: rgba(96, 165, 250, 0.25);
-
-  --tone-indigo: #818cf8;
-  --tone-indigo-bg: rgba(99, 102, 241, 0.15);
-  --tone-indigo-ring: rgba(129, 140, 248, 0.25);
-
-  --tone-cyan: #38bdf8;
-  --tone-cyan-bg: rgba(14, 165, 233, 0.14);
-  --tone-cyan-ring: rgba(56, 189, 248, 0.25);
-
-  --tone-amber: #fbbf24;
-  --tone-amber-bg: rgba(245, 158, 11, 0.14);
-  --tone-amber-ring: rgba(251, 191, 36, 0.25);
-
-  --tone-purple: #c084fc;
-  --tone-purple-bg: rgba(168, 85, 247, 0.15);
-  --tone-purple-ring: rgba(192, 132, 252, 0.25);
-
-  --tone-slate: #94a3b8;
-  --tone-slate-bg: rgba(148, 163, 184, 0.14);
-  --tone-slate-ring: rgba(148, 163, 184, 0.22);
+  --brand: #e4aa89;
+  --brand-hover: #f1c5aa;
+  --brand-soft: rgba(229, 169, 129, 0.14);
+  --brand-border: rgba(229, 169, 129, 0.3);
 
   --warn: #fbbf24;
   --warn-soft: rgba(245, 158, 11, 0.15);
@@ -265,88 +212,27 @@ svg {
   max-width: 100%;
 }
 
-/* 通用语义徽标（标识体系） */
-.ui-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  height: 22px;
-  padding: 0 8px;
-  border-radius: 6px;
-  font-size: 11.5px;
-  font-weight: var(--fw-semibold);
-  line-height: 1;
-  white-space: nowrap;
-  border: 1px solid transparent;
+@media (min-width: 681px) {
+  .reading { --topbar-height: 64px; }
 }
 
-.ui-badge-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  background: currentColor;
+@media (max-width: 1000px) {
+  :root { --rail-width: 0px; }
 }
 
-.tone-green {
-  color: var(--tone-green);
-  background: var(--tone-green-bg);
-  border-color: var(--tone-green-ring);
+@media (max-width: 680px) {
+  :root {
+    --gutter: 20px;
+    --topbar-height: 56px;
+  }
 }
 
-.tone-blue {
-  color: var(--tone-blue);
-  background: var(--tone-blue-bg);
-  border-color: var(--tone-blue-ring);
+.content-width {
+  width: min(var(--content-width), 100% - 2 * var(--gutter));
+  margin-inline: auto;
 }
 
-.tone-indigo {
-  color: var(--tone-indigo);
-  background: var(--tone-indigo-bg);
-  border-color: var(--tone-indigo-ring);
-}
-
-.tone-cyan {
-  color: var(--tone-cyan);
-  background: var(--tone-cyan-bg);
-  border-color: var(--tone-cyan-ring);
-}
-
-.tone-amber {
-  color: var(--tone-amber);
-  background: var(--tone-amber-bg);
-  border-color: var(--tone-amber-ring);
-}
-
-.tone-purple {
-  color: var(--tone-purple);
-  background: var(--tone-purple-bg);
-  border-color: var(--tone-purple-ring);
-}
-
-.tone-slate {
-  color: var(--tone-slate);
-  background: var(--tone-slate-bg);
-  border-color: var(--tone-slate-ring);
-}
-
-/* 通用主题图标砖块（Icon Tile） */
-.icon-tile {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  flex-shrink: 0;
-  border: 1px solid transparent;
-  transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease;
-}
-
-.icon-tile svg {
-  width: 18px;
-  height: 18px;
-}
-
+summary:focus-visible,
 button:focus-visible,
 input:focus-visible,
 select:focus-visible,
@@ -357,7 +243,7 @@ a:focus-visible {
 }
 
 ::selection {
-  background: rgba(15, 107, 97, 0.18);
+  background: var(--brand-soft);
   color: var(--ink);
 }
 

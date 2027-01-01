@@ -1,77 +1,127 @@
 <template>
-  <div class="search-bar">
-    <svg class="search-icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <circle cx="8" cy="8" r="5.25" />
-      <path d="M12 12l3.5 3.5" />
+  <form
+    class="search-bar" :class="{ prominent: suggestions }" role="search"
+    @submit.prevent="submit" @keydown.esc="clear"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="10.5" cy="10.5" r="7.5" />
+      <path d="m16 16 5 5" />
     </svg>
     <input
-      ref="inputRef"
-      name="library-search"
+      ref="input"
+      v-model="text"
+      type="search"
+      name="global-search"
       aria-label="检索标准文献"
-      type="text"
-      :value="modelValue"
-      :placeholder="placeholder"
+      placeholder="搜索标准号、算法或关键词"
       autocomplete="off"
       spellcheck="false"
-      @input="$emit('update:modelValue', ($event.target as HTMLInputElement).value)"
-      @keydown.escape="handleEscape"
+      @input="onInput"
+      @keydown.down="focusFirstResult"
     />
-    <button
-      v-if="modelValue"
-      type="button"
-      class="clear-btn"
-      aria-label="清空搜索词"
-      @click="clearInput"
-    >
-      <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
-        <path d="M3.5 3.5l7 7M10.5 3.5l-7 7" />
-      </svg>
+    <button v-if="text" type="button" aria-label="清空搜索" @click="clear">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" /></svg>
     </button>
-    <kbd v-else class="shortcut-hint" aria-hidden="true">/</kbd>
-  </div>
+    <kbd v-else aria-hidden="true">{{ shortcut }}</kbd>
+    <button v-if="suggestions" class="submit" type="submit">检索</button>
+    <nav v-if="suggestions && text.trim()" ref="preview" class="preview" aria-label="匹配的标准" @keydown="moveFocus">
+      <router-link
+        v-for="doc in matches.slice(0, 4)" :key="doc.id" :to="{ name: 'doc', params: { id: doc.id } }"
+        @mousedown.prevent
+      >
+        <span class="mono">{{ doc.standardCode || doc.categoryLabel }}</span>
+        <span>{{ doc.title }}</span>
+      </router-link>
+      <span v-if="indexLoading" role="status">正在检索…</span>
+      <router-link v-else-if="matches.length" class="all-results" aria-current-value="false"
+        :to="{ path: '/', query: { tab: 'library', q: text.trim() } }" @mousedown.prevent>
+        查看全部 {{ matches.length }} 份结果 →
+      </router-link>
+      <span v-else role="status">没有匹配的标准，请试试标准号或其他关键词。</span>
+    </nav>
+  </form>
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onBeforeUnmount } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { getCategoryMeta, orderSeries } from '../utils/docMeta'
+import { useSearch } from '../composables/useSearch'
+import type { DocEntry } from '../types'
 
-defineProps<{
-  modelValue: string
-  placeholder?: string
-}>()
+const props = defineProps<{ suggestions?: DocEntry[] }>()
+const preview = ref<HTMLElement>()
+const { search: matchDocs, indexLoading } = useSearch()
+const route = useRoute()
+const router = useRouter()
+const input = ref<HTMLInputElement>()
+const text = ref('')
+const matches = computed(() => props.suggestions && text.value.trim()
+  ? orderSeries(matchDocs(text.value, props.suggestions), text.value) : []
+)
+const shortcut = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K'
 
-const emit = defineEmits<{
-  'update:modelValue': [value: string]
-}>()
+watch(() => route.query.q, q => {
+  const next = typeof q === 'string' ? q : ''
+  // 输入多词检索时保留尚未跟上第二个词的空格。
+  if (text.value.trim() !== next) text.value = next
+}, { immediate: true })
 
-const inputRef = ref<HTMLInputElement>()
-
-function clearInput() {
-  emit('update:modelValue', '')
-  inputRef.value?.focus()
+function search(q: string) {
+  const cat = getCategoryMeta(route.query.cat)?.slug
+  const query = { tab: 'library', ...(q && { q }), ...(cat && { cat }) }
+  if (props.suggestions || route.name === 'doc') router.push({ path: '/', query })
+  else router.replace({ path: '/', query })
 }
 
-function handleEscape() {
-  emit('update:modelValue', '')
-  inputRef.value?.blur()
+function onInput(e: Event) {
+  if (props.suggestions || (e as InputEvent).isComposing) return
+  const q = (e.target as HTMLInputElement).value.trim()
+  if (q || route.query.q) search(q)
 }
 
-function onGlobalKeydown(e: KeyboardEvent) {
-  if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return
-  const tag = (e.target as HTMLElement | null)?.tagName
-  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target as HTMLElement | null)?.isContentEditable) {
-    return
-  }
+function focusFirstResult(e: KeyboardEvent) {
+  const first = preview.value?.querySelector('a')
+  if (!first || e.isComposing) return
   e.preventDefault()
-  inputRef.value?.focus()
+  first.focus()
 }
 
-onMounted(() => {
-  window.addEventListener('keydown', onGlobalKeydown)
-})
+function moveFocus(e: KeyboardEvent) {
+  if (!(e.target instanceof HTMLAnchorElement)) return
+  if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return
+  e.preventDefault()
+  const next = e.key === 'ArrowDown' ? e.target.nextElementSibling : e.target.previousElementSibling
+  if (next instanceof HTMLAnchorElement) next.focus()
+  else input.value?.focus()
+}
 
-onBeforeUnmount(() => {
-  window.removeEventListener('keydown', onGlobalKeydown)
-})
+function clear() {
+  text.value = ''
+  if (route.query.q) search('')
+  input.value?.focus()
+}
+
+function submit() {
+  search(text.value.trim())
+  input.value?.blur()
+}
+
+function focusSearch(e: KeyboardEvent) {
+  const el = e.target
+  if (!(el instanceof HTMLElement) || el.closest('.sidebar.open')) return
+  const slash = e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey
+    && !el.isContentEditable && !el.matches('input, textarea, select')
+  if (slash || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) {
+    e.preventDefault()
+    if (props.suggestions) input.value?.form?.scrollIntoView({ block: 'nearest' })
+    input.value?.focus()
+    input.value?.select()
+  }
+}
+
+onMounted(() => window.addEventListener('keydown', focusSearch))
+onBeforeUnmount(() => window.removeEventListener('keydown', focusSearch))
 </script>
 
 <style scoped>
@@ -79,89 +129,118 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   gap: 10px;
-  width: 100%;
-  height: 46px;
-  padding: 0 15px;
+  width: min(100%, 480px);
+  min-width: 0;
+  height: 38px;
+  padding: 0 12px;
+  color: var(--ink-muted);
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  box-shadow: var(--shadow-xs);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
 }
-
 .search-bar:focus-within {
   border-color: var(--brand);
-  box-shadow: 0 0 0 3px rgba(13, 101, 93, 0.1);
+  box-shadow: 0 0 0 3px var(--brand-soft);
+  background: var(--surface);
 }
-
-.search-icon {
-  width: 16px;
-  height: 16px;
-  color: var(--ink-faint);
-  flex-shrink: 0;
-  transition: color 0.15s ease;
+svg {
+  width: 17px;
+  flex: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  fill: none;
 }
-
-.search-bar:focus-within .search-icon {
-  color: var(--brand);
-}
-
 input {
   flex: 1;
   min-width: 0;
-  border: none;
-  outline: none;
+  border: 0;
   background: transparent;
-  font-size: var(--text-base);
+  font-size: 14px;
   color: var(--ink);
 }
-
-input::placeholder {
-  color: var(--ink-faint);
-}
-
-.shortcut-hint {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 20px;
-  height: 20px;
+input:focus-visible { outline: none; }
+input::-webkit-search-cancel-button { display: none; }
+input::placeholder { color: var(--ink-muted); }
+kbd {
   padding: 0 5px;
+  font: 12px/20px var(--font-sans);
   border: 1px solid var(--border);
   border-radius: 4px;
-  background: var(--surface-soft);
-  font-size: var(--text-2xs);
-  color: var(--ink-faint);
-  user-select: none;
+  white-space: nowrap;
 }
-
-.clear-btn {
-  width: 24px;
-  height: 24px;
-  border: none;
-  border-radius: 4px;
-  background: transparent;
-  color: var(--ink-faint);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+button {
+  background: none;
+  border: 0;
+  padding: 4px;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
 }
-
-.clear-btn svg {
-  width: 13px;
-  height: 13px;
+.prominent {
+  position: relative;
+  width: 100%;
+  height: 54px;
+  gap: 12px;
+  padding: 5px 5px 5px 18px;
+  background: var(--surface);
+  border-color: var(--border);
+  border-radius: 7px;
+  box-shadow: 0 3px 8px #33271b08, 0 1px 2px #463a3010;
+  scroll-margin-top: calc(var(--topbar-height) + 20px);
 }
-
-.clear-btn:hover {
-  background: var(--bg-subtle);
-  color: var(--ink);
+.prominent:focus-within { border-color: var(--ink-muted); }
+.prominent > svg { width: 20px; }
+.prominent input { font-size: 15px; }
+.submit {
+  height: 100%;
+  padding: 0 21px;
+  border-radius: 4px;
+  flex: none;
+  color: var(--bg-canvas);
+  background: var(--ink);
+  font-size: 15px;
+  letter-spacing: .06em;
 }
-
-@media (max-width: 640px) {
-  .shortcut-hint {
-    display: none;
-  }
+.submit:hover { background: var(--ink-secondary); }
+.preview {
+  display: none;
+  position: absolute;
+  z-index: 5;
+  inset: calc(100% + 6px) -1px auto;
+  max-height: min(400px, 50dvh);
+  overflow: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  box-shadow: var(--shadow-md);
+  font-size: 14px;
+}
+.prominent:focus-within .preview { display: block; }
+.preview > * {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 14px 18px;
+}
+.preview a { color: var(--ink); }
+.preview a:hover, .preview a:focus-visible { background: var(--surface-hover); outline-offset: -2px; }
+.preview a > span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.preview .mono { color: var(--ink-muted); font-size: 12px; flex: none; }
+.preview .all-results { color: var(--brand); border-top: 1px solid var(--border-subtle); }
+@media (max-width: 820px) {
+  kbd { display: none; }
+  .search-bar { gap: 7px; padding-inline: 10px; }
+  input { font-size: 16px; }
+  input::placeholder { font-size: 13px; }
+}
+@media (max-width: 360px) {
+  input::placeholder { font-size: 12px; }
+  .search-bar { padding-inline: 6px; }
+}
+@media (max-width: 680px) {
+  .preview > * { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 10px 12px; }
+  .prominent { gap: 8px; height: 48px; padding: 4px 4px 4px 12px; }
+  .prominent .submit { padding-inline: 15px; font-size: 14px; }
+  .prominent input { font-size: 16px; }
+  .prominent input::placeholder { font-size: 14px; }
 }
 </style>

@@ -90,15 +90,3 @@ export const ANNOTATION_COLORS = [
   { name: '靛青蓝', value: '#2563eb' },
   { name: '紫罗兰', value: '#7c3aed' },
 ] as const
-
-export const CATEGORY_OPTIONS = [
-  { slug: 'all', label: '全部' },
-  { slug: 'gbt', label: '国家标准' },
-  { slug: 'gmt', label: '行业标准（现行）' },
-  { slug: 'gmz', label: '行业指导性标准' },
-  { slug: 'gmy', label: '行业研究报告' },
-  { slug: 'gbt-deprecated', label: '国家标准（废止）' },
-  { slug: 'gmt-deprecated', label: '行业标准（废止）' },
-  { slug: 'public', label: '公开文档' },
-  { slug: 'english', label: '英文标准' },
-] as const

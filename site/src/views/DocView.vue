@@ -8,17 +8,17 @@
               <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M2.2 6.3L7 2.4l4.8 3.9v5.1a.8.8 0 0 1-.8.8H3a.8.8 0 0 1-.8-.8V6.3z" />
               </svg>
-              <span>主页导览</span>
+              <span>首页</span>
             </router-link>
             <span class="crumb-sep" aria-hidden="true">/</span>
             <router-link
               :to="{ path: '/', query: { tab: 'library', cat: doc.category } }"
               class="crumb-link"
             >
-              {{ catMeta.shortBadge }}
+              {{ catMeta?.label || doc.categoryLabel }}
             </router-link>
             <span class="crumb-sep" aria-hidden="true">/</span>
-            <span class="crumb-current mono">{{ doc.standardCode || doc.id }}</span>
+            <span class="crumb-current mono">{{ doc.standardCode || doc.categoryLabel }}</span>
           </nav>
 
           <div class="masthead-actions">
@@ -39,7 +39,7 @@
               :aria-expanded="showDetails"
               @click="showDetails = !showDetails"
             >
-              <span>档案元数据</span>
+              <span>文献信息</span>
               <svg
                 class="chevron"
                 :class="{ open: showDetails }"
@@ -57,45 +57,18 @@
           </div>
         </div>
 
-        <div class="badge-strip">
-          <span class="ui-badge" :class="`tone-${catMeta.tone}`">
-            <span class="ui-badge-dot"></span>
-            {{ catMeta.shortBadge }}
-          </span>
-          <span v-if="doc.standardCode" class="doc-code mono" :class="`tone-${catMeta.tone}`">
-            {{ doc.standardCode }}
-          </span>
-          <span v-if="isDeprecated" class="ui-badge tone-amber">
-            <span class="ui-badge-dot"></span>
-            历史废止
-          </span>
-          <span v-else class="ui-badge tone-green">
-            <span class="ui-badge-dot"></span>
-            {{ doc.statusLabel || '现行有效' }}
-          </span>
-          <span v-if="isLatest2025" class="ui-badge tone-amber">{{ doc.year === '2026' ? '2026 新版' : '2025 新版' }}</span>
-          <span v-if="isUpgradedGb && doc.category !== 'gbt'" class="ui-badge tone-blue">已升国标</span>
-          <span
-            v-for="tag in domainTags"
-            :key="tag.label"
-            class="ui-badge"
-            :class="`tone-${tag.tone}`"
-          >
-            {{ tag.label }}
-          </span>
-        </div>
-
         <div class="title-row">
           <div class="heading-wrap">
             <h1 class="doc-title">{{ doc.title }}</h1>
             <p v-if="doc.titleEn && doc.category !== 'english'" class="doc-title-en">
-              {{ doc.titleEn }}
+              {{ doc.titleEn.replace(/&(?:amp;)*mdash;/g, '—') }}
             </p>
           </div>
 
           <div class="inline-specs">
-            <span>{{ catMeta.label }}</span>
-            <span class="dot" aria-hidden="true">·</span>
+            <span v-if="isDeprecated" class="deprecated">已废止</span>
+            <span v-else-if="doc.statusLabel" class="status">{{ doc.statusLabel }}</span>
+            <span v-if="isUpgradedGb && doc.category !== 'gbt'">已升国标</span>
             <span class="mono">{{ doc.pageCount }} 页</span>
             <template v-if="fileSizeLabel">
               <span class="dot" aria-hidden="true">·</span>
@@ -123,11 +96,15 @@
           </div>
           <div class="meta-cell">
             <dt>标准属性</dt>
-            <dd>{{ doc.standardTypeLabel || catMeta.label }}</dd>
+            <dd>{{ doc.standardTypeLabel || catMeta?.label || doc.categoryLabel }}</dd>
           </div>
           <div class="meta-cell">
             <dt>归口工作组</dt>
             <dd>{{ doc.workingGroupLabel || '—' }}</dd>
+          </div>
+          <div v-if="domainTags.length" class="meta-cell">
+            <dt>相关领域</dt>
+            <dd>{{ domainTags.join('、') }}</dd>
           </div>
           <div v-if="doc.draftingOrg" class="meta-cell meta-cell-wide">
             <dt>起草单位</dt>
@@ -141,24 +118,24 @@
       </div>
     </header>
 
-    <main class="reader-stage">
+    <div class="reader-stage">
       <PageViewer
         :key="doc.id"
         :doc="doc"
         :pdf-url="pdfUrl"
         :page-count="doc.pageCount"
       />
-    </main>
+    </div>
   </div>
 
   <div v-else-if="loading" class="state-box">正在加载文献档案信息…</div>
   <div v-else-if="error" class="state-box is-error">
     <p>{{ error }}</p>
-    <router-link to="/" class="state-link">返回主页导览</router-link>
+    <router-link to="/" class="state-link">返回首页</router-link>
   </div>
   <div v-else class="state-box">
     <p>未找到该标准文献</p>
-    <router-link to="/" class="state-link">返回主页导览</router-link>
+    <router-link to="/" class="state-link">返回首页</router-link>
   </div>
 </template>
 
@@ -169,7 +146,6 @@ import {
   detectDomainTags,
   getCategoryMeta,
   isDeprecatedDoc,
-  isLatest2025Doc,
   isUpgradedToNational,
 } from '../utils/docMeta'
 import { formatFileSize, resolvePdfUrl } from '../utils/s3'
@@ -177,7 +153,7 @@ import { formatFileSize, resolvePdfUrl } from '../utils/s3'
 // 异步按需加载 PDF.js 阅读工作台，首屏不阻塞主包
 const PageViewer = defineAsyncComponent(() => import('../components/PageViewer.vue'))
 
-const DEFAULT_TITLE = '密码标准工作台 — 中国商用密码国标与行标导览检索 | bz.gmkit.cn'
+const DEFAULT_TITLE = '商用密码标准文献库 · GMKit'
 const props = defineProps<{ id: string }>()
 const { manifest, loading, error } = useManifest()
 const showDetails = ref(false)
@@ -186,16 +162,15 @@ const doc = computed(() => manifest.value.find((d) => d.id === props.id))
 const pdfUrl = computed(() => (doc.value ? resolvePdfUrl(doc.value) : ''))
 const fileSizeLabel = computed(() => formatFileSize(doc.value?.fileSize))
 
-const catMeta = computed(() => getCategoryMeta(doc.value?.category || 'gmt'))
+const catMeta = computed(() => getCategoryMeta(doc.value?.category))
 const domainTags = computed(() => (doc.value ? detectDomainTags(doc.value, 3) : []))
 const isDeprecated = computed(() => (doc.value ? isDeprecatedDoc(doc.value) : false))
-const isLatest2025 = computed(() => (doc.value ? isLatest2025Doc(doc.value) : false))
 const isUpgradedGb = computed(() => (doc.value ? isUpgradedToNational(doc.value) : false))
 
 watchEffect(() => {
   if (doc.value) {
     const prefix = doc.value.standardCode ? `${doc.value.standardCode} ` : ''
-    document.title = `${prefix}${doc.value.title} — 密码标准工作台`
+    document.title = `${prefix}${doc.value.title} · 密码标准库`
   } else if (!loading.value) {
     document.title = DEFAULT_TITLE
   }
@@ -204,6 +179,7 @@ watchEffect(() => {
 const hasExtendedMeta = computed(() => {
   if (!doc.value) return false
   return [
+    domainTags.value.length,
     doc.value.publishDate,
     doc.value.implementDate,
     doc.value.standardTypeLabel,
@@ -228,10 +204,10 @@ const hasExtendedMeta = computed(() => {
 .doc-masthead-inner {
   max-width: 1380px;
   margin: 0 auto;
-  padding: 14px 24px 16px;
+  padding: 20px 24px 24px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 18px;
 }
 
 .masthead-nav {
@@ -325,23 +301,8 @@ const hasExtendedMeta = computed(() => {
   transform: rotate(180deg);
 }
 
-.badge-strip {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-
-.doc-code {
-  display: inline-flex;
-  align-items: center;
-  height: 22px;
-  padding: 0 8px;
-  border-radius: 6px;
-  border: 1px solid transparent;
-  font-size: 12px;
-  font-weight: var(--fw-semibold);
-}
+.status { color: var(--brand); }
+.deprecated { color: var(--warn); }
 
 .title-row {
   display: flex;
@@ -360,8 +321,8 @@ const hasExtendedMeta = computed(() => {
 }
 
 .doc-title {
-  font-size: 20px;
-  font-weight: var(--fw-bold);
+  font-size: 22px;
+  font-weight: var(--fw-semibold);
   letter-spacing: -0.015em;
   line-height: 1.36;
   color: var(--ink);
@@ -428,7 +389,7 @@ const hasExtendedMeta = computed(() => {
   max-width: 1380px;
   width: 100%;
   margin: 0 auto;
-  padding: 16px 24px 56px;
+  padding: 22px 24px 56px;
 }
 
 .state-box {
@@ -462,12 +423,17 @@ const hasExtendedMeta = computed(() => {
 
 @media (max-width: 680px) {
   .doc-masthead-inner {
-    padding: 10px 14px 12px;
-    gap: 8px;
+    padding: 16px 20px 18px;
+    gap: 14px;
   }
 
+  .back-list-btn, .doc-breadcrumbs .crumb-sep:first-of-type, .doc-breadcrumbs a:first-of-type { display: none; }
+  .meta-toggle-btn { padding-inline: 6px; font-size: 12px; }
+  .masthead-nav { gap: 8px; }
+  .inline-specs { gap: 6px; }
+  .inline-specs .dot { display: none; }
   .doc-title {
-    font-size: 16.5px;
+    font-size: 18px;
   }
 
   .meta-drawer {

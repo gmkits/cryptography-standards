@@ -42,3 +42,28 @@ npm run dev
 python3 scripts/build_assets.py
 python3 scripts/sync_s3.py --configure-cors
 ```
+
+## 首页推广和商务合作
+
+在 `src/navigation.ts` 中设置 `contactEmail` 和 `homePromotion`。默认值 `null` 让检索框右侧留白，只显示可点击的合作邮箱。手机上邮箱位于常用检索下方。
+
+将 `homePromotion` 末尾的 `null` 替换为以下对象即可展示一条推广。推荐使用 960 × 400 的 WebP 图片，存放在 `site/public/promotions/` 下。
+
+```ts
+{
+  title: '活动名称或广告文案',
+  href: 'https://example.org/event',
+  image: '/promotions/event.webp',
+  sponsored: true,
+}
+```
+
+付费推广设置 `sponsored: true`，页面会标注“广告”。自有站点或活动链接可省略该字段。省略 `image` 或图片加载失败时，页面显示可点击的标题。邮箱始终保留。改完后重新构建并部署站点。
+
+## 导航和赞助位
+
+官网、GitHub、博客和尺素 API 的地址集中在 `src/navigation.ts`。侧栏底部和手机导航使用同一份 `sponsors` 配置，数组为空时自动隐藏赞助区。要展示赞助方，在数组中添加名称和链接即可，也可以把图标放在 `public/sponsors/` 下并填写 `logo`。修改后重新构建站点。
+
+```ts
+{ name: '赞助方名称', href: 'https://example.org', logo: '/sponsors/example.svg' }
+```

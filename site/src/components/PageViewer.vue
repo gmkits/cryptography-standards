@@ -1,5 +1,5 @@
 <template>
-  <div class="pdf-workbench">
+  <div class="pdf-workbench" :style="{ '--bar-height': barHeight + 'px' }">
     <!-- 扫描件实时卷积锐化与去底灰 SVG 滤镜（仅作用于 PDF Canvas，不影响批注色彩） -->
     <svg class="pdf-filter-defs" width="0" height="0" aria-hidden="true">
       <defs>
@@ -19,7 +19,7 @@
     </svg>
 
     <!-- 极简一体式吸顶工作台工具栏 -->
-    <div class="workbench-bar">
+    <div ref="toolbar" class="workbench-bar">
       <div class="bar-section tools-section" role="toolbar" aria-label="阅读与批注工具">
         <div class="segmented-tools">
           <button
@@ -223,7 +223,6 @@
     <!-- 上次阅读页续读提示条 -->
     <div v-if="resumePage && resumePage > 1 && !loadingPdf && !pdfError" class="resume-banner">
       <div class="resume-info">
-        <span class="ui-badge tone-blue">阅读足迹</span>
         <span>上次阅读至第 <strong class="mono">{{ resumePage }}</strong> 页</span>
       </div>
       <div class="resume-actions">
@@ -617,7 +616,14 @@ const ZOOM_PRESETS = [75, 90, 100, 115, 130, 150, 175, 200]
 const IDEAL_DESKTOP_PAGE_WIDTH = 880
 const RANGE_CHUNK_SIZE = 65536 * 8 // 512 KB 黄金分片：首屏仅需 2~3 次往返，同时跳过未浏览的 90%+ 页面
 const MAX_CACHED_CANVASES = 10
-const VIEWPORT_ANCHOR_OFFSET = 118
+const toolbar = ref<HTMLElement>()
+const barHeight = ref(0)
+
+// 窄屏下工具栏可能折成多行，跳页和页码同步使用同一处定位基准。
+function pageAnchor() {
+  if (!toolbar.value) return 0
+  return parseFloat(getComputedStyle(toolbar.value).top) + toolbar.value.offsetHeight + 12
+}
 
 const docId = computed(() => props.doc.id)
 const {
@@ -826,7 +832,9 @@ function setupContainerResizeObserver() {
   measureContainerWidth()
   resizeObserver = new ResizeObserver(() => {
     measureContainerWidth()
+    if (toolbar.value) barHeight.value = toolbar.value.offsetHeight
   })
+  if (toolbar.value) resizeObserver.observe(toolbar.value)
   resizeObserver.observe(pagesRootRef.value)
 }
 
@@ -1507,10 +1515,11 @@ function clampPage(page: number) {
 }
 
 function syncCurrentPageFromViewport() {
+  const anchor = pageAnchor()
   let bestPage = 1
   let bestDist = Number.POSITIVE_INFINITY
   for (const [page, el] of pageFrameRefs) {
-    const dist = Math.abs(el.getBoundingClientRect().top - VIEWPORT_ANCHOR_OFFSET)
+    const dist = Math.abs(el.getBoundingClientRect().top - anchor)
     if (dist < bestDist) {
       bestDist = dist
       bestPage = page
@@ -1538,7 +1547,7 @@ function scrollToPage(target: number) {
   nextTick(() => {
     const el = pageFrameRefs.get(p)
     if (!el) return
-    const top = window.scrollY + el.getBoundingClientRect().top - VIEWPORT_ANCHOR_OFFSET
+    const top = window.scrollY + el.getBoundingClientRect().top - pageAnchor()
     window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' })
   })
 }
@@ -1677,7 +1686,7 @@ onBeforeUnmount(() => {
 /* 极简吸顶工具栏 */
 .workbench-bar {
   position: sticky;
-  top: 62px;
+  top: calc(var(--topbar-height) + 6px);
   z-index: 25;
   display: flex;
   align-items: center;
@@ -1734,8 +1743,8 @@ onBeforeUnmount(() => {
 }
 
 .resume-jump-btn:hover {
-  background: var(--brand);
-  color: #ffffff;
+  background: var(--ink);
+  color: var(--bg-canvas);
 }
 
 .resume-close-btn {
@@ -2065,15 +2074,15 @@ onBeforeUnmount(() => {
 }
 
 .primary-btn {
-  border: 1px solid var(--brand);
-  background: var(--brand);
-  color: #ffffff;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--bg-canvas);
   font-weight: var(--fw-semibold);
 }
 
 .primary-btn:hover:not(:disabled) {
-  background: var(--brand-hover);
-  border-color: var(--brand-hover);
+  background: var(--ink-secondary);
+  border-color: var(--ink-secondary);
 }
 
 .primary-btn:disabled {
@@ -2304,7 +2313,7 @@ onBeforeUnmount(() => {
 /* 右侧极简检查器 */
 .inspector-aside {
   position: sticky;
-  top: 120px;
+  top: calc(var(--topbar-height) + var(--bar-height) + 18px);
   min-width: 0;
 }
 
@@ -2312,7 +2321,7 @@ onBeforeUnmount(() => {
   background: var(--surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
-  max-height: calc(100vh - 138px);
+  max-height: calc(100vh - var(--topbar-height) - var(--bar-height) - 36px);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -2598,7 +2607,7 @@ onBeforeUnmount(() => {
 
 @media (max-width: 680px) {
   .workbench-bar {
-    top: 52px;
+    top: var(--topbar-height);
     padding: 6px 8px;
     gap: 6px;
     margin: 0 -8px 8px;
