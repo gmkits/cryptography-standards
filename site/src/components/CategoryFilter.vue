@@ -29,16 +29,6 @@ defineEmits<{
   'update:modelValue': [value: string]
 }>()
 
-const enrichedOptions = computed(() =>
-  CATEGORY_OPTIONS.map((opt) => {
-    if (opt.slug === 'all') {
-      return { slug: 'all', shortLabel: '全部类别', tone: '' }
-    }
-    const meta = getCategoryMeta(opt.slug)
-    return { slug: opt.slug, shortLabel: meta.shortBadge, tone: meta.tone }
-  })
-)
-
 const counts = computed(() => {
   const m: Record<string, number> = { all: props.docs.length }
   for (const doc of props.docs) {
@@ -46,6 +36,21 @@ const counts = computed(() => {
   }
   return m
 })
+
+const enrichedOptions = computed(() =>
+  CATEGORY_OPTIONS.filter(
+    (opt) =>
+      opt.slug !== 'gbt-deprecated' ||
+      (counts.value['gbt-deprecated'] || 0) > 0 ||
+      props.modelValue === 'gbt-deprecated'
+  ).map((opt) => {
+    if (opt.slug === 'all') {
+      return { slug: 'all', shortLabel: '全部类别', tone: '' }
+    }
+    const meta = getCategoryMeta(opt.slug)
+    return { slug: opt.slug, shortLabel: meta.shortBadge, tone: meta.tone }
+  })
+)
 </script>
 
 <style scoped>

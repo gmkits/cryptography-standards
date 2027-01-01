@@ -124,7 +124,7 @@ def apply_remote_metadata(info: dict, remote_record: dict, match_confidence: str
 
 
 def apply_category_status_defaults(info: dict):
-    if info["category"] == "gmt-deprecated":
+    if info["category"] in ("gmt-deprecated", "gbt-deprecated"):
         info["status"] = "3"
         info["statusLabel"] = "废止"
 

@@ -97,6 +97,7 @@ export const CATEGORY_OPTIONS = [
   { slug: 'gmt', label: '行业标准（现行）' },
   { slug: 'gmz', label: '行业指导性标准' },
   { slug: 'gmy', label: '行业研究报告' },
+  { slug: 'gbt-deprecated', label: '国家标准（废止）' },
   { slug: 'gmt-deprecated', label: '行业标准（废止）' },
   { slug: 'public', label: '公开文档' },
   { slug: 'english', label: '英文标准' },

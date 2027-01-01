@@ -94,6 +94,7 @@ export function useSearch() {
       case 'gmz':
       case 'gmy':
         return 0
+      case 'gbt-deprecated':
       case 'gmt-deprecated':
         return 1
       default:

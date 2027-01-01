@@ -57,7 +57,7 @@ flowchart LR
 | ![GM/T 现行行标 168 份](https://img.shields.io/badge/GM%2FT%20%E7%8E%B0%E8%A1%8C%E8%A1%8C%E6%A0%87-168%20%E4%BB%BD-0d7a5f?style=flat-square) | [`GMT 密码行业标准（现行）/`](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89) | 国家密码管理局发布的现行有效密码行业标准，覆盖核心算法、设备接口、证书、协议与密评 | `5,597 页` | [在线浏览 ↗](https://bz.gmkit.cn/?tab=library&cat=gmt) |
 | ![GM/Y 研究报告 16 份](https://img.shields.io/badge/GM%2FY%20%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A-16%20%E4%BB%BD-0e6f8c?style=flat-square) | [`GMY 密码行业研究报告/`](./GMY%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A) | 密码行业标准化研究报告与《密码标准使用指南》（含 2025 最新版指南与 14 份前沿密码报告） | `1,201 页` | [在线浏览 ↗](https://bz.gmkit.cn/?tab=library&cat=gmy) |
 | ![GM/Z 指导文件 1 份](https://img.shields.io/badge/GM%2FZ%20%E6%8C%87%E5%AF%BC%E6%96%87%E4%BB%B6-1%20%E4%BB%BD-4346a3?style=flat-square) | [`GMZ 密码行业指导性标准/`](./GMZ%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%8C%87%E5%AF%BC%E6%80%A7%E6%A0%87%E5%87%86) | 密码行业标准化指导性技术文件（《GM/Z 4001-2013 密码术语》） | `26 页` | [在线浏览 ↗](https://bz.gmkit.cn/?tab=library&cat=gmz) |
-| ![历史废止归档 21 份](https://img.shields.io/badge/%E5%8E%86%E5%8F%B2%E5%BA%9F%E6%AD%A2%E5%BD%92%E6%A1%A3-21%20%E4%BB%BD-a8580e?style=flat-square) | [`GMT 密码行业标准（废止）/`](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E5%BA%9F%E6%AD%A2%EF%BC%89) | 已被 2023—2025 新版标准修订替代的历史行业标准原件，供存量系统兼容与历史条文对照 | `767 页` | [在线浏览 ↗](https://bz.gmkit.cn/?tab=library&cat=gmt-deprecated) |
+| ![行标废止归档 21 份](https://img.shields.io/badge/%E8%A1%8C%E6%A0%87%E5%BA%9F%E6%AD%A2%E5%BD%92%E6%A1%A3-21%20%E4%BB%BD-a8580e?style=flat-square) | [`GMT 密码行业标准（废止）/`](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E5%BA%9F%E6%AD%A2%EF%BC%89) | 已被 2023—2025 新版标准修订替代的历史行业标准原件，供存量系统兼容与历史条文对照 | `767 页` | [在线浏览 ↗](https://bz.gmkit.cn/?tab=library&cat=gmt-deprecated) |
 | ![英文译本 EN 15 份](https://img.shields.io/badge/%E8%8B%B1%E6%96%87%E8%AF%91%E6%9C%AC%20EN-15%20%E4%BB%BD-3e4c63?style=flat-square) | [`英文标准/`](./%E8%8B%B1%E6%96%87%E6%A0%87%E5%87%86) | SM2、SM3、SM4、SM9 与 ZUC 祖冲之等核心商用密码算法英文版标准文本 | `319 页` | [在线浏览 ↗](https://bz.gmkit.cn/?tab=library&cat=english) |
 | ![公开草案 DOC 7 份](https://img.shields.io/badge/%E5%85%AC%E5%BC%80%E8%8D%89%E6%A1%88%20DOC-7%20%E4%BB%BD-6b3fa0?style=flat-square) | [`公开文档/`](./%E5%85%AC%E5%BC%80%E6%96%87%E6%A1%A3) | 公开发布的密码算法描述、ZUC-256 算法草案及配套密码工程技术资料 | `271 页` | [在线浏览 ↗](https://bz.gmkit.cn/?tab=library&cat=public) |
 
@@ -101,6 +101,9 @@ flowchart LR
 | ![新版](https://img.shields.io/badge/2025-最新修订-0d7a5f?style=flat-square) | `GM/T 0150-2025` | **数字凭证安全格式规范** | `2025-12-30` | `2026-07-01` | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0150-2025_%E6%95%B0%E5%AD%97%E5%87%AD%E8%AF%81%E5%AE%89%E5%85%A8%E6%A0%BC%E5%BC%8F%E8%A7%84%E8%8C%83) · [PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200150-2025%20%E6%95%B0%E5%AD%97%E5%87%AD%E8%AF%81%E5%AE%89%E5%85%A8%E6%A0%BC%E5%BC%8F%E8%A7%84%E8%8C%83.pdf) |
 | ![新版](https://img.shields.io/badge/2025-最新修订-0d7a5f?style=flat-square) | `GM/T 0151-2025` | **智能锁及系统密码应用指南** | `2025-12-30` | `2026-07-01` | [在线阅读](https://bz.gmkit.cn/doc/GMT_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86_%E7%8E%B0%E8%A1%8C_GMT_0151-2025_%E6%99%BA%E8%83%BD%E9%94%81%E5%8F%8A%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8C%87%E5%8D%97) · [PDF](./GMT%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E6%A0%87%E5%87%86%EF%BC%88%E7%8E%B0%E8%A1%8C%EF%BC%89/GMT%200151-2025%20%E6%99%BA%E8%83%BD%E9%94%81%E5%8F%8A%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E5%BA%94%E7%94%A8%E6%8C%87%E5%8D%97.pdf) |
 | ![指南](https://img.shields.io/badge/2025-使用指南-0e6f8c?style=flat-square) | `GM/Y 5001-2025` | **密码标准使用指南** | `2025-09-01` | `2025-09-01` | [在线阅读](https://bz.gmkit.cn/doc/GMY_%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A_GMY_5001-2025_%E5%AF%86%E7%A0%81%E6%A0%87%E5%87%86%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97) · [PDF](./GMY%20%E5%AF%86%E7%A0%81%E8%A1%8C%E4%B8%9A%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A/GMY%205001-2025%20%E5%AF%86%E7%A0%81%E6%A0%87%E5%87%86%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97.pdf) |
+
+> [!NOTE]
+> **2024—2026 密码国家标准（GB/T）修订追踪与旧版归档**：经核查 TC260 最新发布记录，另有 24 项 2024—2026 新制定/修订密码国标待陆续补录（参见 **[Issue #7](https://github.com/gmkits/cryptography-standards/issues/7)**）。仓库已配置 [`GBT 密码国家标准（废止）/`](./GBT%20%E5%AF%86%E7%A0%81%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86%EF%BC%88%E5%BA%9F%E6%AD%A2%EF%BC%89) 与 `scripts/archive_gbt_pdfs.py`，新版国标 PDF 补录时将自动把被替代旧版移入废止目录。
 
 ## 中国密码国家标准与行业标准对照表
 
@@ -456,7 +459,7 @@ flowchart LR
 </details>
 
 <details>
-<summary><strong>历史废止归档（共 21 份）</strong> — 已被 2023—2025 新版标准修订替代的历史行业标准原件，供存量系统兼容与历史条文对照</summary>
+<summary><strong>行标废止归档（共 21 份）</strong> — 已被 2023—2025 新版标准修订替代的历史行业标准原件，供存量系统兼容与历史条文对照</summary>
 
 | 标准编号 | 标准名称 | 发布 / 年份 | 页数 | 查阅入口 |
 | :--- | :--- | :---: | :---: | :---: |
@@ -526,7 +529,8 @@ flowchart LR
 
 ```text
 cryptography-standards/
-├── GBT 密码国家标准/             # GB/T 密码国家标准（93 份）
+├── GBT 密码国家标准/             # GB/T 现行密码国家标准（93 份）
+├── GBT 密码国家标准（废止）/     # 被新版替代的历史密码国家标准归档（0 份，随新版补录自动移入）
 ├── GMT 密码行业标准（现行）/     # GM/T 现行有效密码行业标准（168 份，已同步至 2025 版）
 ├── GMZ 密码行业指导性标准/       # GM/Z 行业标准化指导性技术文件（1 份）
 ├── GMY 密码行业研究报告/         # GM/Y 密码行业研究报告与使用指南（16 份）

@@ -44,6 +44,14 @@ export const CATEGORY_META_MAP: Record<string, CategoryVisualMeta> = {
     tone: 'cyan',
     desc: '密码行业标准化研究报告与标准使用指南（含 2025 新版《密码标准使用指南》及后量子、隐私计算前沿报告）。',
   },
+  'gbt-deprecated': {
+    slug: 'gbt-deprecated',
+    label: 'GB/T 历史废止与替代归档',
+    shortBadge: '国标废止',
+    codePrefix: '历史国标',
+    tone: 'amber',
+    desc: '已被 2024—2026 新版国家标准修订替代或正式废止的历史 GB/T 国标原件，保留供存量系统兼容与历史条文对照。',
+  },
   'gmt-deprecated': {
     slug: 'gmt-deprecated',
     label: 'GM/T 历史废止与替代归档',
@@ -75,6 +83,7 @@ export const ORDERED_CATEGORY_CARDS: CategoryVisualMeta[] = [
   CATEGORY_META_MAP.gmt,
   CATEGORY_META_MAP.gmy,
   CATEGORY_META_MAP.gmz,
+  CATEGORY_META_MAP['gbt-deprecated'],
   CATEGORY_META_MAP['gmt-deprecated'],
   CATEGORY_META_MAP.english,
   CATEGORY_META_MAP.public,
@@ -126,7 +135,7 @@ export function detectDomainTags(doc: DocEntry, maxCount = 2): DomainTag[] {
 }
 
 export function isDeprecatedDoc(doc: DocEntry): boolean {
-  return doc.category === 'gmt-deprecated' || doc.statusLabel === '废止'
+  return doc.category === 'gmt-deprecated' || doc.category === 'gbt-deprecated' || doc.statusLabel === '废止'
 }
 
 export function isLatest2025Doc(doc: DocEntry): boolean {

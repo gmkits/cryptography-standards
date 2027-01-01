@@ -157,9 +157,9 @@
           </div>
 
           <div class="nav-group">
-            <div class="nav-group-title">七大标准馆藏分类</div>
+            <div class="nav-group-title">{{ visibleCategoryCards.length === 8 ? '八大' : '七大' }}标准馆藏分类</div>
             <button
-              v-for="cat in ORDERED_CATEGORY_CARDS"
+              v-for="cat in visibleCategoryCards"
               :key="cat.slug"
               type="button"
               :class="['side-nav-item', { active: !isDocRoute && currentTab === 'library' && currentCat === cat.slug }]"
@@ -264,6 +264,12 @@ const categoryCounts = computed(() => {
   }
   return m
 })
+
+const visibleCategoryCards = computed(() =>
+  ORDERED_CATEGORY_CARDS.filter(
+    (cat) => cat.slug !== 'gbt-deprecated' || (categoryCounts.value['gbt-deprecated'] || 0) > 0
+  )
+)
 
 const PRIMARY_TABS = computed(() => [
   { tab: 'overview', label: '主页导览', icon: 'compass', badge: '', badgeTone: '' },

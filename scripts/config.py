@@ -27,6 +27,7 @@ _load_local_env_file(os.path.join(REPO_ROOT, ".env.s3"))
 # PDF 分类目录映射：目录名 → (categorySlug, categoryLabel)
 CATEGORY_MAP = {
     "GBT 密码国家标准":       ("gbt",            "国家标准"),
+    "GBT 密码国家标准（废止）": ("gbt-deprecated", "国家标准（废止）"),
     "GMT 密码行业标准（现行）": ("gmt",            "行业标准（现行）"),
     "GMZ 密码行业指导性标准":  ("gmz",            "行业指导性标准"),
     "GMY 密码行业研究报告":    ("gmy",            "行业研究报告"),

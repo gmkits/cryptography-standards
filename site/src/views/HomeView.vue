@@ -89,7 +89,7 @@
                 </button>
                 <button type="button" class="breakdown-cell" @click="openLibraryCategory('gmt-deprecated')">
                   <span class="cell-head"><i class="c-dot dot-amber"></i>历史与英文</span>
-                  <strong class="mono">{{ (categoryCounts['gmt-deprecated'] || 0) + (categoryCounts.english || 0) + (categoryCounts.public || 0) + (categoryCounts.gmz || 0) }} 份</strong>
+                  <strong class="mono">{{ (categoryCounts['gmt-deprecated'] || 0) + (categoryCounts['gbt-deprecated'] || 0) + (categoryCounts.english || 0) + (categoryCounts.public || 0) + (categoryCounts.gmz || 0) }} 份</strong>
                 </button>
               </div>
 
@@ -292,18 +292,18 @@
           </div>
         </section>
 
-        <!-- 6. 七大标准馆藏分类卡片入口 -->
+        <!-- 6. 标准馆藏分类卡片入口 -->
         <section class="section-block" aria-labelledby="cats-heading">
           <div class="section-head">
             <div class="section-title-group">
-              <h2 id="cats-heading">七大标准馆藏分类目录</h2>
+              <h2 id="cats-heading">{{ visibleCategoryCards.length === 8 ? '八大' : '七大' }}标准馆藏分类目录</h2>
               <span class="section-sub">按国家标准、现行行标、指导文件、研究报告与历史废止分类归档</span>
             </div>
           </div>
 
           <div class="cat-cards-grid">
             <button
-              v-for="cat in ORDERED_CATEGORY_CARDS"
+              v-for="cat in visibleCategoryCards"
               :key="cat.slug"
               type="button"
               class="cat-overview-card"
@@ -842,6 +842,12 @@ const VIEW_TABS = computed<Array<{ id: PortalTab; label: string; count: string; 
   { id: 'library', label: '全部标准检索', count: manifest.value.length ? String(manifest.value.length) : '321', tone: '' },
   { id: 'workspace', label: '阅读足迹与批注', count: workspaceCount.value ? String(workspaceCount.value) : '', tone: 'blue' },
 ])
+
+const visibleCategoryCards = computed(() =>
+  ORDERED_CATEGORY_CARDS.filter(
+    (cat) => cat.slug !== 'gbt-deprecated' || (categoryCounts.value['gbt-deprecated'] || 0) > 0
+  )
+)
 
 const topicDocCounts = computed(() => {
   const m: Record<string, number> = {}
