@@ -15,7 +15,7 @@
         >
           {{ tag.label }}
         </span>
-        <span v-if="isLatest && !isDeprecated" class="row-tag tone-green">2025 新版</span>
+        <span v-if="isLatest && !isDeprecated" class="row-tag tone-green">{{ doc.year === '2026' ? '2026 新版' : '2025 新版' }}</span>
         <span v-if="annotationCount > 0" class="row-tag tone-blue">✎ {{ annotationCount }} 批注</span>
       </div>
       <div v-if="subMetaText" class="sub-line">{{ subMetaText }}</div>

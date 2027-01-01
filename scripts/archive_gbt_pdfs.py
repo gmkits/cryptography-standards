@@ -114,7 +114,7 @@ def scan_dir_gbt(folder: str) -> dict[str, dict]:
 
 def detect_gbt_code_from_pdf(pdf_path: str) -> tuple[str, str]:
     """从文件名或 PDF 前两页文本中识别 GB/T 标准号与标题。"""
-    fname = os.path.basename(pdf_path)
+    fname = os.path.basename(pdf_path).replace("+", " ")
     code, title, _ = parse_filename(fname)
     norm_code = normalize_standard_code(code)
     if norm_code and norm_code.startswith("GB/"):

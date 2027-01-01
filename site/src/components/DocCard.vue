@@ -7,7 +7,7 @@
         <div class="stage-badges-right">
           <span v-if="annotationCount > 0" class="ui-badge tone-blue">✎ {{ annotationCount }}</span>
           <span v-else-if="isDeprecated" class="ui-badge tone-amber">废止</span>
-          <span v-else-if="isLatest" class="ui-badge tone-green">2025 新版</span>
+          <span v-else-if="isLatest" class="ui-badge tone-green">{{ doc.year === '2026' ? '2026 新版' : '2025 新版' }}</span>
         </div>
       </div>
 

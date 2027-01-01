@@ -139,7 +139,8 @@ export function isDeprecatedDoc(doc: DocEntry): boolean {
 }
 
 export function isLatest2025Doc(doc: DocEntry): boolean {
-  return doc.year === '2025' || (doc.publishDate || '').startsWith('2025')
+  if (isDeprecatedDoc(doc)) return false
+  return doc.year === '2025' || doc.year === '2026' || (doc.publishDate || '') >= '2025'
 }
 
 export function isUpgradedToNational(doc: DocEntry): boolean {

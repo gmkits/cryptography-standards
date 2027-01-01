@@ -73,7 +73,7 @@
             <span class="ui-badge-dot"></span>
             {{ doc.statusLabel || '现行有效' }}
           </span>
-          <span v-if="isLatest2025" class="ui-badge tone-amber">2025 新版</span>
+          <span v-if="isLatest2025" class="ui-badge tone-amber">{{ doc.year === '2026' ? '2026 新版' : '2025 新版' }}</span>
           <span v-if="isUpgradedGb && doc.category !== 'gbt'" class="ui-badge tone-blue">已升国标</span>
           <span
             v-for="tag in domainTags"

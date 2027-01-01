@@ -201,7 +201,7 @@
             <div class="footer-left">
               <strong>密码标准工作台</strong>
               <span class="sep">·</span>
-              <span>收录 {{ manifest.length || 321 }} 份中国商用密码国家标准与行业标准文献，仅供密码技术学习与工程参考</span>
+              <span>收录 {{ manifest.length || 334 }} 份中国商用密码国家标准与行业标准文献，仅供密码技术学习与工程参考</span>
             </div>
             <div class="footer-right">
               <a href="https://github.com/gmkits/cryptography-standards" target="_blank" rel="noopener noreferrer">开源仓库</a>
@@ -274,8 +274,8 @@ const visibleCategoryCards = computed(() =>
 const PRIMARY_TABS = computed(() => [
   { tab: 'overview', label: '主页导览', icon: 'compass', badge: '', badgeTone: '' },
   { tab: 'topics', label: '核心国密专题', icon: 'grid', badge: `${CRYPTO_TOPICS.length} 专题`, badgeTone: 'green' },
-  { tab: 'latest', label: '2025 最新标准', icon: 'spark', badge: latest2025Count.value ? `${latest2025Count.value} 新版` : 'NEW', badgeTone: 'amber' },
-  { tab: 'library', label: '全部标准检索', icon: 'archive', badge: manifest.value.length ? String(manifest.value.length) : '321', badgeTone: '' },
+  { tab: 'latest', label: '2025–2026 新标', icon: 'spark', badge: latest2025Count.value ? `${latest2025Count.value} 新版` : 'NEW', badgeTone: 'amber' },
+  { tab: 'library', label: '全部标准检索', icon: 'archive', badge: manifest.value.length ? String(manifest.value.length) : '334', badgeTone: '' },
   { tab: 'workspace', label: '阅读足迹与批注', icon: 'bookmark', badge: workspaceCount.value ? String(workspaceCount.value) : '', badgeTone: 'blue' },
 ])
 
