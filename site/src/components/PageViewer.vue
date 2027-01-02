@@ -259,6 +259,12 @@
 
     <!-- 左侧目录与批注栏 + 阅读主画布 -->
     <div v-else class="workspace-grid" :class="{ 'no-sidebar': !showSidebar }">
+      <div
+        v-if="showSidebar"
+        class="inspector-backdrop"
+        aria-hidden="true"
+        @click="showSidebar = false"
+      />
       <aside v-if="showSidebar" class="inspector-aside" aria-label="文档目录与批注">
         <div class="inspector-panel">
           <div class="inspector-head">
@@ -285,15 +291,25 @@
               </button>
             </div>
 
-            <button
-              v-if="sidebarTab === 'outline' && hasNestedOutline && !outlineQuery.trim()"
-              type="button"
-              class="fold-all-btn"
-              :title="allSubclausesCollapsed ? '展开全部子章节' : '仅看章标题'"
-              @click="toggleAllOutlineCollapse"
-            >
-              {{ allSubclausesCollapsed ? '展开' : '折叠' }}
-            </button>
+            <div class="inspector-actions">
+              <button
+                v-if="sidebarTab === 'outline' && hasNestedOutline && !outlineQuery.trim()"
+                type="button"
+                class="fold-all-btn"
+                :title="allSubclausesCollapsed ? '展开全部子章节' : '仅看章标题'"
+                @click="toggleAllOutlineCollapse"
+              >
+                {{ allSubclausesCollapsed ? '展开' : '折叠' }}
+              </button>
+              <button
+                type="button"
+                class="inspector-close-btn"
+                aria-label="关闭目录与批注面板"
+                @click="showSidebar = false"
+              >
+                ✕
+              </button>
+            </div>
           </div>
 
           <!-- 目录面板 -->
@@ -1249,6 +1265,9 @@ async function handleOutlineClick(item: FlatOutlineItem, idx: number) {
   const targetPage = await resolveOutlineItemPage(item)
   outlineItems.value = [...outlineItems.value]
   scrollToPage(targetPage)
+  if (typeof window !== 'undefined' && window.innerWidth <= 1080) {
+    showSidebar.value = false
+  }
 }
 
 function setupIntersectionObserver() {
@@ -1798,6 +1817,8 @@ function onReaderKeydown(e: KeyboardEvent) {
     case 'Escape':
       if (showShortcuts.value) {
         showShortcuts.value = false
+      } else if (typeof window !== 'undefined' && window.innerWidth <= 1080 && showSidebar.value) {
+        showSidebar.value = false
       } else if (draftPage.value !== null) {
         cancelDrawing()
       } else if (activeTool.value !== 'select') {
@@ -2279,8 +2300,8 @@ onBeforeUnmount(() => {
 /* 主阅读工作区：目录居左，阅读画布居右 */
 .workspace-grid {
   display: grid;
-  grid-template-columns: clamp(308px, 24vw, 340px) minmax(0, 1fr);
-  gap: 26px;
+  grid-template-columns: clamp(332px, 25.2vw, 360px) minmax(0, 1fr);
+  gap: 24px;
   align-items: start;
 }
 
@@ -2423,6 +2444,10 @@ onBeforeUnmount(() => {
 }
 
 /* 左侧书卷式目录与批注栏 */
+.inspector-backdrop {
+  display: none;
+}
+
 .inspector-aside {
   position: sticky;
   top: calc(var(--topbar-height) + var(--bar-height) + 12px);
@@ -2431,7 +2456,7 @@ onBeforeUnmount(() => {
 
 .inspector-panel {
   border-right: 1px solid var(--border-subtle);
-  padding-right: 18px;
+  padding-right: 16px;
   max-height: calc(100vh - var(--topbar-height) - var(--bar-height) - 26px);
   display: flex;
   flex-direction: column;
@@ -2444,7 +2469,17 @@ onBeforeUnmount(() => {
   justify-content: space-between;
   gap: 8px;
   border-bottom: 1px solid var(--border-subtle);
-  padding: 0 4px;
+  padding: 0;
+}
+
+.inspector-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.inspector-close-btn {
+  display: none;
 }
 
 .inspector-tabs {
@@ -2514,11 +2549,18 @@ onBeforeUnmount(() => {
   color: var(--ink);
 }
 
+.fold-all-btn:focus:not(:focus-visible),
+.insp-tab:focus:not(:focus-visible),
+.outline-twist:focus:not(:focus-visible),
+.outline-hit:focus:not(:focus-visible) {
+  outline: none;
+}
+
 .outline-filter {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 10px 2px 3px;
+  margin: 10px 0 4px;
   padding: 0 10px;
   height: 34px;
   border: 1px solid var(--border-subtle);
@@ -2570,16 +2612,22 @@ onBeforeUnmount(() => {
 }
 
 .insp-body {
-  padding: 10px 2px;
+  padding: 10px 0;
   overflow-y: auto;
   overscroll-behavior: contain;
+  scrollbar-gutter: stable;
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
+.insp-body::-webkit-scrollbar {
+  width: 5px;
+}
+
 .outline-body {
-  padding: 8px 2px 18px 0;
+  margin-right: -13px;
+  padding: 8px 8px 18px 0;
 }
 
 .insp-empty {
@@ -2630,12 +2678,12 @@ onBeforeUnmount(() => {
 
 .outline-node.lvl-2::after,
 .outline-node.lvl-3::after {
-  left: 25.5px;
+  left: 24.5px;
 }
 
 .outline-row {
   position: relative;
-  margin-left: calc(var(--lvl, 0) * 16px);
+  margin-left: calc(var(--lvl, 0) * 15px);
   display: flex;
   align-items: flex-start;
   border-radius: 5px;
@@ -2703,8 +2751,8 @@ onBeforeUnmount(() => {
   min-width: 0;
   display: flex;
   align-items: baseline;
-  gap: 7px;
-  padding: 5.5px 8px 5.5px 2px;
+  gap: 6px;
+  padding: 5.5px 6px 5.5px 2px;
   border: none;
   background: transparent;
   font-size: 13.8px;
@@ -2888,16 +2936,54 @@ onBeforeUnmount(() => {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .inspector-backdrop {
+    display: block;
+    position: fixed;
+    inset: var(--topbar-height) 0 0;
+    z-index: 38;
+    background: rgb(8 25 21 / 34%);
+  }
+
   .inspector-aside {
-    position: static;
+    position: fixed;
+    top: var(--topbar-height);
+    left: 0;
+    bottom: 0;
+    width: min(344px, 88vw);
+    z-index: 39;
+    background: var(--bg-canvas);
+    border-right: 1px solid var(--border);
+    box-shadow: var(--shadow-sheet);
   }
 
   .inspector-panel {
     border-right: none;
-    border-bottom: 1px solid var(--border-subtle);
-    padding-right: 0;
-    padding-bottom: 10px;
-    max-height: 340px;
+    border-bottom: none;
+    padding: 6px 16px 16px 14px;
+    height: 100%;
+    max-height: none;
+  }
+
+  .inspector-close-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    font-size: 13px;
+    color: var(--ink-muted);
+    cursor: pointer;
+  }
+
+  .inspector-close-btn:hover {
+    background: var(--surface-hover);
+    color: var(--ink);
+  }
+
+  :global(body:has(.inspector-aside)) {
+    overflow: hidden;
   }
 }
 

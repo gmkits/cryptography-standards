@@ -16,7 +16,7 @@
     <div class="topbar-main content-width" :inert="drawerOpen">
       <SearchBar v-if="!isOverview" />
       <nav class="top-links" aria-label="关联站点">
-        <router-link v-if="isOverview && guide" :to="{ name: 'doc', params: { id: guide.id } }" class="guide-link">
+        <router-link v-if="!isDoc && guide" :to="{ name: 'doc', params: { id: guide.id } }" class="guide-link">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15" /></svg>
           使用指南
         </router-link>
@@ -39,7 +39,9 @@
         <router-link
           v-for="item in sections" :key="item.tab"
           class="nav-item"
+          :class="{ active: !isDoc && activeTab === item.tab && !currentCategory }"
           :to="item.tab === 'overview' ? '/' : { path: '/', query: { tab: item.tab } }"
+          aria-current-value=""
           :aria-current="!isDoc && activeTab === item.tab && !currentCategory ? 'page' : undefined"
           @click="drawerOpen = false"
         >
@@ -55,7 +57,9 @@
         <router-link
           v-for="cat in activeCategories" :key="cat.slug"
           class="nav-item category"
+          :class="{ active: currentCategory === cat.slug }"
           :to="{ path: '/', query: { tab: 'library', cat: cat.slug, q: route.query.q } }"
+          aria-current-value=""
           :aria-current="currentCategory === cat.slug ? 'page' : undefined"
           @click="drawerOpen = false"
         >
@@ -70,7 +74,9 @@
         <router-link
           v-for="cat in archivedCategories" :key="cat.slug"
           class="nav-item category is-archived"
+          :class="{ active: currentCategory === cat.slug }"
           :to="{ path: '/', query: { tab: 'library', cat: cat.slug, q: route.query.q } }"
+          aria-current-value=""
           :aria-current="currentCategory === cat.slug ? 'page' : undefined"
           @click="drawerOpen = false"
         >
@@ -274,21 +280,24 @@ onBeforeUnmount(() => {
   background: var(--surface-hover);
   color: var(--ink);
 }
+.nav-item.active,
 .nav-item[aria-current=page] {
   background: var(--brand-soft);
   color: var(--brand);
   font-weight: 600;
 }
+.nav-item.active::before,
 .nav-item[aria-current=page]::before {
   content: '';
   position: absolute;
   left: 0;
-  top: 8px;
-  bottom: 8px;
-  width: 2.5px;
+  top: 7px;
+  bottom: 7px;
+  width: 3px;
   border-radius: 2px;
-  background: currentColor;
+  background: var(--brand);
 }
+.nav-item.active > *,
 .nav-item[aria-current=page] > * { color: inherit; }
 .count {
   margin-left: auto;
@@ -402,7 +411,8 @@ footer span { margin-right: auto; }
   :global(body:has(.sidebar.open)) { overflow: hidden; }
 }
 @media (max-width: 940px) {
-  .topbar:not(.overview) .external { display: none; }
+  .topbar:not(.overview) .external,
+  .topbar:not(.overview) .guide-link { display: none; }
   .site-links a:first-child { display: flex; }
 }
 @media (max-width: 820px) {
