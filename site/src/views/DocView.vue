@@ -185,7 +185,7 @@ const hasExtendedMeta = computed(() => {
 }
 
 .doc-masthead-inner {
-  max-width: 1436px;
+  max-width: 1480px;
   margin: 0 auto;
   padding: 18px 28px 20px;
   display: flex;
@@ -354,7 +354,7 @@ const hasExtendedMeta = computed(() => {
 }
 
 .reader-stage {
-  max-width: 1436px;
+  max-width: 1480px;
   width: 100%;
   margin: 0 auto;
   padding: 0 28px 56px;

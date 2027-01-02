@@ -50,18 +50,33 @@
         </router-link>
       </nav>
 
-      <nav class="categories" aria-label="标准分类">
-        <h2>分类浏览</h2>
+      <nav class="categories" aria-label="现行标准分类">
+        <h2>现行分类</h2>
         <router-link
-          v-for="cat in categories" :key="cat.slug"
+          v-for="cat in activeCategories" :key="cat.slug"
           class="nav-item category"
           :to="{ path: '/', query: { tab: 'library', cat: cat.slug, q: route.query.q } }"
           :aria-current="currentCategory === cat.slug ? 'page' : undefined"
           @click="drawerOpen = false"
         >
-          {{ cat.label }}
-          <span v-if="!cat.slug.endsWith('-deprecated') && cat.prefix.includes('/')" class="prefix">{{ cat.prefix }}</span>
-          <span class="count">{{ categoryCounts[cat.slug] }}</span>
+          <span class="cat-name">{{ cat.label }}</span>
+          <span class="prefix mono">{{ cat.prefix }}</span>
+          <span class="count mono">{{ categoryCounts[cat.slug] }}</span>
+        </router-link>
+      </nav>
+
+      <nav v-if="archivedCategories.length" class="categories archived" aria-label="历史废止归档">
+        <h2>历史归档</h2>
+        <router-link
+          v-for="cat in archivedCategories" :key="cat.slug"
+          class="nav-item category is-archived"
+          :to="{ path: '/', query: { tab: 'library', cat: cat.slug, q: route.query.q } }"
+          :aria-current="currentCategory === cat.slug ? 'page' : undefined"
+          @click="drawerOpen = false"
+        >
+          <span class="cat-name">{{ cat.label }}</span>
+          <span class="prefix mono">{{ cat.prefix }}</span>
+          <span class="count mono">{{ categoryCounts[cat.slug] }}</span>
         </router-link>
       </nav>
 
@@ -119,6 +134,8 @@ const categoryCounts = computed(() => {
   return counts
 })
 const categories = computed(() => CATEGORY_OPTIONS.filter(cat => categoryCounts.value[cat.slug]))
+const activeCategories = computed(() => categories.value.filter(cat => !cat.slug.endsWith('-deprecated')))
+const archivedCategories = computed(() => categories.value.filter(cat => cat.slug.endsWith('-deprecated')))
 
 const drawerOpen = ref(false)
 const mobile = window.matchMedia('(max-width: 1000px)')
@@ -169,7 +186,7 @@ onBeforeUnmount(() => {
   }
   .topbar.reading {
     grid-template-columns: auto minmax(0, 1fr);
-    padding-inline: max(28px, calc((100% - 1380px) / 2));
+    padding-inline: max(28px, calc((100% - 1424px) / 2));
     gap: 32px;
   }
   .topbar.reading .brand { padding-left: 0; }
@@ -181,7 +198,7 @@ onBeforeUnmount(() => {
 }
 .brand {
   gap: 12px;
-  padding-left: 32px;
+  padding-left: 28px;
   font-family: var(--font-serif);
   font-size: 22px;
   font-weight: 800;
@@ -225,71 +242,97 @@ onBeforeUnmount(() => {
   height: calc(100dvh - var(--topbar-height));
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 22px 18px 22px;
+  padding: 20px 16px 22px;
   display: flex;
   flex-direction: column;
-  gap: 34px;
+  gap: 26px;
   background: var(--bg-sidebar);
   border-right: 1px solid var(--border-subtle);
 }
-.sidebar nav { display: grid; gap: 3px; }
+.sidebar nav { display: grid; gap: 2px; }
 .nav-item {
   position: relative;
-  border-radius: 4px;
-  padding: 0 14px;
-  min-height: 42px;
-  font-size: 15px;
-  gap: 13px;
+  border-radius: 5px;
+  padding: 0 12px;
+  min-height: 40px;
+  font-size: 14.5px;
+  gap: 11px;
   color: var(--ink-secondary);
+  transition: background-color 0.14s ease, color 0.14s ease;
 }
 .nav-item svg, .mobile-menu-btn svg {
-  width: 18px;
+  width: 17px;
+  flex-shrink: 0;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.7;
+  stroke-width: 1.65;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 .nav-item svg, .count, .prefix { color: var(--ink-muted); }
-.nav-item:hover { background: var(--surface-hover); }
+.nav-item:hover {
+  background: var(--surface-hover);
+  color: var(--ink);
+}
 .nav-item[aria-current=page] {
+  background: var(--brand-soft);
   color: var(--brand);
   font-weight: 600;
 }
 .nav-item[aria-current=page]::before {
   content: '';
   position: absolute;
-  left: -18px;
-  width: 3px;
-  height: 22px;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 2.5px;
+  border-radius: 2px;
   background: currentColor;
 }
 .nav-item[aria-current=page] > * { color: inherit; }
 .count {
   margin-left: auto;
+  min-width: 24px;
+  text-align: right;
   font-size: 12px;
   font-variant-numeric: tabular-nums;
+  color: var(--ink-faint);
 }
 .sidebar h2 {
-  font-size: 12px;
-  font-weight: 500;
-  margin: 0 14px 7px;
+  font-size: 11.5px;
+  font-weight: 600;
+  margin: 0 12px 6px;
+  color: var(--ink-faint);
+  letter-spacing: .09em;
+}
+.category {
+  min-height: 36px;
+  gap: 8px;
+  font-size: 14px;
+}
+.cat-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.prefix {
+  font-size: 11px;
+  letter-spacing: .02em;
+  color: var(--ink-faint);
+  opacity: 0.85;
+}
+.is-archived {
   color: var(--ink-muted);
-  letter-spacing: .08em;
 }
-.category { min-height: 37px; gap: 10px; font-size: 14px; }
-.prefix { font-size: 11px; letter-spacing: .025em; }
-.categories { position: relative; }
-.categories::before {
-  content: '';
-  position: absolute;
-  top: -17px;
-  left: 14px;
-  right: 14px;
-  height: 1px;
-  background: var(--border-subtle);
+.categories {
+  position: relative;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
 }
-.category:nth-of-type(5) { margin-top: 10px; }
+.categories.archived {
+  padding-top: 14px;
+}
 .rail-bottom {
   margin-top: auto;
   display: grid;
@@ -385,9 +428,9 @@ footer span { margin-right: auto; }
   .overview .brand { letter-spacing: .01em; }
 }
 @media (max-height: 810px), (max-width: 680px) {
-  .sidebar { gap: 24px; padding-block: 14px; }
-  .categories::before { top: -12px; }
-  .nav-item { min-height: 38px; }
-  .category { min-height: 34px; }
+  .sidebar { gap: 18px; padding-block: 14px; }
+  .categories { padding-top: 12px; }
+  .nav-item { min-height: 37px; }
+  .category { min-height: 33px; }
 }
 </style>

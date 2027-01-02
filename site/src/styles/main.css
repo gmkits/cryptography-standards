@@ -52,7 +52,7 @@
   --text-2xl: 28px;
 
   --topbar-height: 78px;
-  --rail-width: clamp(224px, 17vw, 264px);
+  --rail-width: clamp(242px, 18.2vw, 278px);
   --content-width: 1120px;
   --gutter: clamp(36px, 5vw, 92px);
 
