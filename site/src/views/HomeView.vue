@@ -62,18 +62,22 @@
       </div>
 
       <section class="instructions">
-        <h2>查阅说明</h2>
+        <h2>使用与选型指南</h2>
+        <details open>
+          <summary>国产 SM 系列算法与国际主流算法如何选型？</summary>
+          <p>SM 系列（SM2、SM3、SM4、SM9 等）虽为国产自主商用密码标准，但相较国际主流算法（如 AES、SHA-256、Curve25519 / P-256）在算法本身上并无明显优势，主要服务于国内信创、安可（安全可靠）及商密合规（密评）领域；在无强制国密合规要求的通用场景下，国际主流算法依托主流 CPU 原生指令集（如 AES-NI、SHA-NI、ARM Crypto 扩展）通常具备更好的硬件加速效果与通用生态支持。</p>
+        </details>
         <details>
-          <summary>如何区分 GB/T、GM/T、GM/Z 和 GM/Y？</summary>
-          <p>GB/T 是推荐性国家标准，GM/T 是密码行业标准。GM/Z 为指导性技术文件，GM/Y 为研究报告。左侧分类中单独列出了废止国标与行标，便于对照旧版条文。</p>
+          <summary>如何区分 GB/T、GM/T、GM/Z 和 GM/Y 及本库收录边界？</summary>
+          <p>GB/T 是推荐性国家标准，GM/T 是密码行业标准，GM/Z 为指导性技术文件，GM/Y 为研究报告（含右上角 <router-link aria-current-value="false" to="/?q=5001">GM/Y 5001《密码标准使用指南》</router-link>）。本库聚焦密标委与网安标委（SAC/TC260）密码核心标准，暂不跨标委会扩展垂直行业规范；左侧历史归档单独列出了废止国标与行标，便于对照旧版条文。</p>
         </details>
         <details>
           <summary>查找算法标准和密评要求，从哪份文件开始？</summary>
-          <p>以 SM2 为例，可从 <router-link aria-current-value="false" to="/?q=0009">GM/T 0009</router-link> 使用规范入手，对照 <router-link aria-current-value="false" to="/?q=32918">GB/T 32918</router-link> 系列。查阅密码应用要求和测评要求，可分别检索 <router-link aria-current-value="false" to="/?q=39786">GB/T 39786</router-link> 和 <router-link aria-current-value="false" to="/?q=0115">GM/T 0115</router-link>。</p>
+          <p>以 SM2 为例，可从 <router-link aria-current-value="false" to="/?q=0009">GM/T 0009</router-link> 使用规范与 <router-link aria-current-value="false" to="/?q=35275">GB/T 35275-2026</router-link> 消息格式入手，对照 <router-link aria-current-value="false" to="/?q=32918">GB/T 32918</router-link> 系列。查阅密码应用要求和测评要求，可分别检索 <router-link aria-current-value="false" to="/?q=39786">GB/T 39786</router-link> 和 <router-link aria-current-value="false" to="/?q=0115">GM/T 0115</router-link>。</p>
         </details>
         <details>
-          <summary>阅读记录和批注保存在哪里？</summary>
-          <p>阅读进度、高亮、框选、画笔和便签都保存在当前浏览器。更换设备或清理浏览器数据前，请在阅读页导出批注文件或带批注的 PDF。</p>
+          <summary>多级章节目录、阅读记录和批注保存在哪里？</summary>
+          <p>全库 {{ manifest.length }} 份 PDF 均已无损内嵌多级章节书签（在线阅读与下载后本地阅读器通用）。阅读进度、高亮、框选、画笔和便签都保存在当前浏览器，更换设备或清理浏览器数据前，请在阅读页导出批注文件或带批注的 PDF。</p>
         </details>
       </section>
     </template>
