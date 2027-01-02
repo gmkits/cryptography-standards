@@ -260,52 +260,122 @@
     <!-- 左侧目录与批注栏 + 阅读主画布 -->
     <div v-else class="workspace-grid" :class="{ 'no-sidebar': !showSidebar }">
       <aside v-if="showSidebar" class="inspector-aside" aria-label="文档目录与批注">
-        <div class="inspector-card">
-          <div class="inspector-tabs" role="tablist">
+        <div class="inspector-panel">
+          <div class="inspector-head">
+            <div class="inspector-tabs" role="tablist">
+              <button
+                type="button"
+                role="tab"
+                :aria-selected="sidebarTab === 'outline'"
+                :class="['insp-tab', { active: sidebarTab === 'outline' }]"
+                @click="openOutlineTab"
+              >
+                <span>目录</span>
+                <span v-if="outlineItems.length" class="tab-count mono">{{ outlineItems.length }}</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                :aria-selected="sidebarTab === 'notes'"
+                :class="['insp-tab', { active: sidebarTab === 'notes' }]"
+                @click="sidebarTab = 'notes'"
+              >
+                <span>批注</span>
+                <span v-if="annotations.length" class="tab-count mono">{{ annotations.length }}</span>
+              </button>
+            </div>
+
             <button
+              v-if="sidebarTab === 'outline' && hasNestedOutline && !outlineQuery.trim()"
               type="button"
-              role="tab"
-              :aria-selected="sidebarTab === 'outline'"
-              :class="['insp-tab', { active: sidebarTab === 'outline' }]"
-              @click="openOutlineTab"
+              class="fold-all-btn"
+              :title="allSubclausesCollapsed ? '展开全部子章节' : '仅看章标题'"
+              @click="toggleAllOutlineCollapse"
             >
-              目录
-            </button>
-            <button
-              type="button"
-              role="tab"
-              :aria-selected="sidebarTab === 'notes'"
-              :class="['insp-tab', { active: sidebarTab === 'notes' }]"
-              @click="sidebarTab = 'notes'"
-            >
-              批注<span v-if="annotations.length" class="mono"> ({{ annotations.length }})</span>
+              {{ allSubclausesCollapsed ? '展开' : '折叠' }}
             </button>
           </div>
 
           <!-- 目录面板 -->
-          <div v-if="sidebarTab === 'outline'" ref="outlineBodyRef" class="insp-body outline-body">
-            <div v-if="outlineItems.length === 0" class="insp-empty">
-              此文档暂无书签目录
+          <template v-if="sidebarTab === 'outline'">
+            <div v-if="outlineItems.length >= 16" class="outline-filter">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <circle cx="7" cy="7" r="4.8" />
+                <path d="m10.6 10.6 3.2 3.2" stroke-linecap="round" />
+              </svg>
+              <input
+                v-model="outlineQuery"
+                type="search"
+                placeholder="筛选章节或条号…"
+                aria-label="筛选目录章节"
+                spellcheck="false"
+              />
+              <button
+                v-if="outlineQuery"
+                type="button"
+                class="filter-clear"
+                aria-label="清空章节筛选"
+                @click="outlineQuery = ''"
+              >
+                ✕
+              </button>
             </div>
-            <ul v-else class="outline-tree">
-              <li v-for="(item, idx) in outlineItems" :key="idx">
-                <button
-                  type="button"
+
+            <div ref="outlineBodyRef" class="insp-body outline-body">
+              <div v-if="outlineItems.length === 0" class="insp-empty">
+                此文档暂无书签目录
+              </div>
+              <div v-else-if="visibleOutlineRows.length === 0" class="insp-empty">
+                无匹配章节
+              </div>
+              <ul v-else class="outline-tree">
+                <li
+                  v-for="row in visibleOutlineRows"
+                  :key="row.idx"
                   :class="[
-                    'outline-row',
-                    `lvl-${Math.min(3, item.level)}`,
-                    { current: idx === activeOutlineIndex },
+                    'outline-node',
+                    `lvl-${Math.min(3, row.item.level)}`,
+                    { 'is-group-start': row.isGroupStart },
                   ]"
-                  :style="{ paddingLeft: `${10 + Math.min(3, item.level) * 14}px` }"
-                  :title="item.title"
-                  @click="handleOutlineClick(item)"
+                  :style="{ '--lvl': Math.min(3, row.item.level) }"
                 >
-                  <span class="outline-label">{{ item.title }}</span>
-                  <span v-if="item.page !== null" class="outline-pg mono">{{ item.page }}</span>
-                </button>
-              </li>
-            </ul>
-          </div>
+                  <div
+                    :class="[
+                      'outline-row',
+                      `lvl-${Math.min(3, row.item.level)}`,
+                      { current: row.idx === effectiveActiveOutlineIndex },
+                    ]"
+                  >
+                    <button
+                      v-if="row.item.hasChildren && !outlineQuery.trim()"
+                      type="button"
+                      class="outline-twist"
+                      :class="{ collapsed: collapsedOutlineIdxs.has(row.idx) }"
+                      :aria-label="collapsedOutlineIdxs.has(row.idx) ? '展开子章节' : '收起子章节'"
+                      @click.stop="toggleOutlineNode(row.idx)"
+                    >
+                      <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3.5 4.5 6 7l2.5-2.5" />
+                      </svg>
+                    </button>
+                    <span v-else class="outline-twist-spacer" aria-hidden="true" />
+
+                    <button
+                      type="button"
+                      class="outline-hit"
+                      :title="row.item.title"
+                      :data-outline-idx="row.idx"
+                      @click="handleOutlineClick(row.item, row.idx)"
+                    >
+                      <span v-if="row.item.codePrefix" class="outline-code mono">{{ row.item.codePrefix }}</span>
+                      <span class="outline-label">{{ row.item.mainTitle }}</span>
+                      <span v-if="row.item.page !== null" class="outline-pg mono">{{ row.item.page }}</span>
+                    </button>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </template>
 
           <!-- 批注面板 -->
           <div v-else class="insp-body">
@@ -614,13 +684,94 @@ const pageAspectRatios = shallowRef<Record<number, number>>({})
 
 interface FlatOutlineItem {
   title: string
+  codePrefix: string
+  mainTitle: string
   page: number | null
   rawDest: any
   level: number
+  hasChildren: boolean
+  parentIdx: number
 }
 const outlineItems = ref<FlatOutlineItem[]>([])
 const outlineBodyRef = ref<HTMLElement | null>(null)
+const outlineQuery = ref('')
+const collapsedOutlineIdxs = ref<Set<number>>(new Set())
 let outlineResolvedAll = false
+
+function splitOutlineTitle(raw: string): { codePrefix: string; mainTitle: string } {
+  const s = raw.trim()
+  const mApp = s.match(/^((?:附录|Annex|Appendix)\s*[A-Z])\s+(.+)$/i)
+  if (mApp) return { codePrefix: mApp[1].replace(/\s+/g, ' '), mainTitle: mApp[2].trim() }
+
+  const mPart = s.match(/^(第\s*[0-9一二三四五六七八九十]+\s*部分)\s*[：:]\s*(.+)$/)
+  if (mPart) return { codePrefix: mPart[1].replace(/\s+/g, ''), mainTitle: mPart[2].trim() }
+
+  const mNum = s.match(/^([A-Z]\.\d+(?:\.\d+)*|[1-9]\d?(?:\.\d+)*)\s+(.+)$/)
+  if (mNum) return { codePrefix: mNum[1], mainTitle: mNum[2].trim() }
+
+  const mCn = s.match(/^([一二三四五六七八九十]+|[（(][一二三四五六七八九十0-9]+[）)])\s*\.?\s*(.+)$/)
+  if (mCn) return { codePrefix: mCn[1], mainTitle: mCn[2].trim() }
+
+  return { codePrefix: '', mainTitle: s }
+}
+
+const hasNestedOutline = computed(() => outlineItems.value.some((it) => it.level > 0))
+
+const allSubclausesCollapsed = computed(() => {
+  const parents = outlineItems.value
+    .map((it, idx) => (it.level === 0 && it.hasChildren ? idx : -1))
+    .filter((idx) => idx >= 0)
+  return parents.length > 0 && parents.every((idx) => collapsedOutlineIdxs.value.has(idx))
+})
+
+function toggleOutlineNode(idx: number) {
+  const next = new Set(collapsedOutlineIdxs.value)
+  if (next.has(idx)) next.delete(idx)
+  else next.add(idx)
+  collapsedOutlineIdxs.value = next
+}
+
+function toggleAllOutlineCollapse() {
+  if (allSubclausesCollapsed.value) {
+    collapsedOutlineIdxs.value = new Set()
+    return
+  }
+  const next = new Set<number>()
+  outlineItems.value.forEach((it, idx) => {
+    if (it.level === 0 && it.hasChildren) next.add(idx)
+  })
+  collapsedOutlineIdxs.value = next
+}
+
+function isOutlineIdxHidden(idx: number): boolean {
+  let curParent = outlineItems.value[idx]?.parentIdx ?? -1
+  while (curParent >= 0) {
+    if (collapsedOutlineIdxs.value.has(curParent)) return true
+    curParent = outlineItems.value[curParent]?.parentIdx ?? -1
+  }
+  return false
+}
+
+const visibleOutlineRows = computed(() => {
+  const items = outlineItems.value
+  const q = outlineQuery.value.trim().toLowerCase()
+  const rows: Array<{ idx: number; item: FlatOutlineItem; isGroupStart: boolean }> = []
+  let seenTop = 0
+  for (let i = 0; i < items.length; i += 1) {
+    const item = items[i]
+    if (q) {
+      if (!item.title.toLowerCase().includes(q) && !String(item.page ?? '').includes(q)) {
+        continue
+      }
+    } else if (isOutlineIdxHidden(i)) {
+      continue
+    }
+    const isGroupStart = !q && item.level === 0 && seenTop > 0
+    if (item.level === 0) seenTop += 1
+    rows.push({ idx: i, item, isGroupStart })
+  }
+  return rows
+})
 
 const activeOutlineIndex = computed(() => {
   const items = outlineItems.value
@@ -636,6 +787,15 @@ const activeOutlineIndex = computed(() => {
     }
   }
   return best
+})
+
+const effectiveActiveOutlineIndex = computed(() => {
+  let idx = activeOutlineIndex.value
+  if (idx < 0 || outlineQuery.value.trim()) return idx
+  while (idx >= 0 && isOutlineIdxHidden(idx)) {
+    idx = outlineItems.value[idx]?.parentIdx ?? -1
+  }
+  return idx
 })
 
 const pagesRootRef = ref<HTMLElement | null>(null)
@@ -1005,15 +1165,30 @@ async function loadShallowOutline(docProxy: PDFDocumentProxy): Promise<FlatOutli
     const rawOutline = await docProxy.getOutline()
     if (!rawOutline || rawOutline.length === 0) return []
     const flat: FlatOutlineItem[] = []
+    const parentStack: number[] = [-1, -1, -1, -1]
     const walk = (items: any[], level: number) => {
       for (const item of items) {
+        let myIdx = -1
         if (item.title) {
+          const clean = String(item.title).trim()
+          const { codePrefix, mainTitle } = splitOutlineTitle(clean)
+          const parentIdx = level > 0 ? parentStack[level - 1] : -1
+          myIdx = flat.length
           flat.push({
-            title: String(item.title).trim(),
+            title: clean,
+            codePrefix,
+            mainTitle,
             page: null,
             rawDest: item.dest,
             level,
+            hasChildren: false,
+            parentIdx,
           })
+          if (parentIdx >= 0 && flat[parentIdx]) {
+            flat[parentIdx].hasChildren = true
+          }
+          parentStack[level] = myIdx
+          for (let k = level + 1; k < 4; k += 1) parentStack[k] = -1
         }
         if (Array.isArray(item.items) && item.items.length > 0 && level < 3) {
           walk(item.items, level + 1)
@@ -1065,7 +1240,12 @@ function openOutlineTab() {
   void resolveAllOutlinePagesLazily()
 }
 
-async function handleOutlineClick(item: FlatOutlineItem) {
+async function handleOutlineClick(item: FlatOutlineItem, idx: number) {
+  if (item.hasChildren && collapsedOutlineIdxs.value.has(idx)) {
+    const next = new Set(collapsedOutlineIdxs.value)
+    next.delete(idx)
+    collapsedOutlineIdxs.value = next
+  }
   const targetPage = await resolveOutlineItemPage(item)
   outlineItems.value = [...outlineItems.value]
   scrollToPage(targetPage)
@@ -1119,6 +1299,8 @@ async function loadPdfDocument() {
   await cleanupPdfInstance()
   pdfError.value = null
   outlineItems.value = []
+  outlineQuery.value = ''
+  collapsedOutlineIdxs.value = new Set()
 
   if (!props.pdfUrl) {
     return
@@ -1184,6 +1366,14 @@ async function loadPdfDocument() {
 
     const shallowOutline = await loadShallowOutline(loaded)
     outlineItems.value = shallowOutline
+    // 条目超长（如含数十条接口命令）时默认折叠第 2 层子目录，保持首屏清爽易读
+    if (shallowOutline.length >= 90) {
+      const autoFold = new Set<number>()
+      shallowOutline.forEach((it, idx) => {
+        if (it.level === 1 && it.hasChildren) autoFold.add(idx)
+      })
+      collapsedOutlineIdxs.value = autoFold
+    }
     if (shallowOutline.length > 0) {
       sidebarTab.value = 'outline'
       if (showSidebar.value) {
@@ -1199,18 +1389,19 @@ async function loadPdfDocument() {
   }
 }
 
-watch(activeOutlineIndex, (idx) => {
+watch(effectiveActiveOutlineIndex, (idx) => {
   if (idx < 0 || !showSidebar.value || sidebarTab.value !== 'outline') return
   const container = outlineBodyRef.value
   if (!container) return
-  const row = container.querySelectorAll<HTMLElement>('.outline-row')[idx]
+  const hit = container.querySelector<HTMLElement>(`[data-outline-idx="${idx}"]`)
+  const row = hit?.closest<HTMLElement>('.outline-row')
   if (!row) return
-  const top = row.offsetTop - container.offsetTop
-  const bottom = top + row.offsetHeight
-  if (top < container.scrollTop + 8) {
-    container.scrollTop = Math.max(0, top - 12)
-  } else if (bottom > container.scrollTop + container.clientHeight - 8) {
-    container.scrollTop = bottom - container.clientHeight + 12
+  const cBox = container.getBoundingClientRect()
+  const rBox = row.getBoundingClientRect()
+  if (rBox.top < cBox.top + 8) {
+    container.scrollTop -= cBox.top + 12 - rBox.top
+  } else if (rBox.bottom > cBox.bottom - 8) {
+    container.scrollTop += rBox.bottom - (cBox.bottom - 12)
   }
 })
 
@@ -2088,8 +2279,8 @@ onBeforeUnmount(() => {
 /* 主阅读工作区：目录居左，阅读画布居右 */
 .workspace-grid {
   display: grid;
-  grid-template-columns: 268px minmax(0, 1fr);
-  gap: 20px;
+  grid-template-columns: 292px minmax(0, 1fr);
+  gap: 22px;
   align-items: start;
 }
 
@@ -2231,35 +2422,47 @@ onBeforeUnmount(() => {
   font-size: var(--text-xs);
 }
 
-/* 左侧目录与批注栏 */
+/* 左侧书卷式目录与批注栏 */
 .inspector-aside {
   position: sticky;
-  top: calc(var(--topbar-height) + var(--bar-height) + 16px);
+  top: calc(var(--topbar-height) + var(--bar-height) + 12px);
   min-width: 0;
 }
 
-.inspector-card {
-  background: var(--bg-sidebar);
-  border: 1px solid var(--border-subtle);
-  border-radius: 4px;
-  max-height: calc(100vh - var(--topbar-height) - var(--bar-height) - 32px);
+.inspector-panel {
+  border-right: 1px solid var(--border-subtle);
+  padding-right: 14px;
+  max-height: calc(100vh - var(--topbar-height) - var(--bar-height) - 26px);
   display: flex;
   flex-direction: column;
   overflow: hidden;
 }
 
-.inspector-tabs {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
+.inspector-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
   border-bottom: 1px solid var(--border-subtle);
+  padding: 0 4px;
+}
+
+.inspector-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
 }
 
 .insp-tab {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   height: 36px;
+  padding: 0 2px;
   border: none;
   background: transparent;
-  font-size: var(--text-xs);
+  font-size: 13px;
   font-weight: var(--fw-medium);
   color: var(--ink-muted);
   cursor: pointer;
@@ -2271,22 +2474,103 @@ onBeforeUnmount(() => {
 }
 
 .insp-tab.active {
-  color: var(--brand);
+  color: var(--ink);
   font-weight: var(--fw-semibold);
 }
 
 .insp-tab.active::after {
   content: "";
   position: absolute;
-  left: 16px;
-  right: 16px;
+  left: 0;
+  right: 0;
   bottom: -1px;
   height: 2px;
   background: var(--brand);
 }
 
+.tab-count {
+  font-size: 11px;
+  font-weight: var(--fw-regular);
+  color: var(--ink-faint);
+}
+
+.insp-tab.active .tab-count {
+  color: var(--brand);
+}
+
+.fold-all-btn {
+  height: 24px;
+  padding: 0 7px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.fold-all-btn:hover {
+  background: var(--surface-hover);
+  color: var(--ink);
+}
+
+.outline-filter {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 9px 2px 2px;
+  padding: 0 9px;
+  height: 30px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--ink-faint);
+}
+
+.outline-filter:focus-within {
+  border-color: var(--brand-border);
+  color: var(--ink-muted);
+}
+
+.outline-filter svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+.outline-filter input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 12px;
+  color: var(--ink);
+}
+
+.outline-filter input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.outline-filter input::placeholder {
+  color: var(--ink-faint);
+}
+
+.filter-clear {
+  border: none;
+  background: transparent;
+  font-size: 11px;
+  color: var(--ink-faint);
+  cursor: pointer;
+  padding: 2px;
+}
+
+.filter-clear:hover {
+  color: var(--ink);
+}
+
 .insp-body {
-  padding: 10px;
+  padding: 10px 2px;
   overflow-y: auto;
   overscroll-behavior: contain;
   display: flex;
@@ -2295,11 +2579,11 @@ onBeforeUnmount(() => {
 }
 
 .outline-body {
-  padding: 8px 6px 12px;
+  padding: 8px 2px 18px 0;
 }
 
 .insp-empty {
-  padding: 28px 12px;
+  padding: 30px 12px;
   text-align: center;
   font-size: var(--text-xs);
   line-height: 1.65;
@@ -2313,59 +2597,151 @@ onBeforeUnmount(() => {
   gap: 1px;
 }
 
+.outline-node {
+  position: relative;
+}
+
+.outline-node.is-group-start {
+  margin-top: 5px;
+  padding-top: 5px;
+  border-top: 1px solid color-mix(in srgb, var(--border-subtle) 62%, transparent);
+}
+
+/* 子层级连续垂直树状导引细线（外层章脊线不中断） */
+.outline-node.lvl-1::before,
+.outline-node.lvl-2::before,
+.outline-node.lvl-3::before,
+.outline-node.lvl-2::after,
+.outline-node.lvl-3::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: color-mix(in srgb, var(--border) 72%, transparent);
+  pointer-events: none;
+}
+
+.outline-node.lvl-1::before,
+.outline-node.lvl-2::before,
+.outline-node.lvl-3::before {
+  left: 8.5px;
+}
+
+.outline-node.lvl-2::after,
+.outline-node.lvl-3::after {
+  left: 22.5px;
+}
+
 .outline-row {
   position: relative;
-  width: 100%;
+  margin-left: calc(var(--lvl, 0) * 14px);
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 6px 8px;
-  border: none;
+  align-items: flex-start;
   border-radius: 4px;
-  background: transparent;
-  font-size: 12.5px;
-  line-height: 1.45;
-  color: var(--ink-secondary);
-  text-align: left;
-  cursor: pointer;
-}
-
-.outline-row.lvl-0 {
-  color: var(--ink);
-  font-weight: var(--fw-medium);
-  margin-top: 2px;
-}
-
-.outline-row.lvl-2,
-.outline-row.lvl-3 {
-  font-size: 12px;
-  color: var(--ink-muted);
+  transition: background-color 0.12s ease;
 }
 
 .outline-row:hover {
   background: var(--surface-hover);
-  color: var(--brand);
 }
 
 .outline-row.current {
   background: var(--brand-soft);
-  color: var(--brand);
-  font-weight: var(--fw-semibold);
 }
 
 .outline-row.current::before {
   content: "";
   position: absolute;
-  left: 2px;
-  top: 6px;
-  bottom: 6px;
+  left: -1px;
+  top: 5px;
+  bottom: 5px;
   width: 2.5px;
   border-radius: 2px;
-  background: currentColor;
+  background: var(--brand);
+}
+
+.outline-twist,
+.outline-twist-spacer {
+  width: 18px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.outline-row.lvl-0 .outline-twist,
+.outline-row.lvl-0 .outline-twist-spacer {
+  height: 30px;
+}
+
+.outline-twist {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: var(--ink-faint);
+  cursor: pointer;
+  padding: 0;
+}
+
+.outline-twist svg {
+  width: 11px;
+  height: 11px;
+  transition: transform 0.15s ease;
+}
+
+.outline-twist.collapsed svg {
+  transform: rotate(-90deg);
+}
+
+.outline-twist:hover {
+  color: var(--ink);
+}
+
+.outline-hit {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 4.5px 7px 4.5px 1px;
+  border: none;
+  background: transparent;
+  font-size: 12.8px;
+  line-height: 1.48;
+  color: var(--ink-secondary);
+  text-align: left;
+  cursor: pointer;
+}
+
+.outline-row.lvl-0 .outline-hit {
+  font-size: 13.3px;
+  font-weight: var(--fw-semibold);
+  color: var(--ink);
+  padding-block: 5.5px;
+}
+
+.outline-row.lvl-2 .outline-hit,
+.outline-row.lvl-3 .outline-hit {
+  font-size: 12.2px;
+  color: var(--ink-muted);
+}
+
+.outline-code {
+  flex-shrink: 0;
+  font-size: 11.8px;
+  color: var(--ink-muted);
+}
+
+.outline-row.lvl-0 .outline-code {
+  font-size: 12.2px;
+  font-weight: var(--fw-semibold);
+  color: var(--ink-secondary);
 }
 
 .outline-label {
+  flex: 1;
+  min-width: 0;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -2375,12 +2751,22 @@ onBeforeUnmount(() => {
 
 .outline-pg {
   flex-shrink: 0;
+  min-width: 20px;
+  text-align: right;
   font-size: 11px;
   color: var(--ink-faint);
 }
 
+.outline-row:hover .outline-hit,
+.outline-row:hover .outline-code {
+  color: var(--brand);
+}
+
+.outline-row.current .outline-hit,
+.outline-row.current .outline-code,
 .outline-row.current .outline-pg {
   color: var(--brand);
+  font-weight: var(--fw-semibold);
 }
 
 .notes-bar {
@@ -2506,7 +2892,11 @@ onBeforeUnmount(() => {
     position: static;
   }
 
-  .inspector-card {
+  .inspector-panel {
+    border-right: none;
+    border-bottom: 1px solid var(--border-subtle);
+    padding-right: 0;
+    padding-bottom: 10px;
     max-height: 340px;
   }
 }
