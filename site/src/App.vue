@@ -167,6 +167,13 @@ onBeforeUnmount(() => {
     background: var(--bg-sidebar);
     border-right: 1px solid var(--border-subtle);
   }
+  .topbar.reading {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding-inline: max(28px, calc((100% - 1380px) / 2));
+    gap: 32px;
+  }
+  .topbar.reading .brand { padding-left: 0; }
+  .topbar.reading .topbar-main { width: 100%; margin: 0; }
 }
 .brand, .topbar-main, .top-links, .github, .external, .nav-item, footer {
   display: flex;

@@ -18,9 +18,24 @@
       </defs>
     </svg>
 
-    <!-- 极简一体式吸顶工作台工具栏 -->
+    <!-- 吸顶阅读工具栏 -->
     <div ref="toolbar" class="workbench-bar">
       <div class="bar-section tools-section" role="toolbar" aria-label="阅读与批注工具">
+        <button
+          type="button"
+          :class="['ghost-btn', 'toc-toggle-btn', { active: showSidebar }]"
+          title="展开或收起目录与批注栏 (B)"
+          :aria-expanded="showSidebar"
+          @click="showSidebar = !showSidebar"
+        >
+          <svg viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <rect x="1.8" y="2.2" width="11.4" height="10.6" rx="1.4" />
+            <path d="M5.4 2.2v10.6" />
+          </svg>
+          <span>目录</span>
+          <span v-if="annotations.length" class="mono">({{ annotations.length }})</span>
+        </button>
+
         <div class="segmented-tools">
           <button
             v-for="(item, idx) in TOOLS"
@@ -112,7 +127,7 @@
           </button>
         </div>
 
-        <!-- 缩放控制 + 一键适宽 -->
+        <!-- 缩放控制 -->
         <div class="zoom-box">
           <button type="button" class="icon-btn" :disabled="zoomMode === 'standard' && zoomIndex <= 0" title="缩小 (-)" @click="stepZoom(-1)">
             <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
@@ -128,14 +143,6 @@
               <path d="M7 3.5v7M3.5 7h7" />
             </svg>
           </button>
-          <button
-            type="button"
-            :class="['fit-btn', { active: zoomMode === 'fit' }]"
-            title="适应阅读区宽度 (W)"
-            @click="toggleFitWidth"
-          >
-            适宽
-          </button>
         </div>
       </div>
 
@@ -143,15 +150,15 @@
         <button
           type="button"
           :class="['ghost-btn', 'enhance-btn', { active: scanEnhance }]"
-          title="扫描件锐化与去底灰增强，改善低分辨率扫描版清晰度 (E)"
+          title="扫描件对比度与锐化增强 (E)"
           :aria-pressed="scanEnhance"
           @click="toggleScanEnhance"
         >
-          <svg viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M7.5 1.8l1.3 3.4 3.4 1.3-3.4 1.3-1.3 3.4-1.3-3.4-3.4-1.3 3.4-1.3 1.3-3.4z" />
-            <path d="M12.2 10.2l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6.6-1.5z" />
+          <svg viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <circle cx="7.5" cy="7.5" r="5.2" />
+            <path d="M7.5 2.3a5.2 5.2 0 0 1 0 10.4z" fill="currentColor" stroke="none" />
           </svg>
-          <span class="enhance-label">清晰增强</span>
+          <span class="enhance-label">扫描增强</span>
         </button>
 
         <!-- 桌面端键盘快捷键提示浮层 -->
@@ -166,34 +173,20 @@
           </button>
           <div v-if="showShortcuts" class="shortcut-popover" role="dialog" aria-label="键盘快捷键">
             <div class="pop-head">
-              <strong>键盘快捷键</strong>
+              <strong>快捷键</strong>
               <button type="button" class="pop-close" @click="showShortcuts = false">✕</button>
             </div>
             <div class="pop-grid">
               <span>翻页</span><span><kbd>←</kbd> <kbd>→</kbd> / <kbd>K</kbd> <kbd>J</kbd></span>
               <span>首末页</span><span><kbd>Home</kbd> / <kbd>End</kbd></span>
-              <span>缩放</span><span><kbd>-</kbd> <kbd>+</kbd> / <kbd>0</kbd> 重置</span>
-              <span>适应宽度</span><span><kbd>W</kbd></span>
-              <span>清晰增强</span><span><kbd>E</kbd> 扫描件锐化</span>
-              <span>切换工具</span><span><kbd>1</kbd> ~ <kbd>5</kbd></span>
-              <span>收起侧栏</span><span><kbd>B</kbd></span>
+              <span>缩放</span><span><kbd>-</kbd> <kbd>+</kbd> / <kbd>0</kbd></span>
+              <span>适宽</span><span><kbd>W</kbd></span>
+              <span>扫描增强</span><span><kbd>E</kbd></span>
+              <span>批注工具</span><span><kbd>1</kbd> ~ <kbd>5</kbd></span>
+              <span>目录栏</span><span><kbd>B</kbd></span>
             </div>
           </div>
         </div>
-
-        <button
-          type="button"
-          :class="['ghost-btn', { active: showSidebar }]"
-          title="展开或收起侧边栏 (B)"
-          @click="showSidebar = !showSidebar"
-        >
-          <svg viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
-            <rect x="1.8" y="2.2" width="11.4" height="10.6" rx="1.5" />
-            <path d="M9.5 2.2v10.6" />
-          </svg>
-          <span class="btn-label">侧栏</span>
-          <span v-if="annotations.length" class="count-pill mono">{{ annotations.length }}</span>
-        </button>
 
         <a
           v-if="pdfUrl"
@@ -241,7 +234,7 @@
         <div class="stream-bar-fill" :style="{ width: `${Math.max(12, loadPercent)}%` }"></div>
       </div>
       <div class="stream-meta">
-        <span>正在按需读取 PDF 首屏分片…</span>
+        <span>正在加载文档…</span>
         <span v-if="loadPercent > 0" class="mono">{{ loadPercent }}%</span>
       </div>
     </div>
@@ -264,8 +257,126 @@
       </div>
     </div>
 
-    <!-- 阅读主画布 + 可折叠侧栏 -->
+    <!-- 左侧目录与批注栏 + 阅读主画布 -->
     <div v-else class="workspace-grid" :class="{ 'no-sidebar': !showSidebar }">
+      <aside v-if="showSidebar" class="inspector-aside" aria-label="文档目录与批注">
+        <div class="inspector-card">
+          <div class="inspector-tabs" role="tablist">
+            <button
+              type="button"
+              role="tab"
+              :aria-selected="sidebarTab === 'outline'"
+              :class="['insp-tab', { active: sidebarTab === 'outline' }]"
+              @click="openOutlineTab"
+            >
+              目录
+            </button>
+            <button
+              type="button"
+              role="tab"
+              :aria-selected="sidebarTab === 'notes'"
+              :class="['insp-tab', { active: sidebarTab === 'notes' }]"
+              @click="sidebarTab = 'notes'"
+            >
+              批注<span v-if="annotations.length" class="mono"> ({{ annotations.length }})</span>
+            </button>
+          </div>
+
+          <!-- 目录面板 -->
+          <div v-if="sidebarTab === 'outline'" ref="outlineBodyRef" class="insp-body outline-body">
+            <div v-if="outlineItems.length === 0" class="insp-empty">
+              此文档暂无书签目录
+            </div>
+            <ul v-else class="outline-tree">
+              <li v-for="(item, idx) in outlineItems" :key="idx">
+                <button
+                  type="button"
+                  :class="[
+                    'outline-row',
+                    `lvl-${Math.min(3, item.level)}`,
+                    { current: idx === activeOutlineIndex },
+                  ]"
+                  :style="{ paddingLeft: `${10 + Math.min(3, item.level) * 14}px` }"
+                  :title="item.title"
+                  @click="handleOutlineClick(item)"
+                >
+                  <span class="outline-label">{{ item.title }}</span>
+                  <span v-if="item.page !== null" class="outline-pg mono">{{ item.page }}</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <!-- 批注面板 -->
+          <div v-else class="insp-body">
+            <div class="notes-bar">
+              <button
+                type="button"
+                class="line-btn"
+                :disabled="annotations.length === 0"
+                @click="exportJson(exportFilenameBase)"
+              >
+                导出记录
+              </button>
+              <label class="line-btn">
+                导入
+                <input type="file" accept="application/json" hidden @change="handleImportJson" />
+              </label>
+              <button
+                type="button"
+                class="line-btn is-danger"
+                :disabled="annotations.length === 0"
+                @click="confirmClearAnnotations"
+              >
+                清空
+              </button>
+            </div>
+
+            <div v-if="sortedAnnotations.length === 0" class="insp-empty">
+              暂无批注。划选文字或选择上方工具即可记录。
+            </div>
+
+            <div v-else class="note-items">
+              <div
+                v-for="(ann, idx) in sortedAnnotations"
+                :key="ann.id"
+                :class="['note-item', { active: selectedAnnotationId === ann.id }]"
+                @click="jumpToAnnotation(ann)"
+              >
+                <div class="note-head">
+                  <span class="note-meta">
+                    <i class="note-dot" :style="{ backgroundColor: ann.color }"></i>
+                    <strong class="mono">#{{ idx + 1 }}</strong>
+                    <span class="mono">P.{{ ann.page }}</span>
+                    <span>{{ toolLabelMap[ann.type] }}</span>
+                  </span>
+                  <button
+                    type="button"
+                    class="del-link"
+                    title="删除批注"
+                    @click.stop="removeAnnotation(ann.id)"
+                  >
+                    删除
+                  </button>
+                </div>
+
+                <blockquote v-if="ann.quote" class="note-quote">{{ ann.quote }}</blockquote>
+
+                <textarea
+                  :ref="(el) => setNoteInputRef(el as HTMLTextAreaElement | null, ann.id)"
+                  class="note-input"
+                  rows="2"
+                  placeholder="添加批注说明…"
+                  :value="ann.comment"
+                  @click.stop
+                  @input="onCommentInput(ann.id, $event)"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
       <div
         ref="pagesRootRef"
         class="desk-canvas"
@@ -393,174 +504,6 @@
           </div>
         </div>
       </div>
-
-      <!-- 极简右侧检查器面板 -->
-      <aside v-if="showSidebar" class="inspector-aside">
-        <div class="inspector-card">
-          <div class="inspector-tabs" role="tablist">
-            <button
-              type="button"
-              :class="['insp-tab', { active: sidebarTab === 'outline' }]"
-              @click="openOutlineTab"
-            >
-              目录
-            </button>
-            <button
-              type="button"
-              :class="['insp-tab', { active: sidebarTab === 'notes' }]"
-              @click="sidebarTab = 'notes'"
-            >
-              批注 <span class="mono">({{ annotations.length }})</span>
-            </button>
-            <button
-              type="button"
-              :class="['insp-tab', { active: sidebarTab === 'nav' }]"
-              @click="sidebarTab = 'nav'"
-            >
-              定位
-            </button>
-          </div>
-
-          <!-- 目录面板（按需解析目标页码，不提前拉取全书页树） -->
-          <div v-if="sidebarTab === 'outline'" class="insp-body">
-            <div v-if="outlineItems.length === 0" class="insp-empty">
-              该原版 PDF 未内置书签目录，可通过顶部页码框或键盘 <kbd>←</kbd> <kbd>→</kbd> 快速翻页。
-            </div>
-            <ul v-else class="outline-tree">
-              <li v-for="(item, idx) in outlineItems" :key="idx">
-                <button
-                  type="button"
-                  :class="['outline-row', { current: item.page !== null && currentPage === item.page }]"
-                  :style="{ paddingLeft: `${8 + item.level * 12}px` }"
-                  @click="handleOutlineClick(item)"
-                >
-                  <span class="outline-label">{{ item.title }}</span>
-                  <span v-if="item.page !== null" class="outline-pg mono">{{ item.page }}</span>
-                </button>
-              </li>
-            </ul>
-          </div>
-
-          <!-- 批注面板 -->
-          <div v-else-if="sidebarTab === 'notes'" class="insp-body">
-            <div class="notes-bar">
-              <button
-                type="button"
-                class="line-btn"
-                :disabled="annotations.length === 0"
-                @click="exportJson(exportFilenameBase)"
-              >
-                备份 JSON
-              </button>
-              <label class="line-btn">
-                导入
-                <input type="file" accept="application/json" hidden @change="handleImportJson" />
-              </label>
-              <button
-                type="button"
-                class="line-btn is-danger"
-                :disabled="annotations.length === 0"
-                @click="confirmClearAnnotations"
-              >
-                清空
-              </button>
-            </div>
-
-            <div v-if="sortedAnnotations.length === 0" class="insp-empty">
-              暂无本地批注。划选正文或按 <kbd>2</kbd>~<kbd>5</kbd> 切换批注工具即可记录，自动保存于浏览器本地。
-            </div>
-
-            <div v-else class="note-items">
-              <div
-                v-for="(ann, idx) in sortedAnnotations"
-                :key="ann.id"
-                :class="['note-item', { active: selectedAnnotationId === ann.id }]"
-                @click="jumpToAnnotation(ann)"
-              >
-                <div class="note-head">
-                  <span class="note-meta">
-                    <i class="note-dot" :style="{ backgroundColor: ann.color }"></i>
-                    <strong class="mono">#{{ idx + 1 }}</strong>
-                    <span class="mono">P.{{ ann.page }}</span>
-                    <span>{{ toolLabelMap[ann.type] }}</span>
-                  </span>
-                  <button
-                    type="button"
-                    class="del-link"
-                    title="删除批注"
-                    @click.stop="removeAnnotation(ann.id)"
-                  >
-                    删除
-                  </button>
-                </div>
-
-                <blockquote v-if="ann.quote" class="note-quote">{{ ann.quote }}</blockquote>
-
-                <textarea
-                  :ref="(el) => setNoteInputRef(el as HTMLTextAreaElement | null, ann.id)"
-                  class="note-input"
-                  rows="2"
-                  placeholder="输入批注说明（自动保存）…"
-                  :value="ann.comment"
-                  @click.stop
-                  @input="onCommentInput(ann.id, $event)"
-                />
-              </div>
-            </div>
-          </div>
-
-          <!-- 定位面板 -->
-          <div v-else class="insp-body">
-            <div class="pos-head">
-              <span>阅读进度</span>
-              <strong class="mono">{{ currentPage }} / {{ effectivePageCount }} ({{ progressPercent }}%)</strong>
-            </div>
-            <input
-              class="pos-slider"
-              type="range"
-              min="1"
-              :max="effectivePageCount"
-              :value="currentPage"
-              aria-label="阅读进度滑块"
-              @input="handleSliderInput"
-            />
-            <div class="pos-grid">
-              <button
-                type="button"
-                class="line-btn"
-                :disabled="currentPage <= 1"
-                @click="scrollToPage(currentPage - 1)"
-              >
-                上一页
-              </button>
-              <button
-                type="button"
-                class="line-btn"
-                :disabled="currentPage >= effectivePageCount"
-                @click="scrollToPage(currentPage + 1)"
-              >
-                下一页
-              </button>
-            </div>
-            <div class="jump-row">
-              <input
-                type="number"
-                min="1"
-                :max="effectivePageCount"
-                v-model.number="jumpPage"
-                class="jump-input mono"
-                placeholder="页码"
-                @keydown.enter="scrollToPage(jumpPage)"
-              />
-              <button type="button" class="line-btn" @click="scrollToPage(jumpPage)">跳转</button>
-              <button type="button" class="line-btn" @click="scrollToTop">回首页</button>
-            </div>
-            <div class="lazy-badge">
-              <span>已启用 HTTP 206 按页分片懒加载（仅请求当前可见页数据）</span>
-            </div>
-          </div>
-        </div>
-      </aside>
     </div>
   </div>
 </template>
@@ -657,7 +600,7 @@ function toggleScanEnhance() {
     // ignore
   }
 }
-const sidebarTab = ref<'outline' | 'notes' | 'nav'>('notes')
+const sidebarTab = ref<'outline' | 'notes'>('outline')
 const selectedAnnotationId = ref<string | null>(null)
 const hasSelectionInReader = ref(false)
 const exporting = ref(false)
@@ -676,11 +619,27 @@ interface FlatOutlineItem {
   level: number
 }
 const outlineItems = ref<FlatOutlineItem[]>([])
+const outlineBodyRef = ref<HTMLElement | null>(null)
 let outlineResolvedAll = false
+
+const activeOutlineIndex = computed(() => {
+  const items = outlineItems.value
+  const cur = currentPage.value
+  let best = -1
+  for (let i = 0; i < items.length; i += 1) {
+    const pg = items[i].page
+    if (pg !== null && pg <= cur) {
+      if (pg === cur && best !== -1 && items[best].page === cur) {
+        continue
+      }
+      best = i
+    }
+  }
+  return best
+})
 
 const pagesRootRef = ref<HTMLElement | null>(null)
 const currentPage = ref(1)
-const jumpPage = ref(1)
 const resumePage = ref<number | null>(null)
 const { getLastRead, recordReading } = useReadingWorkspace()
 let recordReadingTimer: number | null = null
@@ -702,11 +661,6 @@ const displayPageWidth = computed(() => {
   return Math.max(200, Math.round((baseReadingWidth.value * zoomPercent.value) / 100))
 })
 
-const progressPercent = computed(() =>
-  effectivePageCount.value > 0
-    ? Math.round((currentPage.value / effectivePageCount.value) * 100)
-    : 0
-)
 const exportFilenameBase = computed(() => {
   const code = props.doc.standardCode ? `${props.doc.standardCode.replace(/\//g, '')} ` : ''
   return `${code}${props.doc.title}`.trim()
@@ -1230,11 +1184,13 @@ async function loadPdfDocument() {
 
     const shallowOutline = await loadShallowOutline(loaded)
     outlineItems.value = shallowOutline
-    if (shallowOutline.length > 0 && annotations.value.length === 0) {
+    if (shallowOutline.length > 0) {
       sidebarTab.value = 'outline'
       if (showSidebar.value) {
         void resolveAllOutlinePagesLazily()
       }
+    } else if (annotations.value.length > 0) {
+      sidebarTab.value = 'notes'
     }
   } catch (err: any) {
     loadingPdf.value = false
@@ -1242,6 +1198,21 @@ async function loadPdfDocument() {
     pdfError.value = err?.message || '无法读取远端 PDF 数据流'
   }
 }
+
+watch(activeOutlineIndex, (idx) => {
+  if (idx < 0 || !showSidebar.value || sidebarTab.value !== 'outline') return
+  const container = outlineBodyRef.value
+  if (!container) return
+  const row = container.querySelectorAll<HTMLElement>('.outline-row')[idx]
+  if (!row) return
+  const top = row.offsetTop - container.offsetTop
+  const bottom = top + row.offsetHeight
+  if (top < container.scrollTop + 8) {
+    container.scrollTop = Math.max(0, top - 12)
+  } else if (bottom > container.scrollTop + container.clientHeight - 8) {
+    container.scrollTop = bottom - container.clientHeight + 12
+  }
+})
 
 watch(
   () => props.pdfUrl,
@@ -1526,7 +1497,6 @@ function syncCurrentPageFromViewport() {
     }
   }
   currentPage.value = bestPage
-  jumpPage.value = bestPage
 }
 
 function onWindowScroll() {
@@ -1541,7 +1511,6 @@ function onWindowScroll() {
 function scrollToPage(target: number) {
   const p = clampPage(target)
   currentPage.value = p
-  jumpPage.value = p
   programmaticScrollUntil = performance.now() + 520
   scheduleVisiblePageRenders(p)
   nextTick(() => {
@@ -1550,14 +1519,6 @@ function scrollToPage(target: number) {
     const top = window.scrollY + el.getBoundingClientRect().top - pageAnchor()
     window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' })
   })
-}
-
-function handleSliderInput(event: Event) {
-  scrollToPage(Number((event.target as HTMLInputElement).value))
-}
-
-function scrollToTop() {
-  scrollToPage(1)
 }
 
 // 键盘翻页、缩放与批注工具切换快捷键
@@ -1683,24 +1644,20 @@ onBeforeUnmount(() => {
   width: 100%;
 }
 
-/* 极简吸顶工具栏 */
+/* 吸顶阅读工具栏 */
 .workbench-bar {
   position: sticky;
-  top: calc(var(--topbar-height) + 6px);
+  top: var(--topbar-height);
   z-index: 25;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px 12px;
-  margin-bottom: 14px;
-  padding: 8px 12px;
-  background: var(--topbar-bg);
-  backdrop-filter: saturate(180%) blur(12px);
-  -webkit-backdrop-filter: saturate(180%) blur(12px);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  box-shadow: var(--shadow-sm);
+  margin-bottom: 16px;
+  padding: 10px 0;
+  background: var(--bg-canvas);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .resume-banner {
@@ -1835,10 +1792,10 @@ onBeforeUnmount(() => {
 .selection-pill {
   height: 30px;
   padding: 0 10px;
-  border: 1px solid rgba(168, 85, 13, 0.35);
+  border: 1px solid var(--brand-border);
   border-radius: 5px;
-  background: var(--warn-soft);
-  color: var(--warn);
+  background: var(--brand-soft);
+  color: var(--brand);
   font-size: var(--text-xs);
   font-weight: var(--fw-semibold);
   cursor: pointer;
@@ -1929,30 +1886,6 @@ onBeforeUnmount(() => {
   color: var(--ink-secondary);
   cursor: pointer;
   outline: none;
-}
-
-.fit-btn {
-  height: 30px;
-  padding: 0 9px;
-  border: none;
-  border-left: 1px solid var(--border-subtle);
-  background: transparent;
-  font-size: var(--text-xs);
-  font-weight: var(--fw-medium);
-  color: var(--ink-secondary);
-  cursor: pointer;
-  transition: background-color 0.14s ease, color 0.14s ease;
-}
-
-.fit-btn:hover {
-  background: var(--surface-hover);
-  color: var(--ink);
-}
-
-.fit-btn.active {
-  background: var(--brand-soft);
-  color: var(--brand);
-  font-weight: var(--fw-semibold);
 }
 
 /* 快捷键浮层 */
@@ -2065,14 +1998,6 @@ onBeforeUnmount(() => {
   color: var(--brand);
 }
 
-.count-pill {
-  padding: 0 5px;
-  border-radius: 999px;
-  background: rgba(15, 98, 89, 0.14);
-  font-size: 11px;
-  font-weight: var(--fw-semibold);
-}
-
 .primary-btn {
   border: 1px solid var(--ink);
   background: var(--ink);
@@ -2160,11 +2085,11 @@ onBeforeUnmount(() => {
   flex-wrap: wrap;
 }
 
-/* 主阅读工作区 */
+/* 主阅读工作区：目录居左，阅读画布居右 */
 .workspace-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 292px;
-  gap: 16px;
+  grid-template-columns: 268px minmax(0, 1fr);
+  gap: 20px;
   align-items: start;
 }
 
@@ -2177,10 +2102,9 @@ onBeforeUnmount(() => {
   display: flex;
   flex-direction: column;
   gap: 18px;
-  padding: 22px 18px 30px;
+  padding: 24px 20px 32px;
   background: var(--bg-desk);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
+  border-radius: 4px;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
@@ -2191,21 +2115,18 @@ onBeforeUnmount(() => {
   flex-shrink: 0;
   margin: 0 auto;
   background: #ffffff;
-  border-radius: 2px;
-  box-shadow: var(--shadow-sheet);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 6px 18px rgba(15, 23, 42, 0.06);
   overflow: hidden;
 }
 
 .sheet-page-tag {
   position: absolute;
   right: 10px;
-  bottom: 8px;
+  bottom: 6px;
   z-index: 6;
-  padding: 2px 7px;
-  border-radius: 3px;
-  background: rgba(15, 23, 42, 0.52);
-  color: #ffffff;
-  font-size: 11px;
+  padding: 1px 5px;
+  color: #8a867e;
+  font-size: 10.5px;
   pointer-events: none;
 }
 
@@ -2253,7 +2174,7 @@ onBeforeUnmount(() => {
 }
 
 .pdf-text-layer :deep(::selection) {
-  background: rgba(15, 98, 89, 0.24);
+  background: color-mix(in srgb, var(--brand) 22%, transparent);
 }
 
 .annotation-svg {
@@ -2310,41 +2231,39 @@ onBeforeUnmount(() => {
   font-size: var(--text-xs);
 }
 
-/* 右侧极简检查器 */
+/* 左侧目录与批注栏 */
 .inspector-aside {
   position: sticky;
-  top: calc(var(--topbar-height) + var(--bar-height) + 18px);
+  top: calc(var(--topbar-height) + var(--bar-height) + 16px);
   min-width: 0;
 }
 
 .inspector-card {
-  background: var(--surface);
+  background: var(--bg-sidebar);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  max-height: calc(100vh - var(--topbar-height) - var(--bar-height) - 36px);
+  border-radius: 4px;
+  max-height: calc(100vh - var(--topbar-height) - var(--bar-height) - 32px);
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  box-shadow: var(--shadow-xs);
 }
 
 .inspector-tabs {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   border-bottom: 1px solid var(--border-subtle);
-  background: var(--surface-soft);
 }
 
 .insp-tab {
   position: relative;
-  height: 38px;
+  height: 36px;
   border: none;
   background: transparent;
   font-size: var(--text-xs);
   font-weight: var(--fw-medium);
   color: var(--ink-muted);
   cursor: pointer;
-  transition: color 0.14s ease, background-color 0.14s ease;
+  transition: color 0.14s ease;
 }
 
 .insp-tab:hover {
@@ -2352,7 +2271,6 @@ onBeforeUnmount(() => {
 }
 
 .insp-tab.active {
-  background: var(--surface);
   color: var(--brand);
   font-weight: var(--fw-semibold);
 }
@@ -2360,23 +2278,28 @@ onBeforeUnmount(() => {
 .insp-tab.active::after {
   content: "";
   position: absolute;
-  left: 0;
-  right: 0;
+  left: 16px;
+  right: 16px;
   bottom: -1px;
   height: 2px;
   background: var(--brand);
 }
 
 .insp-body {
-  padding: 12px;
+  padding: 10px;
   overflow-y: auto;
+  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
+.outline-body {
+  padding: 8px 6px 12px;
+}
+
 .insp-empty {
-  padding: 22px 10px;
+  padding: 28px 12px;
   text-align: center;
   font-size: var(--text-xs);
   line-height: 1.65;
@@ -2387,41 +2310,77 @@ onBeforeUnmount(() => {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 1px;
 }
 
 .outline-row {
+  position: relative;
   width: 100%;
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
   gap: 8px;
-  padding: 7px 8px;
+  padding: 6px 8px;
   border: none;
-  border-radius: 5px;
+  border-radius: 4px;
   background: transparent;
-  font-size: var(--text-xs);
+  font-size: 12.5px;
+  line-height: 1.45;
   color: var(--ink-secondary);
   text-align: left;
   cursor: pointer;
 }
 
-.outline-row:hover,
-.outline-row.current {
+.outline-row.lvl-0 {
+  color: var(--ink);
+  font-weight: var(--fw-medium);
+  margin-top: 2px;
+}
+
+.outline-row.lvl-2,
+.outline-row.lvl-3 {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.outline-row:hover {
   background: var(--surface-hover);
   color: var(--brand);
 }
 
+.outline-row.current {
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-weight: var(--fw-semibold);
+}
+
+.outline-row.current::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 6px;
+  bottom: 6px;
+  width: 2.5px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
 .outline-label {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  word-break: break-word;
 }
 
 .outline-pg {
   flex-shrink: 0;
-  font-size: var(--text-2xs);
+  font-size: 11px;
   color: var(--ink-faint);
+}
+
+.outline-row.current .outline-pg {
+  color: var(--brand);
 }
 
 .notes-bar {
@@ -2538,58 +2497,6 @@ onBeforeUnmount(() => {
   resize: vertical;
 }
 
-.pos-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: var(--text-xs);
-  color: var(--ink-muted);
-}
-
-.pos-head strong {
-  color: var(--ink);
-  font-weight: var(--fw-semibold);
-}
-
-.pos-slider {
-  width: 100%;
-  accent-color: var(--brand);
-}
-
-.pos-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
-}
-
-.jump-row {
-  display: grid;
-  grid-template-columns: 1fr auto auto;
-  gap: 6px;
-}
-
-.jump-input {
-  min-width: 0;
-  height: 30px;
-  padding: 0 8px;
-  border: 1px solid var(--border);
-  border-radius: 5px;
-  background: var(--surface);
-  font-size: var(--text-xs);
-  text-align: center;
-}
-
-.lazy-badge {
-  margin-top: 4px;
-  padding: 8px 10px;
-  border-radius: 5px;
-  background: var(--surface-soft);
-  border: 1px solid var(--border-subtle);
-  font-size: 11.5px;
-  line-height: 1.5;
-  color: var(--ink-muted);
-}
-
 @media (max-width: 1080px) {
   .workspace-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -2597,23 +2504,19 @@ onBeforeUnmount(() => {
 
   .inspector-aside {
     position: static;
-    order: -1;
   }
 
   .inspector-card {
-    max-height: 360px;
+    max-height: 340px;
   }
 }
 
 @media (max-width: 680px) {
   .workbench-bar {
     top: var(--topbar-height);
-    padding: 6px 8px;
+    padding: 6px 0;
     gap: 6px;
-    margin: 0 -8px 8px;
-    border-left: none;
-    border-right: none;
-    border-radius: 0;
+    margin: 0 0 8px;
   }
 
   .tools-section {
@@ -2628,8 +2531,6 @@ onBeforeUnmount(() => {
   .tool-text,
   .shortcut-pop-wrap,
   .hide-xs,
-  .fit-btn,
-  .btn-label,
   .enhance-label {
     display: none;
   }

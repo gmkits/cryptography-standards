@@ -4,12 +4,7 @@
       <div class="doc-masthead-inner">
         <div class="masthead-nav">
           <nav class="doc-breadcrumbs" aria-label="面包屑导航">
-            <router-link to="/" class="crumb-link">
-              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M2.2 6.3L7 2.4l4.8 3.9v5.1a.8.8 0 0 1-.8.8H3a.8.8 0 0 1-.8-.8V6.3z" />
-              </svg>
-              <span>首页</span>
-            </router-link>
+            <router-link to="/" class="crumb-link">首页</router-link>
             <span class="crumb-sep" aria-hidden="true">/</span>
             <router-link
               :to="{ path: '/', query: { tab: 'library', cat: doc.category } }"
@@ -21,40 +16,28 @@
             <span class="crumb-current mono">{{ doc.standardCode || doc.categoryLabel }}</span>
           </nav>
 
-          <div class="masthead-actions">
-            <router-link
-              :to="{ path: '/', query: { tab: 'library', cat: doc.category } }"
-              class="back-list-btn"
+          <button
+            v-if="hasExtendedMeta"
+            type="button"
+            class="meta-toggle-btn"
+            :aria-expanded="showDetails"
+            @click="showDetails = !showDetails"
+          >
+            <span>{{ showDetails ? '收起信息' : '文献信息' }}</span>
+            <svg
+              class="chevron"
+              :class="{ open: showDetails }"
+              viewBox="0 0 12 12"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
             >
-              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M8.75 3.25L5 7l3.75 3.75" />
-              </svg>
-              <span>返回列表</span>
-            </router-link>
-
-            <button
-              v-if="hasExtendedMeta"
-              type="button"
-              class="meta-toggle-btn"
-              :aria-expanded="showDetails"
-              @click="showDetails = !showDetails"
-            >
-              <span>文献信息</span>
-              <svg
-                class="chevron"
-                :class="{ open: showDetails }"
-                viewBox="0 0 12 12"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M3 4.5l3 3 3-3" />
-              </svg>
-            </button>
-          </div>
+              <path d="M3 4.5l3 3 3-3" />
+            </svg>
+          </button>
         </div>
 
         <div class="title-row">
@@ -128,7 +111,7 @@
     </div>
   </div>
 
-  <div v-else-if="loading" class="state-box">正在加载文献档案信息…</div>
+  <div v-else-if="loading" class="state-box">正在加载…</div>
   <div v-else-if="error" class="state-box is-error">
     <p>{{ error }}</p>
     <router-link to="/" class="state-link">返回首页</router-link>
@@ -197,17 +180,17 @@ const hasExtendedMeta = computed(() => {
 }
 
 .doc-masthead {
-  background: var(--surface);
+  background: var(--bg-canvas);
   border-bottom: 1px solid var(--border-subtle);
 }
 
 .doc-masthead-inner {
-  max-width: 1380px;
+  max-width: 1436px;
   margin: 0 auto;
-  padding: 20px 24px 24px;
+  padding: 18px 28px 20px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 12px;
 }
 
 .masthead-nav {
@@ -255,38 +238,22 @@ const hasExtendedMeta = computed(() => {
   font-weight: var(--fw-semibold);
 }
 
-.masthead-actions {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.back-list-btn,
 .meta-toggle-btn {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  height: 28px;
-  padding: 0 10px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--surface);
+  height: 26px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
   font-size: var(--text-xs);
-  font-weight: var(--fw-medium);
-  color: var(--ink-secondary);
+  color: var(--ink-muted);
   cursor: pointer;
-  transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
 }
 
-.back-list-btn svg {
-  width: 13px;
-  height: 13px;
-}
-
-.back-list-btn:hover,
 .meta-toggle-btn:hover {
-  border-color: var(--border-strong);
-  background: var(--surface-soft);
+  background: var(--surface-hover);
   color: var(--ink);
 }
 
@@ -321,10 +288,11 @@ const hasExtendedMeta = computed(() => {
 }
 
 .doc-title {
-  font-size: 22px;
-  font-weight: var(--fw-semibold);
-  letter-spacing: -0.015em;
-  line-height: 1.36;
+  font-family: var(--font-serif);
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
   color: var(--ink);
 }
 
@@ -386,10 +354,10 @@ const hasExtendedMeta = computed(() => {
 }
 
 .reader-stage {
-  max-width: 1380px;
+  max-width: 1436px;
   width: 100%;
   margin: 0 auto;
-  padding: 22px 24px 56px;
+  padding: 0 28px 56px;
 }
 
 .state-box {
@@ -423,11 +391,11 @@ const hasExtendedMeta = computed(() => {
 
 @media (max-width: 680px) {
   .doc-masthead-inner {
-    padding: 16px 20px 18px;
-    gap: 14px;
+    padding: 14px 16px 16px;
+    gap: 10px;
   }
 
-  .back-list-btn, .doc-breadcrumbs .crumb-sep:first-of-type, .doc-breadcrumbs a:first-of-type { display: none; }
+  .doc-breadcrumbs .crumb-sep:first-of-type, .doc-breadcrumbs a:first-of-type { display: none; }
   .meta-toggle-btn { padding-inline: 6px; font-size: 12px; }
   .masthead-nav { gap: 8px; }
   .inline-specs { gap: 6px; }
@@ -445,7 +413,7 @@ const hasExtendedMeta = computed(() => {
   }
 
   .reader-stage {
-    padding: 8px 8px 36px;
+    padding: 0 10px 36px;
   }
 }
 </style>
