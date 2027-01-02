@@ -39,31 +39,31 @@ DIR_GBT_DEPRECATED = os.path.join(REPO_ROOT, "GBT 密码国家标准（废止）
 
 # 2024—2026 密码国家标准追踪注册表（同步 Issue #7: https://github.com/gmkits/cryptography-standards/issues/7）
 KNOWN_2024_2026_GBT_UPDATES = [
-    # 一、修订替代存量国标（15 项）
+    # 一、修订替代存量国标（15 项：7 项自主制定已全数补齐 + 8 项 ISO/IEC 采标受版权限制官网无免费 PDF）
     {"code": "GB/T 35275-2026", "title": "网络安全技术 SM2密码算法加密签名消息格式", "pub": "2026-04-30", "imp": "2026-11-01", "replaces": "GB/T 35275-2017", "downloadable": True},
     {"code": "GB/T 33560-2026", "title": "网络安全技术 密码应用标识", "pub": "2026-05-25", "imp": "2026-12-01", "replaces": "GB/T 33560-2017", "downloadable": True},
-    {"code": "GB/T 32915-2026", "title": "网络安全技术 二元序列随机性检测方法", "pub": "2026", "imp": "2026", "replaces": "GB/T 32915-2016", "downloadable": True},
+    {"code": "GB/T 32915-2026", "title": "网络安全技术 二元序列随机性检测方法", "pub": "2026-05-25", "imp": "2026-12-01", "replaces": "GB/T 32915-2016", "downloadable": True},
     {"code": "GB/T 19713-2025", "title": "网络安全技术 公钥基础设施 在线证书状态协议", "pub": "2025-02-28", "imp": "2025-09-01", "replaces": "GB/T 19713-2005", "downloadable": True},
-    {"code": "GB/T 19714-2025", "title": "网络安全技术 公钥基础设施 证书管理协议", "pub": "2025-08", "imp": "2026-02-01", "replaces": "GB/T 19714-2005", "downloadable": True},
-    {"code": "GB/T 19771-2025", "title": "网络安全技术 公钥基础设施 PKI组件最小互操作规范", "pub": "2025-08", "imp": "2026-02-01", "replaces": "GB/T 19771-2005", "downloadable": True},
-    {"code": "GB/T 20520-2025", "title": "网络安全技术 公钥基础设施 时间戳规范", "pub": "2025-08", "imp": "2026-02-01", "replaces": "GB/T 20520-2006", "downloadable": True},
-    {"code": "GB/T 15843.2-2024", "title": "网络安全技术 实体鉴别 第2部分：采用鉴别式加密的机制", "pub": "2024-09", "imp": "2025-04-01", "replaces": "GB/T 15843.2-2017", "downloadable": False},
-    {"code": "GB/T 15843.4-2024", "title": "网络安全技术 实体鉴别 第4部分：采用密码校验函数的机制", "pub": "2024-03-15", "imp": "2024-10-01", "replaces": "GB/T 15843.4-2008", "downloadable": False},
-    {"code": "GB/T 15852.2-2024", "title": "网络安全技术 消息鉴别码 第2部分：采用专门设计的杂凑函数的机制", "pub": "2024-09", "imp": "2025-04-01", "replaces": "GB/T 15852.2-2012", "downloadable": False},
-    {"code": "GB/T 17903.1-2024", "title": "信息技术 安全技术 抗抵赖 第1部分：概述", "pub": "2024-03-15", "imp": "2024-10-01", "replaces": "GB/T 17903.1-2008", "downloadable": False},
-    {"code": "GB/T 17903.3-2024", "title": "信息技术 安全技术 抗抵赖 第3部分：采用非对称技术的机制", "pub": "2024-03-15", "imp": "2024-10-01", "replaces": "GB/T 17903.3-2008", "downloadable": False},
-    {"code": "GB/T 18238.1-2024", "title": "网络安全技术 杂凑函数 第1部分：总则", "pub": "2024-09-29", "imp": "2025-04-01", "replaces": "GB/T 18238.1-2000", "downloadable": False},
-    {"code": "GB/T 18238.2-2024", "title": "网络安全技术 杂凑函数 第2部分：采用分组密码的杂凑函数", "pub": "2024-09-29", "imp": "2025-04-01", "replaces": "GB/T 18238.2-2002", "downloadable": False},
-    {"code": "GB/T 18238.3-2024", "title": "网络安全技术 杂凑函数 第3部分：专门设计的杂凑函数", "pub": "2024-09-29", "imp": "2025-04-01", "replaces": "GB/T 18238.3-2002", "downloadable": False},
-    # 二、全新制定国标（9 项）
+    {"code": "GB/T 19714-2025", "title": "网络安全技术 公钥基础设施 证书管理协议", "pub": "2025-08-01", "imp": "2026-02-01", "replaces": "GB/T 19714-2005", "downloadable": True},
+    {"code": "GB/T 19771-2025", "title": "网络安全技术 公钥基础设施 PKI组件最小互操作规范", "pub": "2025-08-01", "imp": "2026-02-01", "replaces": "GB/T 19771-2005", "downloadable": True},
+    {"code": "GB/T 20520-2025", "title": "网络安全技术 公钥基础设施 时间戳规范", "pub": "2025-08-01", "imp": "2026-02-01", "replaces": "GB/T 20520-2006", "downloadable": True},
+    {"code": "GB/T 15843.2-2024", "title": "网络安全技术 实体鉴别 第2部分：采用鉴别式加密的机制", "pub": "2024-09-29", "imp": "2025-04-01", "replaces": "GB/T 15843.2-2017", "downloadable": False, "adopt": "MOD ISO/IEC 9798-2:2019"},
+    {"code": "GB/T 15843.4-2024", "title": "网络安全技术 实体鉴别 第4部分：采用密码校验函数的机制", "pub": "2024-03-15", "imp": "2024-10-01", "replaces": "GB/T 15843.4-2008", "downloadable": False, "adopt": "MOD ISO/IEC 9798-4:1999"},
+    {"code": "GB/T 15852.2-2024", "title": "网络安全技术 消息鉴别码 第2部分：采用专门设计的杂凑函数的机制", "pub": "2024-09-29", "imp": "2025-04-01", "replaces": "GB/T 15852.2-2012", "downloadable": False, "adopt": "MOD ISO/IEC 9797-2:2021"},
+    {"code": "GB/T 17903.1-2024", "title": "信息技术 安全技术 抗抵赖 第1部分：概述", "pub": "2024-03-15", "imp": "2024-10-01", "replaces": "GB/T 17903.1-2008", "downloadable": False, "adopt": "IDT ISO/IEC 13888-1:2020"},
+    {"code": "GB/T 17903.3-2024", "title": "信息技术 安全技术 抗抵赖 第3部分：采用非对称技术的机制", "pub": "2024-03-15", "imp": "2024-10-01", "replaces": "GB/T 17903.3-2008", "downloadable": False, "adopt": "MOD ISO/IEC 13888-3:2020"},
+    {"code": "GB/T 18238.1-2024", "title": "网络安全技术 杂凑函数 第1部分：总则", "pub": "2024-09-29", "imp": "2025-04-01", "replaces": "GB/T 18238.1-2000", "downloadable": False, "adopt": "MOD ISO/IEC 10118-1:2016"},
+    {"code": "GB/T 18238.2-2024", "title": "网络安全技术 杂凑函数 第2部分：采用分组密码的杂凑函数", "pub": "2024-09-29", "imp": "2025-04-01", "replaces": "GB/T 18238.2-2002", "downloadable": False, "adopt": "MOD ISO/IEC 10118-2:2010"},
+    {"code": "GB/T 18238.3-2024", "title": "网络安全技术 杂凑函数 第3部分：专门设计的杂凑函数", "pub": "2024-09-29", "imp": "2025-04-01", "replaces": "GB/T 18238.3-2002", "downloadable": False, "adopt": "MOD ISO/IEC 10118-3:2018"},
+    # 二、全新制定国标（9 项：6 项自主制定已全数补齐 + 3 项 ISO/IEC 采标受版权限制官网无免费 PDF）
     {"code": "GB/T 47471-2026", "title": "网络安全技术 SM9密码算法加密签名消息格式", "pub": "2026-04-30", "imp": "2026-11-01", "replaces": "", "downloadable": True},
-    {"code": "GB/T 47687-2026", "title": "网络安全技术 秘密分享技术机制", "pub": "2026-05-25", "imp": "2026-12-01", "replaces": "", "downloadable": False},
-    {"code": "GB/T 47679.1-2026", "title": "网络安全技术 量子密钥分发的安全要求、测试和评估方法 第1部分：要求", "pub": "2026-05", "imp": "2026-12-01", "replaces": "", "downloadable": True},
-    {"code": "GB/T 47679.2-2026", "title": "网络安全技术 量子密钥分发的安全要求、测试和评估方法 第2部分：测试和评估方法", "pub": "2026-05", "imp": "2026-12-01", "replaces": "", "downloadable": True},
+    {"code": "GB/T 47687-2026", "title": "网络安全技术 秘密分享技术机制", "pub": "2026-05-25", "imp": "2026-12-01", "replaces": "", "downloadable": False, "adopt": "NEQ ISO/IEC 19592-1:2016, 19592-2:2017"},
+    {"code": "GB/T 47679.1-2026", "title": "网络安全技术 量子密钥分发的安全要求、测试和评估方法 第1部分：要求", "pub": "2026-05-25", "imp": "2026-12-01", "replaces": "", "downloadable": False, "adopt": "IDT ISO/IEC 23837-1:2023"},
+    {"code": "GB/T 47679.2-2026", "title": "网络安全技术 量子密钥分发的安全要求、测试和评估方法 第2部分：测试和评估方法", "pub": "2026-05-25", "imp": "2026-12-01", "replaces": "", "downloadable": False, "adopt": "IDT ISO/IEC 23837-2:2023"},
     {"code": "GB/T 46795-2025", "title": "网络安全技术 公钥密码应用技术体系框架", "pub": "2025-12-02", "imp": "2026-07-01", "replaces": "", "downloadable": True},
     {"code": "GB/T 46798-2025", "title": "网络安全技术 标识密码认证系统密码及其相关安全技术要求", "pub": "2025-12-02", "imp": "2026-07-01", "replaces": "", "downloadable": True},
     {"code": "GB/T 45230-2025", "title": "数据安全技术 机密计算通用框架", "pub": "2025-01-24", "imp": "2025-08-01", "replaces": "", "downloadable": True},
-    {"code": "GB/T 45112-2024", "title": "基于LTE的车联网无线通信技术 安全证书管理系统技术要求", "pub": "2024", "imp": "2025-04-01", "replaces": "", "downloadable": True},
+    {"code": "GB/T 45112-2024", "title": "基于LTE的车联网无线通信技术 安全证书管理系统技术要求", "pub": "2024-09-29", "imp": "2025-04-01", "replaces": "", "downloadable": True},
     {"code": "GB/T 43779-2024", "title": "网络安全技术 基于密码令牌的主叫用户可信身份鉴别技术规范", "pub": "2024-04-25", "imp": "2024-11-01", "replaces": "", "downloadable": True},
 ]
 
@@ -231,6 +231,8 @@ def run_audit():
     deprecated = scan_dir_gbt(DIR_GBT_DEPRECATED)
 
     collected_new = [x for x in KNOWN_2024_2026_GBT_UPDATES if x["code"] in active]
+    open_dl_total = [x for x in KNOWN_2024_2026_GBT_UPDATES if x["downloadable"]]
+    open_dl_done = [x for x in open_dl_total if x["code"] in active]
     archived_old = [x for x in KNOWN_2024_2026_GBT_UPDATES if x["replaces"] and x["replaces"] in deprecated]
     retained_old = [x for x in KNOWN_2024_2026_GBT_UPDATES if x["replaces"] and x["replaces"] in active]
 
@@ -239,20 +241,24 @@ def run_audit():
     print("================================================================")
     print(f"现行目录国标总数 : {len(active)} 份 ({os.path.relpath(DIR_GBT_ACTIVE, REPO_ROOT)}/)")
     print(f"废止目录国标总数 : {len(deprecated)} 份 ({os.path.relpath(DIR_GBT_DEPRECATED, REPO_ROOT)}/)")
-    print(f"2024-2026 新国标 : 已收录 {len(collected_new)} / {len(KNOWN_2024_2026_GBT_UPDATES)} 项")
+    print(
+        f"2024-2026 新国标 : 已收录 {len(collected_new)} / {len(KNOWN_2024_2026_GBT_UPDATES)} 项 "
+        f"(其中官网免费公开自主国标 {len(open_dl_done)} / {len(open_dl_total)} 项，其余 {len(KNOWN_2024_2026_GBT_UPDATES) - len(open_dl_total)} 项均为 ISO/IEC 采标)"
+    )
     print(f"15 项被替代旧国标: 已归档 {len(archived_old)} 项，暂留现行待新版替换 {len(retained_old)} 项\n")
 
     for idx, item in enumerate(KNOWN_2024_2026_GBT_UPDATES, 1):
         code = item["code"]
         rep = item["replaces"]
-        dl_tag = "官网可下PDF" if item["downloadable"] else "ISO采标预览"
+        dl_tag = "官网可下PDF" if item["downloadable"] else "ISO采标受限"
+        adopt_note = f" [{item['adopt']}]" if item.get("adopt") else ""
         if code in active:
             status = "已收录新版"
         elif rep and rep in active:
             status = f"待补新版 (现存 {rep})"
         else:
             status = "待新增收录"
-        print(f"  {idx:02d}. [{status:24s}] [{dl_tag}] {code:18s} {item['title']}")
+        print(f"  {idx:02d}. [{status:24s}] [{dl_tag}] {code:18s} {item['title']}{adopt_note}")
 
 
 def main():

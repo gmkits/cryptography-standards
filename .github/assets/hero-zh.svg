@@ -35,7 +35,7 @@
 
     <rect x="56" y="7" width="330" height="28" rx="14" fill="#e6f5f2" stroke="#b6e2d9" stroke-width="1"/>
     <circle cx="72" cy="21" r="4" fill="#0f6b61"/>
-    <text x="84" y="25.5" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="600" fill="#0f6b61">商用密码标准文献库 & 在线批注工作台</text>
+    <text x="84" y="25.5" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="600" fill="#0f6b61">商用密码标准文献库 &amp; 在线批注工作台</text>
   </g>
 
   <!-- Domain Pill top-right -->
@@ -55,7 +55,7 @@
       <rect width="262" height="76" rx="12" fill="#eaf7f2" stroke="#bce5d6" stroke-width="1.2"/>
       <rect x="0" y="0" width="5" height="76" rx="2.5" fill="#0d7a5f"/>
       <text x="20" y="33" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="21" font-weight="700" fill="#0d7a5f">334 份原版 PDF</text>
-      <text x="20" y="57" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="500" fill="#334155">全库共 11,895 页标准文献</text>
+      <text x="20" y="57" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="500" fill="#334155">11,895 页 · 100% 内嵌多级书签</text>
     </g>
     <g transform="translate(328, 206)">
       <rect width="262" height="76" rx="12" fill="#edf4ff" stroke="#c5dafb" stroke-width="1.2"/>
@@ -67,12 +67,12 @@
       <rect width="262" height="76" rx="12" fill="#fff5e8" stroke="#f4d7b5" stroke-width="1.2"/>
       <rect x="0" y="0" width="5" height="76" rx="2.5" fill="#a8580e"/>
       <text x="20" y="33" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="21" font-weight="700" fill="#a8580e">2025–2026 新标</text>
-      <text x="20" y="57" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="500" fill="#334155">2026 新国标 & 第 54 号公告</text>
+      <text x="20" y="57" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="500" fill="#334155">2026 新国标 &amp; 第 54 号公告</text>
     </g>
     <g transform="translate(888, 206)">
       <rect width="262" height="76" rx="12" fill="#eff0fe" stroke="#cbcffe" stroke-width="1.2"/>
       <rect x="0" y="0" width="5" height="76" rx="2.5" fill="#4346a3"/>
       <text x="20" y="33" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="21" font-weight="700" fill="#4346a3">HTTP 206 秒开</text>
-      <text x="20" y="57" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="500" fill="#334155">在线流式阅读 + 本地隐私批注导出</text>
+      <text x="20" y="57" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="500" fill="#334155">分片流式 · 扫描锐化 · 本地批注</text>
     </g>
 </svg>

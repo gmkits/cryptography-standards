@@ -55,7 +55,7 @@
       <rect width="262" height="76" rx="12" fill="#eaf7f2" stroke="#bce5d6" stroke-width="1.2"/>
       <rect x="0" y="0" width="5" height="76" rx="2.5" fill="#0d7a5f"/>
       <text x="20" y="33" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="21" font-weight="700" fill="#0d7a5f">334 件の標準 PDF</text>
-      <text x="20" y="57" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="500" fill="#334155">全 11,895 ページを構造化収録</text>
+      <text x="20" y="57" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="500" fill="#334155">11,895 頁・全件多階層しおり付</text>
     </g>
     <g transform="translate(328, 206)">
       <rect width="262" height="76" rx="12" fill="#edf4ff" stroke="#c5dafb" stroke-width="1.2"/>
@@ -73,6 +73,6 @@
       <rect width="262" height="76" rx="12" fill="#eff0fe" stroke="#cbcffe" stroke-width="1.2"/>
       <rect x="0" y="0" width="5" height="76" rx="2.5" fill="#4346a3"/>
       <text x="20" y="33" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="21" font-weight="700" fill="#4346a3">HTTP 206 高速閲覧</text>
-      <text x="20" y="57" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="500" fill="#334155">分割ストリーミングとローカル注釈</text>
+      <text x="20" y="57" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="500" fill="#334155">分割配信・スキャン鮮明化・注釈</text>
     </g>
 </svg>
